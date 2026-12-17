@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useAnimation } from "framer-motion";
 import { NotByteSvg } from "./NotByteSvg";
 import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/lib/providers";
 
 export default function NotByte({
   durations,
@@ -23,19 +23,14 @@ export default function NotByte({
   containerClassName?: string;
   svgClassName?: string;
 }) {
-  const [color, setColor] = useState<string>("#fff");
-
   const controlsFirst = useAnimation();
   const controlsSecond = useAnimation();
   const controlsThird = useAnimation();
 
   const { resolvedTheme } = useTheme();
+  const color = resolvedTheme === "dark" ? "#fff" : "#000";
 
   useEffect(() => {
-    setColor(resolvedTheme === "dark" ? "#fff" : "#000");
-  }, [resolvedTheme]);
-
-  React.useEffect(() => {
     const sequence = async () => {
       await Promise.all([
         controlsFirst.start({

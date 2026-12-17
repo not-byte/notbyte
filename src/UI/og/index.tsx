@@ -1,83 +1,55 @@
-import {ImageResponse} from "next/og";
-import {ReactNode} from "react";
-import {headers} from "next/headers";
+import { ImageResponse } from "next/og";
+import { brand, logoPath } from "@/lib/constants/brand";
+import { palette, withAlpha } from "@/lib/constants/palette";
+import type { SmallProject } from "@/lib/model/project";
 
-const size = {
-  width: 1200,
-  height: 630,
-};
+export const projectOgSize = { width: 1200, height: 630 };
 
-interface BannerOgImageProps {
-  imageUrl: string;
-  altString: string;
-}
-
-const ImageWrapper = ({children}: {children: ReactNode}) => (
-  <div
-    style={{
-      background: "linear-gradient(30deg, rgba(240,132,97,1) 0%, rgba(129,81,156,1) 40%, rgba(234,86,87,1) 69%, rgba(240,132,97,1) 100%)",
-      display: "flex",
-      flexDirection: "row",
-      justifyContent: "center",
-      alignItems: "center",
-      width: "100%",
-      height: "100%",
-    }}>
-    {children}
-  </div>
-);
-
-
-export function defaultOgImage(): ImageResponse {
-  const host = headers().get("host")!;
-  const protocol = host.startsWith("localhost") ? "http" : "https";
-
-  // url has to be absolute
-  const imageUrl = `${protocol}://${host}/logo-black.png`;
-
+export function projectOgImage({ title, summary, kind, status }: SmallProject) {
+  const line = `1px solid ${withAlpha(palette["light-gray"][100], 0.2)}`;
   return new ImageResponse(
-    (
-      <ImageWrapper>
-        <img src={imageUrl} alt={imageUrl} width={300} height={300}/>
-      </ImageWrapper>
-    ),
-    size
-  );
-}
-
-export function projectOgImage({imageUrl, altString}: BannerOgImageProps): ImageResponse {
-  return new ImageResponse(
-    (
-      <ImageWrapper>
-        <img src={imageUrl} alt={altString}/>
-      </ImageWrapper>
-    ),
-    size
-  );
-}
-
-export function profileOgImage({imageUrl, altString}: BannerOgImageProps): ImageResponse {
-  return new ImageResponse(
-    (
-      <ImageWrapper>
-        <img src={imageUrl} alt={altString} style={{
-          borderRadius: "50%",
-          width: "400px",
-          height: "400px",
-          marginRight: "20px",
-          display: "block",
-        }}/>
-        <div style={{display: "flex"}}>
-          <h1 style={{
-            fontSize: "80px",
-            fontWeight: "900",
-            color: "black",
-            textShadow: "0 2px 4px rgba(0,0,0,0.1)",
-            maxWidth: "600px",
-          }}>{altString}</h1>
+    <div
+      style={{
+        display: "flex",
+        width: "100%",
+        height: "100%",
+        padding: "0 60px",
+        color: palette.periwinkle[50],
+        background: `linear-gradient(145deg, ${palette.night[900]} 32%, ${palette.purple[900]} 62%, ${brand.royal} 84%, ${brand.coral} 100%)`,
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", width: "100%", borderLeft: line, borderRight: line }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottom: line,
+            padding: "40px 42px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", fontSize: 38, letterSpacing: -1 }}>
+            <svg width="48" height="48" viewBox="0 0 5 5" fill={palette.periwinkle[50]}>
+              <path fillRule="evenodd" d={logoPath} />
+            </svg>
+            <span style={{ marginLeft: 18 }}>notByte</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 25 }}>
+            {kind}
+            <div style={{ margin: "0 18px", background: brand.coral, width: 9, height: 9 }} />
+            {status}
+          </div>
         </div>
-      </ImageWrapper>
-    ),
-    size
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 42px" }}>
+          <div style={{ display: "flex", fontSize: 104, letterSpacing: -5 }}>
+            {title}<span style={{ color: brand.coral }}>_</span>
+          </div>
+          <div style={{ marginTop: 22, maxWidth: 850, fontSize: 35, lineHeight: 1.35 }}>
+            {summary}
+          </div>
+        </div>
+      </div>
+    </div>,
+    projectOgSize
   );
 }

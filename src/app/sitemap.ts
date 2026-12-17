@@ -1,30 +1,23 @@
-import { MetadataRoute } from "next";
-import { profiles } from "@/lib/data/profile/profileData";
-import { projects } from "@/lib/data/projects/projectsData";
+import type { MetadataRoute } from "next";
+import { guidesPage, homepage, origin, portfolioPage, processPage } from "@/lib/data/site";
+import { services } from "@/lib/data/services";
+import { guides } from "@/lib/data/guides";
+import { smallProjects } from "@/lib/data/projects/smallProjectsData";
+import { locales, localize } from "@/lib/i18n";
+import { alternateUrls } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://notbyte.com";
-
-  const profilesUrls = profiles.map((profile) => {
-    return {
-      url: `${baseUrl}/profiles/${profile.id}`,
-      lastModified: new Date(),
-    };
-  });
-
-  const projectsUrls = projects.map((project) => {
-    return {
-      url: `${baseUrl}/projects/${project.id}`,
-      lastModified: new Date(),
-    };
-  });
-
-  return [
-    ...profilesUrls,
-    ...projectsUrls,
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-    },
+  const paths = [
+    homepage.path,
+    ...services.map(({ path }) => path),
+    portfolioPage.path,
+    processPage.path,
+    ...smallProjects.map(({ id }) => `/projects/${id}`),
+    guidesPage.path,
+    ...guides.map(({ path }) => path),
   ];
+  return paths.flatMap(path => locales.map(lang => ({
+    url: origin + localize(lang, path),
+    alternates: { languages: alternateUrls(path) },
+  })));
 }

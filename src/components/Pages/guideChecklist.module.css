@@ -1,0 +1,116 @@
+.checklist {
+  max-width: 66ch;
+}
+
+.actions, .actions button {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 8px;
+}
+
+.actions {
+  gap: 16px;
+  padding-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions button {
+  min-height: 44px;
+  text-align: start;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.actions button:hover {
+  text-decoration-line: underline;
+}
+
+/* Reserve space for both labels so copying never resizes the progress bar. */
+.actions button span::after {
+  content: attr(data-alternate);
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+
+.actions svg {
+  color: var(--accent);
+}
+
+.track {
+  flex: 1;
+  background: var(--line);
+}
+
+.track span {
+  display: block;
+  background: var(--accent);
+  height: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track span {
+    transition: width 180ms ease-out;
+  }
+}
+
+.checklist li {
+  border-top: 1px solid var(--line);
+}
+
+.checklist li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.checklist li label {
+  display: flex;
+  gap: 14px;
+  padding-block: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.checklist input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(0.75em - 9px);
+  border-color: var(--muted);
+  border-radius: 0;
+  color: var(--accent);
+  cursor: inherit;
+}
+
+.checklist input:not(:checked) {
+  background: transparent;
+}
+
+.checklist li label:hover input, .checklist input:checked {
+  border-color: var(--accent);
+}
+
+.checklist input:checked + span {
+  color: var(--muted);
+}
+
+.manual {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.manual textarea {
+  width: 100%;
+  resize: vertical;
+  background: var(--page-bg);
+  border: 1px solid var(--line);
+}
+
+.checklist :is(input, button, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}

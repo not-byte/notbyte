@@ -1,40 +1,30 @@
-//data present on the main page
+import type { Locale } from "@/lib/i18n";
+import type { SmallProject } from "@/lib/model/project";
 
-import { SmallProject, Status } from "@/lib/model/project";
+export { tournamentPhoto } from "./media";
 
-export const smallProjects: SmallProject[] = [
-  {
-    id: "tournament",
-    title: "Tournament",
-    description:
-      "Tournament is app for managing basketball tournaments, monitoring progress, and viewing results. It has a user-friendly, modern interface with plans to expand to a SaaS model for more features and scalability.",
-    imageUrl: "/knury.jpg",
-    tags: [
-      "Basketball",
-      "Sports",
-      "Tournament",
-      "Management",
-      "Nuxt",
-      "Golang",
-    ],
-    status: Status.OnGoing,
-  },
-  {
-    id: "post_manager",
-    title: "Post Manager",
-    description:
-      "An internal tool for managing social media posts across all connected platforms. Users can create and publish posts using the built-in creator, selecting the platforms they prefer.",
-    imageUrl: "/notbyte_dev.jpg",
-    tags: ["Development", "Internal", "CMS"],
-    status: Status.Completed,
-  },
-  {
-    id: "notByte_website",
-    title: "notByte website",
-    description:
-      "This modern, responsive website showcases notByte's projects and team, built with Next.js and Tailwind CSS for optimal performance and user experience. Continuously updated and SEO optimized.",
-    imageUrl: "/notByte_website.png",
-    tags: ["Website", "Next.js", "Tailwind CSS"],
-    status: Status.Completed,
-  },
-];
+export function getSmallProjects(lang: Locale): SmallProject[] {
+  return [
+    {
+      id: "tournament",
+      title: "Tournament",
+      ...{
+        pl: { summary: "Jeden rejestr wyników z dwóch boisk w Knurowie.", kind: "Aplikacja dla klienta", status: "Dostarczona" },
+        en: { summary: "Results from two basketball courts in Knurów, all in one place.", kind: "Client project", status: "Delivered" },
+        de: { summary: "Alle Ergebnisse von zwei Spielfeldern in Knurów an einem Ort.", kind: "Kundenprojekt", status: "Ausgeliefert" },
+      }[lang],
+    },
+    {
+      id: "post_manager",
+      title: "Post Manager",
+      ...{
+        pl: { summary: "Jeden szkic wpisu na Facebooka i LinkedIn.", kind: "Narzędzie własne", status: "W budowie" },
+        en: { summary: "One draft for Facebook and LinkedIn.", kind: "Internal tool", status: "In development" },
+        de: { summary: "Ein Entwurf für Facebook und LinkedIn.", kind: "Internes Tool", status: "In Entwicklung" },
+      }[lang],
+    },
+  ];
+}
+
+export const smallProjects = getSmallProjects("pl");
+export const [tournament, postManager] = smallProjects;

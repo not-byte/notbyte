@@ -1,0 +1,129 @@
+import Providers from "@/lib/providers";
+import { initialThemeScript } from "@/lib/preferences";
+import { getSite, origin } from "@/lib/data/site";
+import { isLocale, locales, textFor } from "@/lib/i18n";
+import { notFound } from "next/navigation";
+import type { CSSProperties, ReactNode } from "react";
+import Navbar from "@/components/Navbar";
+import ContactLink from "@/components/shared/ContactLink";
+
+import { fontFamily } from "@/lib/fonts";
+import "../globals.css";
+import Footer from "@/components/Footer";
+
+const icons = [
+  {
+    url: "/dark/favicon.ico",
+    type: "image/x-icon",
+  },
+  {
+    url: "/dark/favicon-32x32.png",
+    type: "image/png",
+    sizes: "32x32",
+  },
+  {
+    url: "/dark/favicon-16x16.png",
+    type: "image/png",
+    sizes: "16x16",
+  },
+  {
+    url: "/dark/apple-touch-icon.png",
+    type: "image/png",
+    sizes: "180x180",
+    rel: "apple-touch-icon",
+  },
+  {
+    url: "/light/favicon.ico",
+    type: "image/x-icon",
+    media: "(prefers-color-scheme: dark)",
+  },
+  {
+    url: "/light/favicon-32x32.png",
+    type: "image/png",
+    sizes: "32x32",
+    media: "(prefers-color-scheme: dark)",
+  },
+  {
+    url: "/light/favicon-16x16.png",
+    type: "image/png",
+    sizes: "16x16",
+    media: "(prefers-color-scheme: dark)",
+  },
+  {
+    url: "/light/apple-touch-icon.png",
+    type: "image/png",
+    sizes: "180x180",
+    media: "(prefers-color-scheme: dark)",
+    rel: "apple-touch-icon",
+  },
+];
+
+const authors = [
+  {
+    name: "Przemek",
+    url: "https://github.com/botprzemek",
+  },
+  {
+    name: "Paweł",
+    url: "https://github.com/pawelos231",
+  },
+  {
+    name: "Łukasz",
+    url: "https://github.com/nozowymrozon",
+  },
+];
+
+type Props = { params: Promise<{ lang: string }> };
+
+export function generateStaticParams() {
+  return locales.map(lang => ({ lang }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const { homepage } = getSite(lang);
+  return {
+    metadataBase: new URL(origin),
+    title: {
+      default: `${homepage.title} | notByte`,
+      template: "%s | notByte",
+    },
+    description: homepage.description,
+    icons,
+    authors,
+    manifest: "/site.webmanifest",
+  };
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: Props & Readonly<{
+  children: ReactNode;
+}>) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return (
+    <html lang={lang} className="dark font-display" style={{ "--font-display": fontFamily } as CSSProperties} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialThemeScript }} />
+      </head>
+      <body className="bg-[var(--page-bg)] text-[color:var(--ink)] overflow-x-clip">
+        <Providers lang={lang}>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-[6vw] focus:top-3 focus:z-[70] focus:bg-[var(--ink)] focus:px-4 focus:py-3 focus:text-[color:var(--page-bg)]">
+            {textFor(lang, "Przejdź do treści", "Skip to content", "Zum Inhalt")}
+          </a>
+          <Navbar>
+            <ContactLink label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
+          </Navbar>
+          {/* not yet used, will be used for some external api calls */}
+          <div id="progress_bar"></div>
+          <div id="dialog"></div>
+          {children}
+          <Footer lang={lang} />
+        </Providers>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,115 @@
+.hero:global(.site-hero)::before {
+  --hero-warmth: 0.64;
+  --copy-mask: radial-gradient(ellipse 32% 40% at 53% 45%, #0005, #0008 48%, black);
+  bottom: -30%;
+  mask-image: var(--copy-mask), linear-gradient(black 62%, transparent);
+  mask-composite: intersect;
+}
+
+:global(.dark) .hero:global(.site-hero)::before {
+  opacity: 0.72;
+}
+
+.hero :global(.hero-logo-slot) {
+  width: var(--frame-width);
+  height: 94%;
+}
+
+.intro {
+  min-height: clamp(440px, 37.5vw, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem var(--gutter) 5.5rem;
+  text-align: center;
+}
+
+.intro h1 {
+  font-weight: 450;
+  font-size: clamp(2rem, 4.05vw, 4rem);
+  max-width: 16.25em;
+  line-height: 1.08;
+  text-wrap: balance;
+  letter-spacing: -0.05em;
+}
+
+.scroll {
+  position: absolute;
+  bottom: clamp(8px, 1.3vw, 20px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hero) {
+    scroll-behavior: smooth;
+  }
+
+  .scroll:not(:hover, :focus-visible) svg {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% { opacity: .35; }
+}
+
+.intro p {
+  max-width: 62ch;
+  margin-top: 1.1rem;
+  color: var(--color-light-gray-500);
+  text-shadow: 0 0 2px var(--page-bg), 0 0 5px var(--page-bg);
+  font-size: clamp(0.875rem, 1.04vw, 1.0625rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.contact:global(.site-glow)::before {
+  background:
+    radial-gradient(ellipse 52% 49% at 9% 80%, theme('colors.coral.500 / 56%'), theme('colors.coral-red.500 / 22%') 43%, transparent 88%),
+    radial-gradient(ellipse 62% 55% at 30% 60%, theme('colors.violet.700 / 65%'), transparent);
+  mask-image: linear-gradient(transparent, black 44%, black 61%, transparent);
+}
+
+@media (max-width: 767px) {
+  .hero:global(.site-hero)::before {
+    --copy-mask: radial-gradient(ellipse 63% 35% at 60% 51%, #0005, #0008 58%, black);
+  }
+
+  .intro p {
+    max-width: 46ch;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.625rem, 8vw, 2.25rem);
+    line-height: 1.09;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .intro {
+    min-height: calc(100svh - 72px);
+    padding-block: 16px 56px;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.5rem, 4.05vw, 2.5rem);
+  }
+
+  .intro p {
+    margin-top: 10px;
+    max-width: 56ch;
+    font-size: clamp(.8125rem, 2vw, .875rem);
+    line-height: 1.45;
+  }
+
+  .intro > a:first-of-type {
+    margin-top: 16px;
+  }
+
+  .scroll { bottom: 0; }
+}

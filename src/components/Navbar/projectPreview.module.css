@@ -1,0 +1,99 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: solid var(--line);
+  border-width: 1px 0 0 1px;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+}
+
+.bar, .result, .channels, .channels > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bar {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar svg, .result, .draft > span:last-child {
+  color: var(--muted);
+}
+
+.court {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  background: linear-gradient(110deg, theme("colors.coral.500 / 13%"), transparent 48%, theme("colors.violet.500 / 15%"));
+}
+
+.court svg {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: .1;
+}
+
+.court strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.court > strong, .result svg, .channels svg:last-child {
+  color: var(--accent);
+}
+
+.result {
+  border-top: 1px solid var(--line);
+  padding: 8px 14px;
+}
+
+.channels {
+  padding: 8px 14px;
+}
+
+.channels > span {
+  gap: 5px;
+  padding: 5px 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.draft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  margin-left: 14px;
+  padding: 6px 14px 4px 10px;
+  white-space: pre-line;
+  border: solid var(--line);
+  border-width: 1px 0 0 1px;
+}
+
+.draft > span:last-child {
+  text-align: right;
+  font-size: 10px;
+}

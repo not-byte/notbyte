@@ -1,142 +1,173 @@
-/* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import Link from "next/link";
 import {
   FaInstagram,
   FaFacebookF,
   FaLinkedinIn,
-  FaPhone,
-  FaEnvelope,
-  FaMapMarkerAlt,
   FaYoutube,
 } from "react-icons/fa";
-import Link from "next/link";
+import { company } from "@/lib/data/site";
+import { getServices } from "@/lib/data/services";
+import { localeCookie, localize, type Locale } from "@/lib/i18n";
+import { preferenceDays } from "@/lib/preferences";
+import { navigation } from "../Navbar/copy";
+import LanguageSwitcher from "../Navbar/LanguageSwitcher";
+import Logo from "../Navbar/Logo";
+import ContactLink from "../shared/ContactLink";
+import ThemeSwitch from "../shared/ThemeSwitch-debug";
+import CookieSettings from "./CookieSettings";
+import FooterFrame from "./FooterFrame";
+import DropdownDetails from "../shared/DropdownDetails";
+import styles from "./footer.module.css";
 
-const Footer: React.FC = () => {
-  return (
-    <footer className="bg-black text-grey-lighter text-center lg:text-left mt-[30vh]">
-      <div className="w-[80%] mx-auto px-4 py-12 md:py-24 flex justify-center flex-col items-center">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10">
-          <div className="lg:col-span-2">
-            <h5 className="text-[rgba(240,132,97,1.00)] uppercase font-semibold mb-6 text-lg">
-              About Us
-            </h5>
-            <p className="text-grey text-base leading-relaxed">
-              Elevate your online presence with innovative solutions. Our
-              mission is to empower your digital aspirations with cutting-edge
-              technologies and creative design.
-            </p>
-            <div className="mt-8">
-              <span className="text-grey text-base">Connect with us:</span>
-              <div className="flex justify-center lg:justify-start space-x-4 mt-4">
-                <a
-                  href="https://www.instagram.com/not_byte/"
-                  className="text-[rgba(240,132,97,1.00)] hover:brightness-75 transition-[filter] duration-300"
-                >
-                  <FaInstagram size="24" />
-                </a>
-                <a
-                  href="https://www.facebook.com/profile.php?id=61556349384920"
-                  className="text-[rgba(240,132,97,1.00)] hover:brightness-75 transition-[filter] duration-300"
-                >
-                  <FaFacebookF size="24" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/notbyte/"
-                  className="text-[rgba(240,132,97,1.00)] hover:brightness-75 transition-[filter] duration-300"
-                >
-                  <FaLinkedinIn size="24" />
-                </a>
-                <a
-                  href="https://www.youtube.com/channel/UCNLeJesJFyJ4efbRfTWhwaw"
-                  className="text-[rgba(240,132,97,1.00)] hover:brightness-75 transition-[filter] duration-300"
-                >
-                  <FaYoutube size="24" />
-                </a>
-              </div>
-            </div>
-          </div>
+const socialIcons = { LinkedIn: FaLinkedinIn, Facebook: FaFacebookF, Instagram: FaInstagram, YouTube: FaYoutube };
+const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map((label) => ({
+  label,
+  href: company.socials[label],
+  icon: socialIcons[label],
+}));
 
-          <div className="md:col-span-2 lg:col-span-1">
-            <h5 className="text-[rgba(129,81,156,1.00)] uppercase font-semibold mb-6 text-lg">
-              Recent Projects
-            </h5>
-            <ul className="text-base space-y-3">
-              <li>
-                <Link
-                  href="/projects/tournament"
-                  className="hover:text-[rgba(129,81,156,1.00)] transition-colors duration-300"
-                >
-                  Tournament
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects/post_manager"
-                  className="hover:text-[rgba(129,81,156,1.00)] transition-colors duration-300"
-                >
-                  Post Manager
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects/notByte_website"
-                  className="hover:text-[rgba(129,81,156,1.00)] transition-colors duration-300"
-                >
-                  Our Website
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-1">
-            <h5 className="text-[rgba(234,86,87,1.00)] uppercase font-semibold mb-6 text-lg">
-              Contact Info
-            </h5>
-            <ul className="text-grey text-base space-y-3">
-              <li>
-                <FaPhone className="inline mr-2" />
-                +48 797 477 825
-              </li>
-              <li>
-                <FaEnvelope className="inline mr-2" />
-                info@notbyte.com
-              </li>
-              <li>
-                <FaMapMarkerAlt className="inline mr-2" />
-                Roberta Miki 2, 41-811 Zabrze, Poland
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-1">
-            <h5 className="text-[rgba(240,132,97,1.00)] uppercase font-semibold mb-6 text-lg">
-              Have any questions?
-            </h5>
-            <Link
-              scroll={false}
-              href={{
-                pathname: "",
-                query: { showDialog: "y" },
-              }}
-            >
-              <button className="text-lg space-y-4 bg-colors hover:brightness-75 text-white pl-10 pr-16 py-2 transition-[filter] duration-300 corner-br corner-black">
-                Contact us
-              </button>
-            </Link>
-
-            <p className="text-grey text-sm mt-4">
-              We'll happily answer any questions you have for us!
-            </p>
-          </div>
-        </div>
-
-        <div className="text-center text-grey text-base pt-12 sm:pt-16 font-light">
-          © {new Date().getFullYear()} notByte. Crafted with passion and
-          precision.
-        </div>
-      </div>
-    </footer>
-  );
+const copy = {
+  pl: {
+    nav: "Nawigacja w stopce",
+    resources: "Materiały",
+    company: "Firma",
+    about: "O nas",
+    team: "Nasz zespół",
+    heading: "Masz pomysł na projekt?",
+    description: "Opowiedz nam o nim. Zrealizujmy go razem.",
+    action: "Napisz do nas",
+    rights: "Wszelkie prawa zastrzeżone.",
+    details: "Dane kontaktowe",
+    privacy: "Prywatność",
+    contact: "Formularz przesyła Twoje imię, adres e-mail i treść wiadomości do zespołu notByte. Na podany adres wysyłamy potwierdzenie i odpowiedź na zapytanie. W sprawach związanych z danymi napisz na",
+    cookies: `Plik notbyte_preferences przechowuje decyzję o zapisie motywu oraz, za Twoją zgodą, wybrany motyw. Możesz zmienić decyzję w ustawieniach cookies. Jeśli wybierzesz język w menu, zapiszemy go osobno w pliku ${localeCookie}. Oba pliki wygasają po ${preferenceDays} dniach.`,
+  },
+  en: {
+    nav: "Footer navigation",
+    resources: "Resources",
+    company: "Company",
+    about: "About us",
+    team: "Our team",
+    heading: "Ready to build something great?",
+    description: "Tell us about your project and let’s ship it together.",
+    action: "Get in touch",
+    rights: "All rights reserved.",
+    details: "Contact details",
+    privacy: "Privacy policy",
+    contact: "The form sends your name, email address and message to notByte. We use your email address to confirm receipt and reply to your enquiry. For questions about your data, contact us at",
+    cookies: `The notbyte_preferences cookie stores your decision about saving the theme and, with your permission, your chosen theme. You can change this in the cookie settings. When you select a language from the menu, we save it separately in the ${localeCookie} cookie. Both cookies expire after ${preferenceDays} days.`,
+  },
+  de: {
+    nav: "Navigation in der Fußzeile",
+    resources: "Ressourcen",
+    company: "Unternehmen",
+    about: "Über uns",
+    team: "Unser Team",
+    heading: "Haben Sie ein Projekt im Kopf?",
+    description: "Lassen Sie uns Ihr Vorhaben gemeinsam umsetzen.",
+    action: "Kontakt aufnehmen",
+    rights: "Alle Rechte vorbehalten.",
+    details: "Kontaktdaten",
+    privacy: "Datenschutz",
+    contact: "Das Formular übermittelt Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht an notByte. Wir nutzen Ihre E-Mail-Adresse für die Eingangsbestätigung und unsere Antwort. Bei Fragen zu Ihren Daten schreiben Sie uns an",
+    cookies: `Das Cookie notbyte_preferences speichert Ihre Entscheidung zur Darstellung und mit Ihrer Zustimmung auch den gewählten Modus. Sie können dies in den Cookie-Einstellungen ändern. Wenn Sie im Menü eine Sprache auswählen, speichern wir diese separat im Cookie ${localeCookie}. Beide Cookies laufen nach ${preferenceDays} Tagen ab.`,
+  },
 };
 
-export default Footer;
+function Separator() {
+  return <div className={styles.line} aria-hidden="true"><span className={styles.glow} /></div>;
+}
+
+export default function Footer({ lang }: { lang: Locale }) {
+  const text = navigation[lang];
+  const data = copy[lang];
+  const groups = [
+    { title: text.services, links: getServices(lang) },
+    {
+      title: data.resources,
+      links: [
+        { path: "/realizacje", name: text.projects },
+        { path: "/realizacje#demo", name: text.demo },
+        { path: "/poradniki", name: text.guides },
+        { path: "/#faq", name: "FAQ" },
+      ],
+    },
+    {
+      title: data.company,
+      links: [
+        { path: "/#o-nas", name: data.about },
+        { path: "/how-we-build", name: lang === "pl" ? "Jak pracujemy" : text.process },
+        { path: "/#team", name: data.team },
+        { path: "/#kontakt", name: text.contact },
+      ],
+    },
+  ];
+  const { address, phone, email } = company;
+  return (
+    <FooterFrame>
+      <Separator />
+      <div className={`site-frame ${styles.main}`}>
+        <Logo lang={lang} />
+        <nav className={styles.groups} aria-label={data.nav}>
+          {groups.map(({ title, links }) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <ul>
+                {links.map(({ path, name }) => (
+                  <li key={path}>
+                    <Link href={localize(lang, path)} prefetch={false}>{name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <div className={styles.invitation}>
+          <h2>{data.heading}</h2>
+          <p>{data.description}</p>
+          <ContactLink label={data.action} className={styles.cta} />
+        </div>
+      </div>
+
+      <Separator />
+      <div className={`site-frame ${styles.bottom}`}>
+        <div className={styles.legal}>
+          <p>{lang === "en" && "Copyright "}© {company.name}. {data.rights}</p>
+          <div className={styles.policies}>
+            <DropdownDetails className={styles.details}>
+              <summary>{data.details}</summary>
+              <div>
+                <address>
+                  <a href={`mailto:${email}`}>{email}</a>
+                  <a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>
+                  <span>ul. {address.streetAddress}<br />{address.postalCode} {address.addressLocality}</span>
+                </address>
+              </div>
+            </DropdownDetails>
+            <DropdownDetails id="prywatnosc" className={styles.details}>
+              <summary>{data.privacy}</summary>
+              <div>
+                <p>{data.contact} <a href={`mailto:${email}`}>{email}</a>.</p>
+                <p>{data.cookies}</p>
+              </div>
+            </DropdownDetails>
+            <CookieSettings />
+          </div>
+        </div>
+        <div className={styles.controls}>
+          <div className={styles.socials}>
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a key={label} aria-label={label} href={href} target="_blank" rel="noopener noreferrer">
+                <Icon size={19} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <div className={styles.preferences}>
+            <ThemeSwitch compact />
+            <LanguageSwitcher variant="footer" />
+          </div>
+        </div>
+      </div>
+    </FooterFrame>
+  );
+}

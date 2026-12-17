@@ -1,8 +1,4 @@
-// eslint-disable-next-line no-unused-vars
-export const shimmer: (w: number, h: number) => string = (
-  w: number,
-  h: number
-) => `
+export const shimmer = (w: number, h: number): string => `
   <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <defs>
       <linearGradient id="g">

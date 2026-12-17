@@ -1,39 +1,51 @@
-import React, { Suspense } from "react";
-import Link from "next/link";
-import { Button } from "@/UI/Button";
-import ThemeSwitch from "../shared/ThemeSwitch-debug";
-import Dialog from "@/UI/Dialog";
-import { onClose } from "../../server-actions/navbarContact";
-import { Contact } from "../shared/Contact";
-import Logo from "./Logo";
+"use client";
 
-const Navbar = () => {
+import { type ReactNode, Suspense, useState } from "react";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import Dialog from "@/UI/Dialog";
+import { useLocale } from "@/lib/providers";
+import { navigation } from "./copy";
+import LanguageSwitcher from "./LanguageSwitcher";
+import Logo from "./Logo";
+import NavigationMenu from "./NavigationMenu";
+import styles from "./menu.module.css";
+
+function LoadingForm() {
+  const lang = useLocale();
+  return <p role="status">{navigation[lang].loading}</p>;
+}
+
+const Contact = dynamic(() => import("../shared/Contact").then((module) => module.Contact), {
+  loading: LoadingForm,
+});
+const Toaster = dynamic(() => import("react-hot-toast").then((module) => module.Toaster), {
+  loading: () => null,
+});
+
+export default function Navbar({ children }: { children: ReactNode }) {
+  const lang = useLocale();
+  const pathname = usePathname();
+  const [hasSent, setHasSent] = useState(false);
   return (
-    <nav className="flex justify-between items-center px-4 py-4 fixed w-full bg-grey-lightest text-black dark:bg-black dark:text-white lg:px-8 z-20">
-      <Suspense fallback={<div>Loading...</div>}>
-        <Dialog title="Contact" onClose={onClose}>
-          <Contact />
+    <header className="sticky top-0 z-50 bg-[var(--page-bg)] text-[color:var(--ink)]">
+      <nav
+        aria-label={navigation[lang].main}
+        className={`site-frame relative grid h-[72px] items-center gap-2 px-[var(--gutter)] sm:gap-3 ${styles.navbar}`}
+      >
+        <Logo lang={lang} />
+        <NavigationMenu key={pathname} />
+        <div className="flex items-center justify-self-end gap-2 sm:gap-4">
+          <LanguageSwitcher key={pathname} pathname={pathname} />
+          {children}
+        </div>
+      </nav>
+      <Suspense fallback={null}>
+        <Dialog title={navigation[lang].contact}>
+          <Contact onSent={() => setHasSent(true)} />
         </Dialog>
       </Suspense>
-      <Link href={"/"}>
-        <Logo />
-      </Link>
-      <div className="flex justify-center gap-8 items-center">
-        <ThemeSwitch />
-        <Link
-          scroll={false}
-          href={{
-            pathname: "",
-            query: { showDialog: "y" },
-          }}
-        >
-          <Button className="bg-colors text-lg  rounded-none">
-            <span>get in touch</span>
-          </Button>
-        </Link>
-      </div>
-    </nav>
+      {hasSent && <Toaster position="bottom-right" />}
+    </header>
   );
-};
-
-export default Navbar;
+}

@@ -1,179 +1,170 @@
-import { ProjectData, Status } from "@/lib/model/project";
-import { smallProfiles } from "../profile/smallProfileData";
-import { Collaborator } from "@/lib/model/profile";
-import { tournamentCollaborators } from "./tournamentCollaborators";
-import { websiteCollaborators } from "./webisteCollaborators";
+import type { Locale } from "@/lib/i18n";
+import type { ProjectData, SmallProject } from "@/lib/model/project";
+import { getSmallProjects, tournamentPhoto } from "./smallProjectsData";
+import { getTournamentCollaborators } from "./tournamentCollaborators";
 
-export const projects: ProjectData[] = [
-  {
-    id: "tournament",
-    title: "Tournament",
-    description:
-      "Tournament is a robust application developed with Nuxt and Golang, designed to enable users to create and manage basketball team tournaments, monitor their progress, and view match results. The application boasts a user-friendly and intuitive interface, featuring a clean and modern design that ensures easy navigation and use. Future plans for the application include expanding it to a SaaS model, offering enhanced features and scalability for a broader audience.",
-    imageUrl: "/knury.jpg",
-    bannerUrl: "/knury.jpg",
-    tags: ["Photography", "Internal"],
-    creationDate: "2023-04-15",
-    location: "Malibu, California",
-    status: Status.OnGoing,
-    milestones: [
-      {
-        name: "Project Kickoff",
-        date: "2024-03-01",
-        description:
-          "We began our journey with 'Knury Knurów' in March 2024, marking the moment when the first line of code for the project was written.",
-        tags: ["Intialization"],
-        status: Status.Completed,
-      },
-      {
-        name: "Project Development",
-        date: "2024-03-10",
-        description:
-          "As time went on, we found ourselves writing more and more code, gradually beginning to see the first results of our efforts. It was an exciting and rewarding period for us, filled with a sense of accomplishment and progress.",
-        tags: ["Nuxt", "Golang", "development"],
-        status: Status.Completed,
-      },
-      {
-        name: "Project delivery",
-        date: "2024-05-25",
-        description:
-          "After a challenging yet rewarding journey, we successfully delivered the project to the client. It was a great success, with everything proceeding smoothly and the client being extremely satisfied with the results. We are immensely proud of our achievements. However, we do not plan to stop here.",
-        tags: ["Delivery"],
-        status: Status.Completed,
-      },
-      {
-        name: "Plans of expanding",
-        date: "2024-06-01",
-        description:
-          "We are excited to announce our plans to expand the project into a SaaS model, aiming to offer enhanced features and greater scalability to reach a broader audience. Additionally, we plan to extend our platform's capabilities to include a variety of sports beyond just basketball. We are enthusiastic about the future of this project and the new opportunities it will bring!",
-        tags: ["Future", "Saas"],
-        status: Status.OnGoing,
-      },
+type ProjectDetails = Omit<ProjectData, keyof SmallProject>;
+
+function tournamentDetails(lang: Locale): ProjectDetails {
+  const copy = {
+    pl: {
+      pageTitle: "Tournament – aplikacja do obsługi turnieju koszykówki",
+      sectionTitle: "Dwa boiska, jedna historia meczów",
+      description: "Dla organizatorów turnieju Knury Knurów stworzyliśmy aplikację do rejestracji drużyn i zapisywania wyników z dwóch boisk.",
+      challenge: "Na obu boiskach mecze toczą się równocześnie. Gdy kończy się jeden z nich, organizatorzy muszą zapisać wynik i móc szybko wrócić do wcześniejszych spotkań.",
+      solution: "Przed pierwszym gwizdkiem obsługa wpisuje drużyny do aplikacji. Po meczu podaje wynik w panelu zbudowanym w Nuxt. Serwer napisany w Go zapisuje go we wspólnej historii turnieju.",
+      outcome: "Organizatorzy mogą odszukać wynik niezależnie od tego, na którym boisku padł. Później w Software Factory przygotowaliśmy osobne demo, które wykrywa pomyłki przy przepisywaniu wyniku do relacji z meczu.",
+      demoHint: "Organizatorzy turnieju w Knurowie mają wspólną historię spotkań z dwóch boisk. Zapisz w niej wynik przykładowego meczu.",
+      linkLabel: "Jak działa aplikacja turniejowa",
+      question: "Zbierasz dane z kilku miejsc?",
+      bannerAlt: "Dwa boiska podczas turnieju Knury Knurów z lotu ptaka",
+    },
+    en: {
+      pageTitle: "Tournament – basketball tournament management app",
+      sectionTitle: "Two courts, one game log",
+      description: "We built an app for the organisers of the Knury Knurów basketball tournament to register teams and record scores from two courts.",
+      challenge: "Games take place on both courts at the same time. As each game ends, the organisers need to record the score and quickly look up earlier results.",
+      solution: "Before tip-off, staff register the teams in the app. After each game, they enter the score in a Nuxt dashboard. A server written in Go saves the result in a shared game log.",
+      outcome: "Organisers can look up a result regardless of which court the teams played on. Later, we built a separate Software Factory demo that catches mistakes when a score is copied into a game report.",
+      demoHint: "The organisers in Knurów keep a single game log for both courts. Try adding a sample score to the log.",
+      linkLabel: "Explore the tournament app",
+      question: "Do you collect data from several sources?",
+      bannerAlt: "Aerial view of both basketball courts during the Knury Knurów tournament",
+    },
+    de: {
+      pageTitle: "Tournament – eine App für Basketballturniere",
+      sectionTitle: "Zwei Spielfelder, eine Ergebnisliste",
+      description: "Für das Basketballturnier Knury Knurów haben wir eine App entwickelt, mit der das Organisationsteam Mannschaften anmeldet und Ergebnisse von zwei Spielfeldern erfasst.",
+      challenge: "Auf beiden Feldern laufen die Spiele parallel. Nach jedem Abpfiff muss das Team den Endstand eintragen und frühere Ergebnisse schnell nachschlagen können.",
+      solution: "Vor dem ersten Spiel registriert das Team die Mannschaften in der App. Nach dem Spiel trägt es den Endstand über eine mit Nuxt entwickelte Oberfläche ein. Ein in Go geschriebener Server speichert das Ergebnis in der gemeinsamen Liste.",
+      outcome: "Die Veranstalter können jedes Ergebnis unabhängig vom Spielfeld nachschlagen. Später haben wir in unserer Software Factory eine separate Demo entwickelt, die Übertragungsfehler im Spielbericht erkennt.",
+      demoHint: "Beim Turnier in Knurów gibt es eine gemeinsame Ergebnisliste für beide Spielfelder. Tragen Sie probeweise einen Spielstand ein.",
+      linkLabel: "So funktioniert die Turnier-App",
+      question: "Erfassen Sie Daten aus verschiedenen Quellen?",
+      bannerAlt: "Luftaufnahme beider Spielfelder beim Turnier Knury Knurów",
+    },
+  }[lang];
+
+  return {
+    ...copy,
+    technologies: "Nuxt, Go",
+    related: [
+      { href: "/tworzenie-aplikacji", label: { pl: "Aplikacje dedykowane", en: "Custom applications", de: "Individuelle Anwendungen" }[lang] },
+      { href: "/realizacje#demo", label: { pl: "Wypróbuj kontrolę wyniku", en: "Try the score checker", de: "Ergebnisprüfung testen" }[lang] },
+      { href: "/how-we-build", label: { pl: "Jak powstał prototyp", en: "How we built the prototype", de: "So entstand der Prototyp" }[lang] },
     ],
-    impact:
-      "Featured in local magazines and newspapers, reaching large audiences",
-    challenges:
-      "Overcoming unpredictable problems with the API and ensuring the application's scalability and performance under heavy loads.",
-    futurePlans: "Going saas",
-    externalLinks: ["https://www.naturemagexample.com/ocean-at-dusk-feature"],
-    collaborators: tournamentCollaborators,
-    projectManager: "Jane Smith",
+    bannerUrl: tournamentPhoto,
+    milestones: [
+      { name: projectStart[lang], date: "2024-03-01" },
+      { name: { pl: "Przekazanie aplikacji organizatorom", en: "App handed over to the organisers", de: "Übergabe der App an die Veranstalter" }[lang], date: "2024-05-25" },
+    ],
+    collaborators: getTournamentCollaborators(lang),
     gallery: [
-      "/knury.jpg",
-      "/dziekujemy_tournament.png",
-      "/knury_z_gory.jpg",
-      "/knury_z_gory_2.jpg",
+      { src: tournamentPhoto, alt: copy.bannerAlt },
+      {
+        src: "/knury_z_gory_2.jpg",
+        alt: {
+          pl: "Zawodnicy i kibice przy niebieskim namiocie na skraju boiska",
+          en: "Players and spectators next to a blue tent at the edge of the court",
+          de: "Spieler und Fans am blauen Zelt neben dem Spielfeld",
+        }[lang],
+      },
+      {
+        src: "/dziekujemy_tournament.png",
+        alt: {
+          pl: "Podziękowania dla notByte za wsparcie turnieju koszykówki ulicznej",
+          en: "A thank-you to notByte for supporting the street basketball tournament",
+          de: "Dank an notByte für die Unterstützung des Streetballturniers",
+        }[lang],
+      },
+      {
+        src: "/knury.jpg",
+        alt: {
+          pl: "Baner Knury Knurów z czerwonym dzikiem i hasłem „Cała naprzód”",
+          en: "Knury Knurów banner with a red boar and the slogan “Full steam ahead”",
+          de: "Banner von Knury Knurów mit einem roten Wildschwein und dem Motto „Volle Kraft voraus“",
+        }[lang],
+      },
     ],
-    version: "1.0",
-  },
-  {
-    id: "post_manager",
-    title: "Post Manager",
-    description:
-      "An internal tool which allows the user to manage social media posts across all connected platforms from the application. The user can create a post using the built-in creator and post it on the platforms of their choosing.",
-    imageUrl: "/notbyte_dev.jpg",
+  };
+}
+
+function postManagerDetails(lang: Locale): ProjectDetails {
+  return {
+    ...{
+      pl: {
+        pageTitle: "Post Manager – edytor wpisów na Facebooka i LinkedIn",
+        sectionTitle: "Co się stanie, gdy zmieni się godzina meczu?",
+        description: "W notByte rozwijamy edytor do mediów społecznościowych. Przygotuj jeden szkic i sprawdź, jak będzie wyglądał na Facebooku i LinkedIn.",
+        challenge: "Gdy zapowiedź wydarzenia jest już w dwóch edytorach, łatwo poprawić godzinę tylko w jednym z nich. Taka pomyłka może wyjść na jaw dopiero po publikacji.",
+        solution: "W Post Managerze autor wybiera kanały i pisze jeden tekst. Może porównać obie wersje obok siebie, wrócić do edycji i poprawić godzinę w jednym miejscu.",
+        outcome: "Demo działa w przeglądarce i nie publikuje wpisów. Do wysyłania gotowych postów potrzebna będzie jeszcze integracja z API Facebooka i LinkedIn.",
+        technologies: "React i TypeScript w wersji demonstracyjnej",
+        demoHint: "Jeden szkic wystarczy, żeby przygotować dwa wpisy. Zmień godzinę meczu i porównaj podglądy na Facebooku i LinkedIn.",
+        linkLabel: "Jak działa Post Manager",
+        question: "Wpisujesz te same dane do kilku narzędzi?",
+        bannerAlt: "Ekran logowania do panelu deweloperskiego notByte",
+        archiveLabel: "Zobacz ekran logowania",
+      },
+      en: {
+        pageTitle: "Post Manager – a post editor for Facebook and LinkedIn",
+        sectionTitle: "What if the game starts at a different time?",
+        description: "We’re building a social media editor at notByte. Write one draft and see how it will look on Facebook and LinkedIn.",
+        challenge: "When two separate editors contain the same announcement, it’s easy to update the start time in just one of them. The mistake can go unnoticed until both posts are live.",
+        solution: "In Post Manager, the author selects the channels and writes one draft. They can compare both previews side by side, return to the editor and change the time in one place.",
+        outcome: "The demo runs in your browser and doesn’t publish anything. Publishing will require integrations with the Facebook and LinkedIn APIs.",
+        technologies: "React and TypeScript for the demo",
+        demoHint: "Turn one draft into two posts. Change the start time and compare the Facebook and LinkedIn previews.",
+        linkLabel: "See how Post Manager works",
+        question: "Entering the same data in several tools?",
+        bannerAlt: "Sign-in screen for the notByte developer dashboard",
+        archiveLabel: "View the sign-in screen",
+      },
+      de: {
+        pageTitle: "Post Manager – ein Editor für Facebook und LinkedIn",
+        sectionTitle: "Was passiert, wenn sich der Spielbeginn verschiebt?",
+        description: "Bei notByte entwickeln wir einen Editor für soziale Medien. Schreiben Sie einen Entwurf und sehen Sie, wie er auf Facebook und LinkedIn wirkt.",
+        challenge: "Steht die Ankündigung in zwei verschiedenen Editoren, wird die Uhrzeit leicht nur in einem davon geändert. Der Fehler fällt womöglich erst nach der Veröffentlichung auf.",
+        solution: "Im Post Manager wählen Sie die Kanäle aus und schreiben einen einzigen Text. Sie können beide Vorschauen vergleichen, zum Entwurf zurückkehren und die Uhrzeit an einer Stelle ändern.",
+        outcome: "Die Demo läuft im Browser und veröffentlicht keine Beiträge. Für die Veröffentlichung müssen wir noch die Schnittstellen von Facebook und LinkedIn anbinden.",
+        technologies: "React und TypeScript für die Demo",
+        demoHint: "Ein Entwurf für zwei Beiträge. Ändern Sie die Uhrzeit und vergleichen Sie die Vorschauen für Facebook und LinkedIn.",
+        linkLabel: "So funktioniert Post Manager",
+        question: "Geben Sie dieselben Daten in mehrere Systeme ein?",
+        bannerAlt: "Anmeldeseite für den Entwicklerbereich von notByte",
+        archiveLabel: "Anmeldeseite ansehen",
+      },
+    }[lang],
+    related: [
+      { href: "/automatyzacja-procesow", label: { pl: "Automatyzacja procesów", en: "Process automation", de: "Prozessautomatisierung" }[lang] },
+      { href: "/integracje-systemow", label: { pl: "Integracje systemów", en: "System integration", de: "Systemintegration" }[lang] },
+      { href: "/poradniki/automatyzacja-w-malej-firmie", label: { pl: "Co zautomatyzować w małej firmie?", en: "What can a small business automate?", de: "Was können kleine Unternehmen automatisieren?" }[lang] },
+    ],
     bannerUrl: "/notbyte_dev.jpg",
-    tags: ["Developer Panel", "CMS", "Internal"],
-    creationDate: "2024-04-10",
-    status: Status.InDevelopment,
-    milestones: [
-      {
-        name: "Project Kickoff",
-        date: "2024-04-10",
-        description:
-          "After a thorough evaluation process to determine the most suitable technologies for the project, the development team selected a robust stack that would ensure optimal performance and scalability. With the technologies chosen and confirmed, the initial setup phase commenced, leading to the successful initialization of the application.",
-        tags: ["Initialization"],
-        status: Status.Completed,
-      },
-      {
-        name: "Project Development",
-        date: "2024-04-11",
-        description:
-          "The development period will last until a stable version of the post manager is released.",
-        tags: ["Development"],
-        status: Status.InDevelopment,
-      },
-    ],
-    challenges:
-      "Utilizing the Facebook and Linkedin API's simultaneously in order to make posting on social media quick and universal.",
-    futurePlans:
-      "Expanding on already implemented functionalities in order to create a fully-fledged developer panel.",
+    milestones: [{ name: projectStart[lang], date: "2024-04-10" }],
     collaborators: [
       {
-        ...smallProfiles.find((p) => p.id === "Adam_Kolt"),
+        name: "Adam Kołt",
+        description: {
+          pl: "Adam prowadził projekt i przygotował interfejs edytora oraz część serwerową.",
+          en: "Adam led the project and built the editor’s interface and server-side functionality.",
+          de: "Adam leitete das Projekt und entwickelte die Oberfläche sowie die Serverlogik des Editors.",
+        }[lang],
         roles: [
-          {
-            name: "Project Manager",
-            color: "blue",
-          },
-          {
-            name: "Lead Developer",
-            color: "red",
-          },
+          { name: { pl: "Kierownik projektu", en: "Project manager", de: "Projektleiter" }[lang], color: "blue" },
+          { name: { pl: "Główny programista", en: "Lead developer", de: "Leitender Entwickler" }[lang], color: "red" },
         ],
       },
-    ].map((i) => {
-      i.description =
-        "Developed both frontend and backend of the project. Responsible for managing the project's development process and ensuring the timely delivery of milestones.";
-      return i as Collaborator;
-    }),
-    projectManager: "Adam Kołt",
-    gallery: [],
-    version: "0.1",
-  },
-  {
-    id: "notByte_website",
-    title: "notByte website",
-    description:
-      "A website you are reading right now. It is a modern, responsive, and user-friendly website that showcases the projects, team members, and other information about notByte. The website is built using Next.js and Tailwind CSS, ensuring optimal performance and a seamless user experience. The website is continuously updated with new features and content to provide visitors with the latest information about notByte and its projects. The website is also optimized for search engines, making it easy for users to find the information they need.",
-    imageUrl: "/notByte_website.png",
-    bannerUrl: "/notByte_website.png",
-    tags: ["Photography", "Internal"],
-    creationDate: "2023-04-15",
-    location: "Malibu, California",
-    status: Status.Completed,
-    milestones: [
-      {
-        name: "Project Kickoff",
-        date: "2024-01-01",
-        description:
-          "Our efforts to create a modern, responsive, and user-friendly website for notByte began on January 1, 2024. The project's development process was initiated, and the team started working on the website's design and functionality.",
-        tags: ["initialization"],
-        status: Status.Completed,
-      },
-      {
-        name: "Project Development",
-        date: "2023-02-01",
-        description:
-          "Project development was quite a protracted process due to little amounts of time and a lot of work. All of our team still studies and works full-time, so we had to find time for the project in our free time. Despite this, we managed to finish the project on time and with a great result. We are proud of our work and we hope that you like our website.",
-        tags: ["tailwindcss", "Next.js", "development"],
-        status: Status.Completed,
-      },
-      {
-        name: "Project delivery",
-        date: "2023-03-01",
-        description:
-          "We are happy to announce that the project has been successfully delivered to the client. The website is live and available to the public, providing visitors with information about notByte, its projects, and team members. The website is continuously updated with new features and content to ensure a seamless user experience.",
-        tags: ["delivery"],
-        status: Status.Completed,
-      },
-      {
-        name: "future plans",
-        date: "2023-03-01",
-        description:
-          "Plans for the future include expanding the website's features and content to provide visitors with more information about notByte and its projects. The website will be continuously updated with new features and content to ensure a seamless user experience. We are excited about the future of the website and the new opportunities it will bring.",
-        tags: ["Future"],
-        status: Status.OnGoing,
-      },
     ],
-    challenges:
-      "Overcoming challenges related to time constraints and balancing project development with other commitments. Ensuring the website's design and functionality meet the client's requirements and expectations.",
-    futurePlans:
-      "Creating more features and content to provide visitors with the latest information about notByte and its projects. Continuously updating the website to ensure a seamless user experience. Optimizing the website for search engines to make it easy for users to find the information they need.",
-    externalLinks: ["https://www.naturemagexample.com/ocean-at-dusk-feature"],
-    collaborators: websiteCollaborators,
-    projectManager: "Jane Smith",
     gallery: [],
-    version: "1.0",
-  },
-];
+  };
+}
+
+const projectStart = { pl: "Początek prac", en: "Work started", de: "Projektstart" };
+const details = { tournament: tournamentDetails, post_manager: postManagerDetails };
+
+export function getProjects(lang: Locale): ProjectData[] {
+  return getSmallProjects(lang).map(card => ({ ...card, ...details[card.id](lang) }));
+}
+
+export const projects = getProjects("pl");

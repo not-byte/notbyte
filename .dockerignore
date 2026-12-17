@@ -7,6 +7,11 @@ dist
 
 # Node dependencies
 node_modules
+.next
+.git
+.playwright-mcp
+lighthouse-reports
+notByte-walkthrough.mp4
 
 # Logs
 logs

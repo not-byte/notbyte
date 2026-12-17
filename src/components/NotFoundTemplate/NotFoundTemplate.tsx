@@ -1,35 +1,34 @@
-import React from "react";
-import {Chakra_Petch} from "next/font/google";
+"use client";
+
+import { useLocale } from "@/lib/providers";
+import { localize, textFor } from "@/lib/i18n";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import Header from "@/components/Header";
+import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
 
-const chakra = Chakra_Petch({
-  weight: ["700"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
-interface Props {
-  message: string;
-  title: string;
-}
-
-export default function NotFoundTemplate({message, title}: Props) {
+export default function NotFoundTemplate() {
+  const lang = useLocale();
   return (
-    <div className="h-[100vh] flex flex-col justify-center items-center p-20">
-      <h1 className={`${chakra.className} flex flex-col items-center`}>
-        <span className="text-gradient-colors text-[20vh] leading-[0.8]">404.</span>
-        <span className={"text-night dark:text-white text-[6vh] text-center"}>{title}</span>
-      </h1>
-
-      <p className="text-2xl my-7">
-        {message}
-      </p>
-      <Link
-        href="/"
-        className="inline-block px-6 py-3 bg-colors text-white rounded-md shadow hover:bg-darkModeColors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition ease-in-out duration-150"
-      >
-        Return to Home
-      </Link>
-    </div>
+    <main id="main" className="site-hero isolate">
+      <Header ambient />
+      <div className="site-frame flex min-h-[60svh] flex-col items-center justify-center px-[var(--gutter)] py-20 text-center">
+        <p className="mb-5 text-sm font-medium tracking-wide">
+          404<span aria-hidden="true" className="text-coral">_</span>
+        </p>
+        <h1 className="text-[clamp(2rem,4vw,4rem)] font-[450] leading-tight tracking-[-0.05em]">
+          {textFor(lang, "Nie znaleźliśmy tej strony", "Page not found", "Seite nicht gefunden")}
+        </h1>
+        <p className="mt-4 max-w-md text-balance text-sm leading-relaxed">{textFor(lang, "Sprawdź adres lub wróć na stronę główną.", "Check the address or go back to the homepage.", "Prüfen Sie die Adresse oder kehren Sie zur Startseite zurück.")}</p>
+        <Link
+          href={localize(lang, "/")}
+          className="relative isolate mt-8 inline-flex h-10 items-center gap-3 bg-[var(--ink)] px-5 text-sm font-medium text-[color:var(--page-bg)] dark:[&>canvas]:mix-blend-multiply"
+        >
+          <GlitchSweep surface="button" />
+          <ArrowLeft size={16} aria-hidden="true" />
+          {textFor(lang, "Wróć na stronę główną", "Back to home", "Zur Startseite")}
+        </Link>
+      </div>
+    </main>
   );
-};
+}
