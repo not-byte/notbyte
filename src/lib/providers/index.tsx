@@ -1,22 +1,45 @@
 "use client";
 
-import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { FC, ReactNode } from "react";
-import { ThemeProvider } from "next-themes";
+import { createContext, type Dispatch, FC, ReactNode, useContext, useState } from "react";
+import { readPreference, savePreference, type Theme } from "../preferences";
+import type { Locale } from "../i18n";
 
 interface LayoutProps {
   children: ReactNode;
+  lang?: Locale;
 }
 
-const queryClient = new QueryClient();
+interface ThemeSettings {
+  resolvedTheme: Theme;
+  setTheme: Dispatch<Theme>;
+}
 
-const Providers: FC<LayoutProps> = ({ children }) => {
+const ThemeContext = createContext<ThemeSettings>({ resolvedTheme: "dark", setTheme: () => {} });
+export const useTheme = () => useContext(ThemeContext);
+
+const LocaleContext = createContext<Locale>("pl");
+export const useLocale = () => useContext(LocaleContext);
+
+const Providers: FC<LayoutProps> = ({ children, lang = "pl" }) => {
+  const [resolvedTheme, updateTheme] = useState<Theme>(() =>
+    typeof document !== "undefined" && !document.documentElement.classList.contains("dark")
+      ? "light"
+      : "dark"
+  );
+
+  function setTheme(theme: Theme) {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    updateTheme(theme);
+    const saved = readPreference();
+    if (saved === "dark" || saved === "light") savePreference(theme);
+  }
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <LocaleContext.Provider value={lang}>
+      <ThemeContext.Provider value={{ resolvedTheme, setTheme }}>
         {children}
-      </ThemeProvider>
-    </QueryClientProvider>
+      </ThemeContext.Provider>
+    </LocaleContext.Provider>
   );
 };
 

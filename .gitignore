@@ -8,6 +8,8 @@
 
 # testing
 /coverage
+/lighthouse-reports/
+/notByte-walkthrough.mp4
 
 # next.js
 /.next/
@@ -22,6 +24,7 @@
 *.pem
 
 # debug
+/debug.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

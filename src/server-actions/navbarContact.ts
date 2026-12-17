@@ -1,90 +1,90 @@
 "use server";
 
-import { ContactSchema } from "@/lib/validators/contact";
 import { createTransport } from "nodemailer";
-import {mailToUserTemplate} from "@/lib/templates/mailtoUserTemplate";
-import {mailToSelfTemplate} from "@/lib/templates/mailToSelfTemplate";
+import { validateContact } from "@/lib/validators/contact";
+import { mailToUserTemplate } from "@/lib/templates/mailtoUserTemplate";
+import { mailToSelfTemplate } from "@/lib/templates/mailToSelfTemplate";
+import { company } from "@/lib/data/site";
+import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
 
-//dialog modification related stuff onClose
-// does nothing beacuse it does not have to do anything
-export async function onClose() {}
+const messages = {
+  pl: {
+    subject: "Nowe zapytanie z formularza notByte",
+    failure: `Nie udało się wysłać wiadomości. Napisz do nas na ${company.email}.`,
+    sent: "Dziękujemy za kontakt. Otrzymaliśmy Twoją wiadomość.",
+    noReceipt: "Otrzymaliśmy Twoją wiadomość, ale nie udało się wysłać potwierdzenia na Twój adres e-mail.",
+  },
+  en: {
+    subject: "New enquiry from the notByte website",
+    failure: `We couldn’t send your message. Email us at ${company.email}.`,
+    sent: "Thanks for getting in touch. We’ve received your message.",
+    noReceipt: "We’ve received your message, but we couldn’t send you a confirmation email.",
+  },
+  de: {
+    subject: "Neue Anfrage über die notByte-Website",
+    failure: `Wir konnten Ihre Nachricht nicht senden. Schreiben Sie uns an ${company.email}.`,
+    sent: "Vielen Dank für Ihre Anfrage. Wir haben Ihre Nachricht erhalten.",
+    noReceipt: "Wir haben Ihre Nachricht erhalten, konnten Ihnen aber keine Bestätigung per E-Mail senden.",
+  },
+};
 
-//server side  contact validation
-//sends email to the user and validates the form data before sending
-export async function send(formData: FormData) {
-  const validatedFields = ContactSchema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    message: formData.get("message"),
-  });
-
-  if (!validatedFields.success) {
-    let errorMessage = "";
-    validatedFields.error.issues.forEach((issue) => {
-      errorMessage = errorMessage + issue.path[0] + ":" + issue.message + ". ";
-    });
-
+export async function send(formData: FormData, locale: Locale = defaultLocale) {
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  const text = messages[lang];
+  const contact = validateContact(formData, lang);
+  if (!contact.success) {
     return {
       success: false,
-      message: errorMessage,
+      message: contact.error.issues[0].message,
       error: true,
       fieldValues: null,
     };
   }
 
+  const team = process.env.EMAIL_USER;
   const transporter = createTransport({
     host: process.env.EMAIL_HOST,
     port: 465,
     secure: true,
     auth: {
-      user: process.env.EMAIL_USER,
+      user: team,
       pass: process.env.EMAIL_PASS,
     },
   });
 
   try {
-    await transporter.verify()
-  } catch (error: any) {
+    await transporter.sendMail({
+      from: team,
+      to: team,
+      replyTo: contact.data.email,
+      subject: text.subject,
+      ...mailToSelfTemplate(contact.data),
+    });
+  } catch {
     return {
-      message: "Something went wrong" + error.message,
+      message: text.failure,
       error: true,
       success: false,
       fieldValues: null,
     };
   }
 
-  const mailOptions = {
-    from: process.env.EMAIL_USER,
-    to: validatedFields.data.email,
-    subject: `Someone left a sender_message on your site`,
-    html: mailToUserTemplate(validatedFields),
-  };
-  const mailSelfOptions = {
-    from: process.env.EMAIL_USER,
-    to: process.env.EMAIL_USER,
-    subject: `New message from ${validatedFields.data.email}`,
-    html: mailToSelfTemplate(validatedFields),
+  let message = text.sent;
+  try {
+    await transporter.sendMail({
+      from: team,
+      to: contact.data.email,
+      replyTo: company.email,
+      ...mailToUserTemplate(lang),
+    });
+  } catch {
+    message = text.noReceipt;
   }
 
-  try {
-    await transporter.sendMail(mailOptions)
-    await transporter.sendMail(mailSelfOptions)
-    return {
-      message: "Successfully sent, Thank you!",
-      error: false,
-      success: true,
-      fieldValues: {
-        name: "",
-        email: "",
-        message: "",
-      },
-    }
-  } catch (error: any) {
-    return {
-      message: "Something went wrong" + error.message,
-      error: true,
-      success: false,
-      fieldValues: null,
-    }
-  }
+  return {
+    message,
+    error: false,
+    success: true,
+    fieldValues: { name: "", email: "", message: "" },
+  };
 }

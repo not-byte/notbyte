@@ -1,6 +1,6 @@
 # Build a production distribution
 
-FROM cgr.dev/chainguard/node:latest AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -8,9 +8,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --chown=node:node package*.json .
 
-RUN npm install --clean
-
-RUN npm install sharp
+RUN npm ci
 
 COPY --chown=node:node . .
 
@@ -18,7 +16,7 @@ RUN npm run build
 
 # Run output in a clean environment
 
-FROM alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
@@ -28,16 +26,11 @@ ENV PORT=3000
 
 LABEL authors="botprzemek,pawelos231,akolt19d,nozowymrozon"
 
-RUN apk add --update nodejs
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
 COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
-USER nextjs
+USER node
 
 EXPOSE 3000
 CMD ["node", "server.js"]

@@ -1,0 +1,72 @@
+.proof {
+  align-items: center;
+}
+
+/* Size each track to its longer state so the button stays put when toggled. */
+.states {
+  display: grid;
+}
+
+.states > * {
+  grid-area: 1 / 1;
+}
+
+.states > [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.states > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--gap);
+  padding: clamp(16px, 4cqi, 26px);
+  background: var(--field);
+}
+
+.result strong {
+  font-size: clamp(31px, 9.5cqi, 66px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.result span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.result svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.result[data-blocked="true"] strong {
+  color: var(--accent);
+}
+
+.result p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@container (max-width: 430px) {
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

@@ -1,15 +1,13 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimationControls, motion } from "framer-motion";
-import React, { useState, useEffect } from "react";
+import { motion, type useAnimation } from "framer-motion";
+import { useState, useEffect } from "react";
 
 const transition = {
   duration: 0,
-  ease: "linear",
+  ease: "linear" as const,
 };
-
-const DEFAULT_ANIMATION_SHINE_COUNT = 1;
 
 export const NotByteSvg = ({
   width,
@@ -18,40 +16,25 @@ export const NotByteSvg = ({
   strokeColor,
   strokeWidth,
   className,
-  shineAfterFinish, //not yet implemented, idea is for it to shine after the animation finishes
+  shineAfterFinish,
 }: {
   width: number;
-  controls: AnimationControls[];
+  controls: ReturnType<typeof useAnimation>[];
   includeSurroundingSquare: boolean;
   strokeColor: string;
   strokeWidth: number;
   shineAfterFinish: boolean;
   className?: string;
 }) => {
-  const [animationFinished, setAnimationFinished] = useState<boolean>(false);
-  const [shineCount, setShineCount] = useState<number>(0);
-  const [shine, setShine] = useState<boolean>(false);
+  const [animationFinished, setAnimationFinished] = useState(false);
+  const [shineFinished, setShineFinished] = useState(false);
+  const shine = animationFinished && shineAfterFinish && !shineFinished;
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (shine && animationFinished) {
-      timer = setTimeout(() => {
-        setShine(false);
-        setShineCount((count) => count + 1);
-      }, 3000);
-    }
+    if (!shine) return;
+    const timer = setTimeout(() => setShineFinished(true), 3000);
     return () => clearTimeout(timer);
-  }, [shine, animationFinished]);
-
-  useEffect(() => {
-    if (
-      shineCount < DEFAULT_ANIMATION_SHINE_COUNT &&
-      shineAfterFinish &&
-      animationFinished
-    ) {
-      setShine(true);
-    }
-  }, [shineCount, shineAfterFinish, animationFinished]);
+  }, [shine]);
 
   const path = includeSurroundingSquare
     ? "M.01,0v2048h2047.97V0H.01ZM585.16,1755.4h-292.57v-292.55h292.57l-292.57-292.57V292.57h292.57v1462.83ZM1755.44,877.71h-292.6l292.6,292.57v585.12h-877.71V292.57h585.12l292.6,292.57v292.57Z"

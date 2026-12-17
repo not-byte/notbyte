@@ -1,39 +1,61 @@
-import React from "react";
-import { ProjectData } from "@/lib/model/project";
-import { Gallery } from "./components/Gallery";
-import { Collabarators } from "./components/Collaborators";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
+import { localize, textFor, type Locale } from "@/lib/i18n";
+import type { ProjectData } from "@/lib/model/project";
+import { ProjectArt } from "@/components/shared/ProjectArt";
+import { DetailHero, ProjectFooter } from "../DetailLayout";
+import { ArchiveLink, Gallery } from "./components/Gallery";
+import { Collaborators } from "./components/Collaborators";
 import { Milestones } from "./components/Milestones";
 import { Banner } from "./components/Banner";
+import styles from "./project.module.css";
 
-interface ProjectDetailsProps {
-  project: ProjectData;
-}
+export default function ProjectDetails({ lang, project }: { lang: Locale; project: ProjectData }) {
+  const projects = getSmallProjects(lang);
+  const index = projects.findIndex(({ id }) => id === project.id);
+  const next = projects[(index + 1) % projects.length];
 
-const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project }) => {
   return (
-    <div className="sm:w-[90vw] md:w-[70vw] mx-auto px-6 py-8 sm:px-8 font-sans ">
-      <Banner description={project.description} bannerUrl={project.bannerUrl} />
-      <h1 className="text-5xl wqhd:text-7xl font-semibold text-gray-800 dark:text-gray-200 mt-[5vh]">
-        {project.title}
-      </h1>
+    <main id="main">
+      <DetailHero lang={lang} project={project}>
+        <Banner id={project.id} />
+      </DetailHero>
+      <div className={`site-frame ${styles.content}`}>
+        <section className={styles.story} id="project-story" aria-labelledby="story-title">
+          <div className={styles.art}><ProjectArt id={project.id} /></div>
+          <div>
+            <h2 className={styles.heading} id="story-title">{project.sectionTitle}</h2>
+            <p>{project.challenge}</p>
+            <p>{project.solution}</p>
+            <p>{project.outcome}</p>
+            <dl className="mt-5 border-t border-[var(--line)] pt-4 text-sm leading-relaxed">
+              <dt className="font-medium">{textFor(lang, "Technologie", "Technologies", "Technologien")}</dt>
+              <dd className="text-[color:var(--muted)]">{project.technologies}</dd>
+            </dl>
+            <div className={styles.links}>
+              {project.archiveLabel && (
+                <ArchiveLink label={project.archiveLabel} src={project.bannerUrl} alt={project.bannerAlt} />
+              )}
+              {project.related.map(({ href, label }) => (
+                <Link key={href} href={localize(lang, href)}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              ))}
+            </div>
+            {project.milestones && <Milestones lang={lang} milestones={project.milestones} />}
+          </div>
+        </section>
 
-      <p className="text-xl text-black dark:text-white mb-6 mt-[5vh]">
-        {project.description}
-      </p>
-      <div className="mb-6">
-        <strong className="font-semibold text-black dark:text-white">
-          Status:
-        </strong>{" "}
-        <span className="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">
-          {project.status}
-        </span>
+        {project.gallery.length > 0 && (
+          <section aria-labelledby="gallery-title">
+            <h2 className={`${styles.heading} mb-6`} id="gallery-title">
+              {textFor(lang, "Zdjęcia z turnieju w Knurowie", "Photos from the tournament in Knurów", "Fotos vom Turnier in Knurów")}
+            </h2>
+            <Gallery gallery={project.gallery} />
+          </section>
+        )}
+        <Collaborators lang={lang} collaborators={project.collaborators} />
       </div>
-
-      <Milestones milestones={project.milestones} />
-      <Collabarators collaborators={project.collaborators} />
-      {project.gallery.length > 0 && <Gallery gallery={project.gallery} />}
-    </div>
+      <ProjectFooter lang={lang} next={next} question={project.question} />
+    </main>
   );
-};
-
-export default ProjectDetails;
+}

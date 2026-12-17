@@ -4,6 +4,7 @@ export interface Profile {
   id: string;
   socials: Social[];
   image: string;
+  stage: "development" | "testing" | "release";
   longDescription: string;
   shortDescription: string;
   name: string;
@@ -22,6 +23,7 @@ export interface Profile {
 export interface Award {
   title: string;
   date: Date;
+  years?: string;
   issuer: string;
   description?: string;
 }
@@ -46,7 +48,7 @@ export interface Education {
   fieldOfStudy: string;
   startDate: Date;
   endDate: Date | null;
-  description: string;
+  description?: string;
 }
 
 export interface PersonalInfo {
@@ -64,9 +66,10 @@ export interface SmallProfile {
   position: string;
 }
 
-export interface Collaborator extends SmallProfile {
-  roles: Role[];
-}
+// A project credit can outlive a team profile.
+type Credit = Pick<SmallProfile, "name" | "description"> & { id?: never };
+
+export type Collaborator = (SmallProfile | Credit) & { roles: Role[] };
 
 interface Role {
   name: string;

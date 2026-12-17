@@ -1,31 +1,19 @@
-"use client";
+import Link from "next/link";
+import { logoPath } from "@/lib/constants/brand";
+import { localize, type Locale } from "@/lib/i18n";
+import { navigation } from "./copy";
 
-import { shimmer, toBase64 } from "@/UI/shimmer";
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { useTheme } from "next-themes";
-
-const Logo = () => {
-  const { resolvedTheme } = useTheme();
-  const [image, setImage] = useState<string>("/logo-white.png");
-
-  useEffect(() => {
-    setImage(resolvedTheme === "dark" ? "/logo-white.png" : "/logo-black.png");
-  }, [resolvedTheme]);
-
+export default function Logo({ lang }: { lang: Locale }) {
   return (
-    <div className="flex items-center space-x-2">
-      <Image
-        src={image}
-        alt="logo"
-        width={30}
-        height={30}
-        placeholder="blur"
-        blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(30, 30))}`}
-      />
-      <span className="text-xl font-semibold">notByte</span>
-    </div>
+    <Link
+      href={localize(lang, "/")}
+      prefetch={false}
+      aria-label={`notByte – ${navigation[lang].home}`}
+      className="block w-fit text-[color:var(--ink)] outline-offset-4"
+    >
+      <svg aria-hidden="true" viewBox="0 0 5 5" width="30" height="30" fill="currentColor">
+        <path fillRule="evenodd" d={logoPath} />
+      </svg>
+    </Link>
   );
-};
-
-export default Logo;
+}

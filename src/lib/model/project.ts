@@ -1,61 +1,34 @@
-/* eslint-disable no-unused-vars */
-import { Collaborator } from "./profile";
+import type { Collaborator } from "./profile";
 
 export interface SmallProject {
-  id: string;
+  id: "tournament" | "post_manager";
   title: string;
-  description: string;
-  imageUrl: string;
-  tags: string[];
-  status: Status;
+  summary: string;
+  kind: string;
+  status: string;
 }
 
 export interface Milestone {
   name: string;
-  date: string; // Ideally, dates should be in ISO format (e.g., "YYYY-MM-DD")
-  description: string;
-  tags: string[];
-  status: Status;
-  relatedLinks?: string[];
+  date: string;
 }
 
-export interface Feedback {
-  from: string;
-  text: string;
-}
-
-export interface ProjectData {
-  id: string;
-  title: string;
+export interface ProjectData extends SmallProject {
+  pageTitle: string;
+  sectionTitle: string;
   description: string;
-  imageUrl: string;
   bannerUrl: string;
-  tags: string[];
-  creationDate: string; // Format: "YYYY-MM-DD"
-  status: Status;
-  milestones: Milestone[];
-  challenges: string;
-  futurePlans: string;
+  bannerAlt: string;
+  challenge: string;
+  solution: string;
+  outcome: string;
+  technologies: string;
+  demoHint: string;
+  linkLabel: string;
+  question: string;
+  related: { href: string; label: string }[];
+  archiveLabel?: string;
+  milestones?: Milestone[];
   collaborators: Collaborator[];
-  projectManager: string;
-  gallery: string[];
-  version: string;
-  location?: string;
-  impact?: string;
-  externalLinks?: string[];
-  client?: string;
-  license?: string;
-  budget?: number;
-  feedback?: Feedback[];
-}
-
-export enum Status {
-  Initiated = "INITIATED",
-  InPlanning = "IN_PLANNING",
-  InDevelopment = "IN_DEVELOPMENT",
-  Completed = "COMPLETED",
-  Paused = "PAUSED",
-  Cancelled = "CANCELLED",
-  OnHold = "ON_HOLD",
-  OnGoing = "ONGOING",
+  gallery: { src: string; alt: string }[];
 }

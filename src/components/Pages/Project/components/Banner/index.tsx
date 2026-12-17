@@ -1,31 +1,13 @@
-"use client";
+import type { SmallProject } from "@/lib/model/project";
+import { MatchExample } from "../MatchExample";
+import { DraftExample } from "../DraftExample";
 
-import { shimmer, toBase64 } from "@/UI/shimmer";
-import { motion } from "framer-motion";
-import React from "react";
-import Image from "next/image";
-import { slideAnimation } from "@/UI/motion";
+const previews = {
+  tournament: MatchExample,
+  post_manager: DraftExample,
+};
 
-type Props = {
-  description: string;
-  bannerUrl: string;
-};
-export const Banner = ({ description, bannerUrl }: Props) => {
-  return (
-    <motion.div
-      className={` overflow-hidden rounded-lg shadow-lg mt-[10vh]`}
-      {...slideAnimation("right")}
-    >
-      <Image
-        alt={description}
-        width={1000}
-        height={1000}
-        quality={60}
-        layout="responsive"
-        src={bannerUrl || "/logo-black.png"}
-        placeholder="blur"
-        blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(300, 200))}`}
-      />
-    </motion.div>
-  );
-};
+export function Banner({ id }: Pick<SmallProject, "id">) {
+  const Preview = previews[id];
+  return <Preview />;
+}

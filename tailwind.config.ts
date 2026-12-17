@@ -1,5 +1,11 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
+import { brand } from "./src/lib/constants/brand";
+import { palette } from "./src/lib/constants/palette";
+
+function brandGradient(angle: number) {
+  return `linear-gradient(${angle}deg, ${brand.coral} 0%, ${brand.royal} 40%, ${brand.indian} 69%, ${brand.coral} 100%)`;
+}
 
 const config: Config = {
   content: [
@@ -14,14 +20,11 @@ const config: Config = {
         "21/9": "21 / 9",
       },
       backgroundImage: {
-        colors:
-          "linear-gradient(30deg, rgba(240,132,97,1.00) 0%, rgba(129,81,156,1.00) 40%, rgba(234,86,87,1.00) 69%, rgba(240,132,97,1.00) 100%)",
-        darkModeColors:
-          "linear-gradient(30deg, rgba(90,42,37,1.00) 0%, rgba(59,29,69,1.00) 40%, rgba(100,36,37,1.00) 69%, rgba(90,42,37,1.00) 100%)",
+        colors: brandGradient(30),
+        darkModeColors: `linear-gradient(30deg, ${palette.coral[900]}, ${palette.violet[900]} 40%, ${palette["coral-red"][900]} 69%, ${palette.coral[900]})`,
       },
       borderColor: {
-        colors:
-          "linear-gradient(90deg, rgba(240,132,97,1.00) 0%, rgba(129,81,156,1.00) 40%, rgba(234,86,87,1.00) 69%, rgba(240,132,97,1.00) 100%)",
+        colors: brandGradient(90),
       },
       screens: {
         smMax: { max: "768px" },
@@ -30,27 +33,15 @@ const config: Config = {
         wqhd: "2560px",
         "4k": "3840px",
       },
+      fontFamily: {
+        display: "var(--font-display)",
+      },
       colors: {
-        black: "rgba(0,0,0,1.00)",
-        coral: "rgba(240,132,97,1.00)",
-        indian: "rgba(234,86,87,1.00)",
-        night: "rgba(15,16,19,1.00)",
-        royal: "rgba(129,81,156,1.00)",
-        white: "rgba(255,255,255,1.00)",
-        grey: {
-          lightest: "rgba(249,249,249,1.00)",
-          lighter: "rgba(241,241,241,1.00)",
-          light: "rgba(220,220,220,1.00)",
-          DEFAULT: "rgba(128,128,128,1.00)",
-          dark: "rgba(88,88,88,1.00)",
-          darker: "rgba(68,68,68,1.00)",
-          darkest: "rgba(38,38,38,1.00)",
-        },
-
-        azure: "rgba(0,127,255,1.00)",
-        ruby: "rgba(224,17,95,1.00)",
-        emerald: "rgba(4,120,87,1.00)",
-        gold: "rgba(255,215,0,1.00)",
+        ...palette,
+        coral: { ...palette.coral, DEFAULT: brand.coral },
+        indian: brand.indian,
+        night: { ...palette.night, DEFAULT: palette.night[900] },
+        royal: brand.royal,
       },
       spacing: {
         128: "32rem",
@@ -61,10 +52,22 @@ const config: Config = {
     },
   },
   plugins: [
+    plugin(({ addBase }) => {
+      const variables: Record<string, string> = {};
+      for (const [name, scale] of Object.entries(palette)) {
+        if (typeof scale === "string") {
+          variables[`--color-${name}`] = scale;
+        } else {
+          for (const [shade, color] of Object.entries(scale)) {
+            variables[`--color-${name}-${shade}`] = color;
+          }
+        }
+      }
+      addBase({ ":root": variables });
+    }),
     require("@tailwindcss/forms"),
     require("@tailwindcss/typography"),
     require("@tailwindcss/aspect-ratio"),
-    require("daisyui"),
     plugin(function ({ addUtilities }: { addUtilities: any }) {
       const newUtilities = {
         ".text-shadow": {
@@ -86,8 +89,7 @@ const config: Config = {
           textShadow: "none",
         },
         ".text-gradient-colors": {
-          backgroundImage:
-            "linear-gradient(30deg, rgba(240,132,97,1.00) 0%, rgba(129,81,156,1.00) 40%, rgba(234,86,87,1.00) 69%, rgba(240,132,97,1.00) 100%)",
+          backgroundImage: brandGradient(30),
           color: "transparent",
           backgroundClip: "text",
         },
@@ -234,12 +236,12 @@ const config: Config = {
         },
         ".chipped-corner-night": {
           "&::after": {
-            backgroundColor: "rgba(15,16,19,1.00)",
+            backgroundColor: palette.night[900],
           },
         },
         ".chipped-corner-white": {
           "&::after": {
-            backgroundColor: "white",
+            backgroundColor: palette.white,
           },
         },
       });

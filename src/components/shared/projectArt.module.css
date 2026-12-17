@@ -1,0 +1,17 @@
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 12px theme("colors.violet.900 / 16%"));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition: transform 420ms cubic-bezier(.2, .75, .35, 1);
+  }
+
+  .art:hover .lift,
+  a:is(:hover, :focus-visible) .lift {
+    transform: translate(4px, -10px);
+  }
+}

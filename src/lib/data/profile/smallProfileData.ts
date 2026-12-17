@@ -39,24 +39,6 @@ export const smallProfiles: SmallProfile[] = [
     position: "CIO, DevOps Engineer",
   },
   {
-    id: "Adam_Kolt",
-    name: "Adam",
-    socials: [
-      {
-        icon: "GitHub",
-        url: "https://github.com/akolt19d",
-      },
-      {
-        icon: "LinkedIn",
-        url: "https://www.linkedin.com/in/a-kolt/",
-      },
-    ],
-    image: "/adam_temp.jpg",
-    description:
-      "Passionate and skilled web developer commited to continuously improving my knowledge and understanding of all things IT.",
-    position: "CTO, Software Developer",
-  },
-  {
     id: "Lukasz_Ganczaryk",
     name: "Łukasz",
     socials: [

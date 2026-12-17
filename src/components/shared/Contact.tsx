@@ -1,96 +1,198 @@
 "use client";
 
-import React, { useContext } from "react";
-import { send } from "../../server-actions/navbarContact";
-import { ContactSchema } from "@/lib/validators/contact";
+import { useContext, useRef, useState } from "react";
+import { send } from "@/server-actions/navbarContact";
+import { company } from "@/lib/data/site";
+import { useLocale } from "@/lib/providers";
+import { contactLimits, validateContact } from "@/lib/validators/contact";
 import toast from "react-hot-toast";
 import DialogContext from "@/UI/Dialog/dialogContext";
 import { FormButton } from "./contactFormButton";
 
-export const Contact = () => {
+const fieldStyle =
+  "mt-1.5 block w-full border-[color:var(--line)] bg-[var(--panel)] px-3 py-2 text-base focus:border-royal focus:ring-royal dark:focus:border-coral dark:focus:ring-coral";
+
+const hintStyle = "text-[13px] leading-5 text-[color:var(--muted)]";
+
+const emptyFields = { name: "", email: "", message: "" };
+
+const messages = {
+  pl: {
+    title: "Formularz kontaktowy",
+    name: "Imię",
+    email: "Adres e-mail",
+    message: "Wiadomość",
+    unit: "znaków",
+    hint: "Co chcesz zbudować lub usprawnić? Kto będzie z tego korzystać?",
+    privacy: "Imię, e-mail i wiadomość trafią do notByte. Na podany adres wyślemy potwierdzenie i odpowiedź.",
+    more: "Masz dłuższy opis?",
+    failure: `Nie udało się potwierdzić wysyłki. Napisz do nas na ${company.email}.`,
+  },
+  en: {
+    title: "Contact form",
+    name: "Name",
+    email: "Email address",
+    message: "Message",
+    unit: "characters",
+    hint: "What would you like to build or improve? Who will use it?",
+    privacy: "Your name, email and message go to notByte. We’ll use your email to confirm receipt and reply.",
+    more: "Have a longer brief?",
+    failure: `We couldn’t confirm delivery. Email us at ${company.email}.`,
+  },
+  de: {
+    title: "Kontaktformular",
+    name: "Name",
+    email: "E-Mail-Adresse",
+    message: "Nachricht",
+    unit: "Zeichen",
+    hint: "Was möchten Sie entwickeln oder verbessern? Wer wird die Lösung nutzen?",
+    privacy: "Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht gehen an notByte. Sie erhalten eine Bestätigung und unsere Antwort per E-Mail.",
+    more: "Mehr Platz für Details?",
+    failure: `Wir konnten den Versand nicht bestätigen. Schreiben Sie uns an ${company.email}.`,
+  },
+};
+
+export const Contact = ({ onSent }: { onSent?: () => void }) => {
+  const lang = useLocale();
+  const text = messages[lang];
+  const formId = onSent ? "contactForm" : "projectForm";
+  const form = useRef<HTMLFormElement>(null);
   const { closeDialog } = useContext(DialogContext);
+  const [error, setError] = useState("");
+  const [invalid, setInvalid] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  // React resets uncontrolled form fields when an action resolves, even on a validation error.
+  const [values, setValues] = useState(emptyFields);
+
+  const alert = error && (
+    <p id={`${formId}-error`} role="alert" className="col-span-full mt-1 text-coral-red-700 dark:text-coral-red-300">
+      {error}
+    </p>
+  );
 
   const createContact = async (formData: FormData) => {
-    const validatedFields = ContactSchema.safeParse({
-      name: formData.get("name"),
-      email: formData.get("email"),
-      message: formData.get("message"),
-    });
-
-    if (!validatedFields.success) {
-      let errorMessage = "";
-      validatedFields.error.issues.forEach((issue) => {
-        errorMessage =
-          errorMessage + issue.path[0] + ":" + issue.message + ". ";
-      });
-
-      toast.error(errorMessage);
+    const fields = validateContact(formData, lang);
+    if (!fields.success) {
+      const { message, path } = fields.error.issues[0];
+      const field = String(path[0]);
+      setInvalid(field);
+      setError(message);
+      const input = form.current?.elements.namedItem(field);
+      if (input instanceof HTMLElement) input.focus();
       return;
     }
 
-    const validatedForm = await send(formData);
-
-    if (validatedForm?.error) {
-      toast.error(validatedForm.message);
-      return;
+    setInvalid("");
+    setError("");
+    try {
+      const result = await send(formData, lang);
+      if (result.error) {
+        setError(result.message);
+        return;
+      }
+      setValues(emptyFields);
+      if (onSent) {
+        closeDialog();
+        onSent();
+        toast.success(result.message);
+      } else {
+        setConfirmation(result.message);
+      }
+    } catch {
+      setError(text.failure);
     }
-
-    toast.success(validatedForm.message);
-    closeDialog();
   };
 
   return (
     <form
       action={createContact}
-      id="contactForm"
-      className="w-full mx-auto px-8 md:px-20"
+      aria-label={text.title}
+      ref={form}
+      id={formId}
+      noValidate
+      onChange={() => {
+        setConfirmation("");
+        setError("");
+        setInvalid("");
+      }}
+      className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4"
     >
-      <div className="input-group mb-4">
-        <label
-          htmlFor="name"
-          className="block text-md font-medium text-grey-darker dark:text-grey-lighter mb-2"
-        >
-          Name
-        </label>
+      <div className="min-w-0">
+        <label htmlFor={`${formId}-name`}>{text.name}</label>
         <input
           type="text"
-          id="name"
+          id={`${formId}-name`}
+          aria-invalid={invalid === "name"}
+          aria-describedby={invalid === "name" ? `${formId}-error` : undefined}
+          value={values.name}
+          onChange={(event) => setValues({ ...values, name: event.target.value })}
           required
           name="name"
-          className="mt-1 p-2 w-full border-gray-300 rounded-md shadow-sm text-black transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[rgba(240,132,97,1.00)] focus:border-[rgba(240,132,97,1.00)]"
+          maxLength={contactLimits.name}
+          autoComplete="name"
+          className={fieldStyle}
         />
+        {invalid === "name" && alert}
       </div>
-      <div className="input-group mb-4">
-        <label
-          htmlFor="email"
-          className="block text-md font-medium text-grey-darker dark:text-grey-lighter"
-        >
-          Email
-        </label>
+      <div className="min-w-0">
+        <label htmlFor={`${formId}-email`}>{text.email}</label>
         <input
           type="email"
-          id="email"
+          id={`${formId}-email`}
+          aria-invalid={invalid === "email"}
+          aria-describedby={invalid === "email" ? `${formId}-error` : undefined}
+          value={values.email}
+          onChange={(event) => setValues({ ...values, email: event.target.value })}
           name="email"
+          maxLength={contactLimits.email}
           required
-          className="mt-1 p-2 w-full border-gray-300 rounded-md shadow-sm text-black transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[rgba(129,81,156,1.00)] focus:border-[rgba(129,81,156,1.00)]"
+          autoComplete="email"
+          className={fieldStyle}
         />
+        {invalid === "email" && alert}
       </div>
-      <div className="input-group mb-4">
-        <label
-          htmlFor="message"
-          className="block text-md font-medium text-grey-darker dark:text-grey-lighter"
-        >
-          Message
-        </label>
+      <div className="col-span-full min-w-0">
+        <div className="flex flex-wrap justify-between gap-x-2">
+          <label htmlFor={`${formId}-message`}>{text.message}</label>
+          <span id={`${formId}-limit`} className={hintStyle}>
+            {contactLimits.messageMin}–{contactLimits.messageMax} {text.unit}
+          </span>
+        </div>
+        <p id={`${formId}-hint`} className={`mt-1 ${hintStyle}`}>
+          {text.hint}
+        </p>
         <textarea
-          id="message"
+          id={`${formId}-message`}
+          aria-invalid={invalid === "message"}
+          value={values.message}
+          onChange={(event) => setValues({ ...values, message: event.target.value })}
+          aria-describedby={invalid === "message" ? `${formId}-error` : `${formId}-hint ${formId}-limit`}
           name="message"
-          rows={8}
+          minLength={contactLimits.messageMin}
+          maxLength={contactLimits.messageMax}
+          rows={3}
           required
-          className="mt-1 p-2 w-full border-gray-300 rounded-md shadow-sm text-black transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[rgba(234,86,87,1.00)] focus:border-[rgba(234,86,87,1.00)]"
-        ></textarea>
+          className={fieldStyle}
+        />
+        {invalid === "message" && alert}
       </div>
-      <div className="form-actions flex justify-end">
+      <p className={`col-span-full ${hintStyle}`}>
+        {text.privacy}
+      </p>
+      {!invalid && alert}
+      {confirmation && (
+        <p role="status" className="col-span-full font-medium">{confirmation}</p>
+      )}
+      <div className="col-span-full flex flex-wrap items-center justify-between gap-2">
+        <p className={hintStyle}>
+          <span className="hidden sm:inline">{text.more}</span>
+          <a
+            className="block text-xs text-[color:var(--ink)] underline underline-offset-2 sm:text-[13px]"
+            href={`mailto:${company.email}`}
+          >
+            {company.email}
+          </a>
+        </p>
         <FormButton />
       </div>
     </form>
