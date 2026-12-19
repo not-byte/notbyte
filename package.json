@@ -6,8 +6,8 @@
     "scripts": {
         "dev": "vite dev",
         "build": "vite build",
-        "preview": "vinext-cloudflare deploy",
-        "deploy": "vinext-cloudflare deploy",
+        "preview": "cf versions upload",
+        "deploy": "cf deploy",
         "lint": "oxlint src/",
         "format": "oxfmt src/",
         "test": "TODO"
