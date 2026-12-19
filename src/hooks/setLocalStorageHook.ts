@@ -14,7 +14,7 @@ const useLocalStorage = <T>(key: string, value?: T) => {
       } else {
         return value;
       }
-    } catch (e) {
+    } catch {
       return value;
     }
   });

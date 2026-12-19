@@ -86,18 +86,18 @@ export default function CookieSettings() {
       </button>
 
       {showNotice && createPortal(
-        <aside className={styles.notice} aria-labelledby="cookie-notice">
-          <div className={`site-frame ${styles.content}`}>
+        <aside className="sticky bottom-0 z-[45] max-h-[65dvh] overflow-auto border-t border-[var(--line)] bg-white text-night-900 text-[13px] leading-normal before:content-[''] before:absolute before:inset-y-0 before:inset-x-[var(--page-inset)] before:border-x before:border-gray-stroke-100 before:pointer-events-none" aria-labelledby="cookie-notice">
+          <div className="site-frame flex flex-col md:flex-row gap-x-10 gap-y-3 justify-between items-start md:items-center py-[18px] px-[var(--gutter)] pb-[max(18px,env(safe-area-inset-bottom))]">
             <div>
               <h2 id="cookie-notice">{text.title}</h2>
               <p>
                 {text.notice}{" "}
-                <button type="button" className={styles.settings} aria-haspopup="dialog" onClick={openSettings}>
+                <button type="button" className="underline underline-offset-[3px] font-medium text-royal hover:text-[var(--ink)]" aria-haspopup="dialog" onClick={openSettings}>
                   {text.settings}
                 </button>
               </p>
             </div>
-            <div className={styles.actions}>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
               <button type="button" onClick={() => save(false)}>{text.essentialOnly}</button>
               <button type="button" onClick={() => save(true)}>{text.remember}</button>
             </div>

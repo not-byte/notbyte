@@ -5,11 +5,13 @@ import { isLocale, locales, textFor } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import Navbar from "@/components/Navbar";
+import { TopBanner } from "@/components/Header/TopBanner";
 import ContactLink from "@/components/shared/ContactLink";
 
 import { fontFamily } from "@/lib/fonts";
 import "../globals.css";
 import Footer from "@/components/Footer";
+import { CookieBanner } from "@/components/Footer/CookieBanner";
 
 const icons = [
   {
@@ -114,6 +116,7 @@ export default async function RootLayout({
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-[6vw] focus:top-3 focus:z-[70] focus:bg-[var(--ink)] focus:px-4 focus:py-3 focus:text-[color:var(--page-bg)]">
             {textFor(lang, "Przejdź do treści", "Skip to content", "Zum Inhalt")}
           </a>
+          <TopBanner />
           <Navbar>
             <ContactLink label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
           </Navbar>
@@ -122,6 +125,7 @@ export default async function RootLayout({
           <div id="dialog"></div>
           {children}
           <Footer lang={lang} />
+          <CookieBanner />
         </Providers>
       </body>
     </html>

@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { afterEach, describe, expect, it } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { localeCookie } from "@/lib/i18n";

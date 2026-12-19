@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { describe, expect, it } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { contactLimits } from "@/lib/validators/contact";
