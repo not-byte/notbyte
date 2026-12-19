@@ -1,12 +1,12 @@
 {
-    "name": "v3",
+    "name": "notbyte",
     "version": "0.1.0",
     "private": true,
     "type": "module",
     "scripts": {
         "dev": "vite dev",
         "build": "vite build",
-        "preview": "cf versions upload",
+        "preview": "cf previews upload",
         "deploy": "cf deploy",
         "lint": "oxlint src/",
         "format": "oxfmt src/",
