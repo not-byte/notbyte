@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { examples } from "./examples";

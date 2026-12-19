@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { describe, expect, it, jest } from "@jest/globals";
 import { render } from "@testing-library/react";
 import sitemap from "@/app/sitemap";

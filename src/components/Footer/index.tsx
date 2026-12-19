@@ -17,7 +17,6 @@ import ThemeSwitch from "../shared/ThemeSwitch-debug";
 import CookieSettings from "./CookieSettings";
 import FooterFrame from "./FooterFrame";
 import DropdownDetails from "../shared/DropdownDetails";
-import styles from "./footer.module.css";
 
 const socialIcons = { LinkedIn: FaLinkedinIn, Facebook: FaFacebookF, Instagram: FaInstagram, YouTube: FaYoutube };
 const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map((label) => ({
@@ -75,7 +74,7 @@ const copy = {
 };
 
 function Separator() {
-  return <div className={styles.line} aria-hidden="true"><span className={styles.glow} /></div>;
+  return <div className="relative h-px bg-gray-stroke-500 pointer-events-none" aria-hidden="true"><span className="footer-border-glow absolute inset-0" /></div>;
 }
 
 export default function Footer({ lang }: { lang: Locale }) {
@@ -106,35 +105,44 @@ export default function Footer({ lang }: { lang: Locale }) {
   return (
     <FooterFrame>
       <Separator />
-      <div className={`site-frame ${styles.main}`}>
+      <div className="site-frame grid grid-cols-1 md:grid-cols-[minmax(36px,1fr)_auto_minmax(200px,max-content)] gap-6 md:gap-12 lg:gap-16 items-start py-12 px-[var(--gutter)]">
         <Logo lang={lang} />
-        <nav className={styles.groups} aria-label={data.nav}>
+        <nav className="flex flex-wrap gap-5 md:gap-9" aria-label={data.nav}>
           {groups.map(({ title, links }) => (
             <div key={title}>
-              <h2>{title}</h2>
-              <ul>
+              <h2 className="text-sm text-[var(--footer-note)]">{title}</h2>
+              <ul className="grid gap-1 mt-2">
                 {links.map(({ path, name }) => (
                   <li key={path}>
-                    <Link href={localize(lang, path)} prefetch={false}>{name}</Link>
+                    <Link
+                      href={localize(lang, path)}
+                      prefetch={false}
+                      className="inline-flex items-center min-h-6 text-[var(--footer-link)] text-base leading-6 font-medium hover:opacity-80 transition-opacity"
+                    >
+                      {name}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </nav>
-        <div className={styles.invitation}>
-          <h2>{data.heading}</h2>
-          <p>{data.description}</p>
-          <ContactLink label={data.action} className={styles.cta} />
+        <div className="max-w-xs md:text-right">
+          <h2 className="text-[var(--footer-link)] font-medium">{data.heading}</h2>
+          <p className="mt-1.5 text-xs leading-4 text-balance">{data.description}</p>
+          <ContactLink
+            label={data.action}
+            className="mt-4 px-5 text-xs bg-white text-purple-600 shadow-[inset_0_0_0_1px_var(--line)] dark:bg-periwinkle-50 dark:shadow-none [&_svg]:hidden"
+          />
         </div>
       </div>
 
       <Separator />
-      <div className={`site-frame ${styles.bottom}`}>
-        <div className={styles.legal}>
-          <p>{lang === "en" && "Copyright "}© {company.name}. {data.rights}</p>
-          <div className={styles.policies}>
-            <DropdownDetails className={styles.details}>
+      <div className="site-frame flex flex-col md:flex-row justify-between items-start md:items-center gap-6 p-6">
+        <div className="flex flex-wrap items-center gap-6">
+          <p className="text-xs">{lang === "en" && "Copyright "}© {company.name}. {data.rights}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <DropdownDetails className="relative">
               <summary>{data.details}</summary>
               <div>
                 <address>
@@ -144,7 +152,7 @@ export default function Footer({ lang }: { lang: Locale }) {
                 </address>
               </div>
             </DropdownDetails>
-            <DropdownDetails id="prywatnosc" className={styles.details}>
+            <DropdownDetails id="prywatnosc" className="relative">
               <summary>{data.privacy}</summary>
               <div>
                 <p>{data.contact} <a href={`mailto:${email}`}>{email}</a>.</p>
@@ -154,15 +162,22 @@ export default function Footer({ lang }: { lang: Locale }) {
             <CookieSettings />
           </div>
         </div>
-        <div className={styles.controls}>
-          <div className={styles.socials}>
+        <div className="flex flex-wrap items-center gap-6">
+          <div className="flex items-center gap-2">
             {socials.map(({ label, href, icon: Icon }) => (
-              <a key={label} aria-label={label} href={href} target="_blank" rel="noopener noreferrer">
+              <a
+                key={label}
+                aria-label={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--footer-link)] hover:opacity-80 transition-opacity"
+              >
                 <Icon size={19} aria-hidden="true" />
               </a>
             ))}
           </div>
-          <div className={styles.preferences}>
+          <div className="flex items-center gap-3">
             <ThemeSwitch compact />
             <LanguageSwitcher variant="footer" />
           </div>

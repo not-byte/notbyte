@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef } from "react";
-import styles from "./footer.module.css";
 
 export default function FooterFrame({ children }: { children: ReactNode }) {
   const footer = useRef<HTMLElement>(null);
@@ -46,10 +45,20 @@ export default function FooterFrame({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <footer ref={footer} className={styles.footer}>
-      <div className={styles.rails} aria-hidden="true">
-        <div className={styles.line}><span className={styles.glow} /></div>
-        <div className={styles.line}><span className={styles.glow} /></div>
+    <footer
+      ref={footer}
+      className="relative text-sm leading-5 text-[var(--muted)] dark:text-light-gray-500 [--footer-link:var(--ink)] [--footer-note:var(--muted)] dark:[--footer-link:theme(colors.periwinkle.100)] dark:[--footer-note:theme(colors.light-gray.500)]"
+    >
+      <div
+        className="absolute inset-y-0 inset-x-[var(--page-inset)] z-20 flex justify-between pointer-events-none"
+        aria-hidden="true"
+      >
+        <div className="relative w-px bg-gray-stroke-500 pointer-events-none">
+          <span className="footer-border-glow absolute inset-0" />
+        </div>
+        <div className="relative w-px bg-gray-stroke-500 pointer-events-none">
+          <span className="footer-border-glow absolute inset-0" />
+        </div>
       </div>
       {children}
     </footer>

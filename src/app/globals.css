@@ -1,6 +1,196 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --aspect-21-9: 21 / 9;
+
+  --breakpoint-usm: 420px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-wqhd: 2560px;
+  --breakpoint-4k: 3840px;
+
+  --font-display: var(--font-display);
+
+  --spacing-128: 32rem;
+  --radius-4xl: 2rem;
+
+  --color-white: hsla(0, 0%, 100%, 1);
+  --color-coral: hsla(15, 88%, 61%, 1);
+  --color-indian: hsla(0, 85%, 64%, 1);
+  --color-royal: hsla(281, 58%, 45%, 1);
+  --color-night: hsla(230, 13%, 9%, 1);
+
+  --color-night-50: hsla(230, 13%, 95%, 1);
+  --color-night-100: hsla(230, 13%, 88%, 1);
+  --color-night-200: hsla(230, 13%, 76%, 1);
+  --color-night-300: hsla(230, 13%, 62%, 1);
+  --color-night-400: hsla(230, 13%, 46%, 1);
+  --color-night-500: hsla(230, 13%, 32%, 1);
+  --color-night-600: hsla(230, 13%, 22%, 1);
+  --color-night-700: hsla(230, 13%, 15%, 1);
+  --color-night-800: hsla(230, 13%, 11%, 1);
+  --color-night-900: hsla(230, 13%, 9%, 1);
+
+  --color-periwinkle-50: hsla(220, 20%, 98%, 1);
+  --color-periwinkle-100: hsla(220, 20%, 94%, 1);
+  --color-periwinkle-200: hsla(220, 20%, 88%, 1);
+  --color-periwinkle-300: hsla(220, 20%, 78%, 1);
+  --color-periwinkle-400: hsla(220, 20%, 66%, 1);
+  --color-periwinkle-500: hsla(220, 20%, 54%, 1);
+  --color-periwinkle-600: hsla(220, 20%, 42%, 1);
+  --color-periwinkle-700: hsla(220, 20%, 32%, 1);
+  --color-periwinkle-800: hsla(220, 20%, 22%, 1);
+  --color-periwinkle-900: hsla(220, 20%, 14%, 1);
+
+  --color-gray-50: hsla(227, 10%, 95%, 1);
+  --color-gray-100: hsla(227, 10%, 88%, 1);
+  --color-gray-200: hsla(227, 10%, 76%, 1);
+  --color-gray-300: hsla(227, 10%, 62%, 1);
+  --color-gray-400: hsla(227, 10%, 48%, 1);
+  --color-gray-500: hsla(227, 10%, 36%, 1);
+  --color-gray-600: hsla(227, 10%, 28%, 1);
+  --color-gray-700: hsla(227, 10%, 21%, 1);
+  --color-gray-800: hsla(227, 10%, 17%, 1);
+  --color-gray-900: hsla(227, 10%, 11%, 1);
+
+  --color-gray-stroke-50: hsla(240, 2%, 95%, 1);
+  --color-gray-stroke-100: hsla(240, 2%, 88%, 1);
+  --color-gray-stroke-200: hsla(240, 2%, 76%, 1);
+  --color-gray-stroke-300: hsla(240, 2%, 64%, 1);
+  --color-gray-stroke-400: hsla(240, 2%, 52%, 1);
+  --color-gray-stroke-500: hsla(240, 2%, 42%, 1);
+  --color-gray-stroke-600: hsla(240, 2%, 34%, 1);
+  --color-gray-stroke-700: hsla(240, 2%, 26%, 1);
+  --color-gray-stroke-800: hsla(240, 2%, 16%, 1);
+  --color-gray-stroke-900: hsla(240, 2%, 10%, 1);
+
+  --color-light-gray-50: hsla(240, 16%, 96%, 1);
+  --color-light-gray-100: hsla(240, 16%, 90%, 1);
+  --color-light-gray-200: hsla(240, 16%, 82%, 1);
+  --color-light-gray-300: hsla(240, 16%, 75%, 1);
+  --color-light-gray-400: hsla(240, 16%, 69%, 1);
+  --color-light-gray-500: hsla(240, 16%, 56%, 1);
+  --color-light-gray-600: hsla(240, 16%, 44%, 1);
+  --color-light-gray-700: hsla(240, 16%, 34%, 1);
+  --color-light-gray-800: hsla(240, 16%, 24%, 1);
+  --color-light-gray-900: hsla(240, 16%, 16%, 1);
+
+  --color-violet-50: hsla(281, 58%, 96%, 1);
+  --color-violet-100: hsla(281, 58%, 90%, 1);
+  --color-violet-200: hsla(281, 58%, 80%, 1);
+  --color-violet-300: hsla(281, 58%, 70%, 1);
+  --color-violet-400: hsla(281, 58%, 62%, 1);
+  --color-violet-500: hsla(281, 58%, 55%, 1);
+  --color-violet-600: hsla(281, 58%, 45%, 1);
+  --color-violet-700: hsla(281, 58%, 36%, 1);
+  --color-violet-800: hsla(281, 58%, 27%, 1);
+  --color-violet-900: hsla(281, 58%, 18%, 1);
+
+  --color-coral-50: hsla(15, 88%, 96%, 1);
+  --color-coral-100: hsla(15, 88%, 90%, 1);
+  --color-coral-200: hsla(15, 88%, 80%, 1);
+  --color-coral-300: hsla(15, 88%, 72%, 1);
+  --color-coral-400: hsla(15, 88%, 66%, 1);
+  --color-coral-500: hsla(15, 88%, 61%, 1);
+  --color-coral-600: hsla(15, 88%, 50%, 1);
+  --color-coral-700: hsla(15, 88%, 40%, 1);
+  --color-coral-800: hsla(15, 88%, 30%, 1);
+  --color-coral-900: hsla(15, 88%, 20%, 1);
+
+  --color-coral-red-50: hsla(0, 85%, 96%, 1);
+  --color-coral-red-100: hsla(0, 85%, 90%, 1);
+  --color-coral-red-200: hsla(0, 85%, 82%, 1);
+  --color-coral-red-300: hsla(0, 85%, 74%, 1);
+  --color-coral-red-400: hsla(0, 85%, 68%, 1);
+  --color-coral-red-500: hsla(0, 85%, 64%, 1);
+  --color-coral-red-600: hsla(0, 85%, 52%, 1);
+  --color-coral-red-700: hsla(0, 85%, 42%, 1);
+  --color-coral-red-800: hsla(0, 85%, 32%, 1);
+  --color-coral-red-900: hsla(0, 85%, 22%, 1);
+
+  --color-purple-50: hsla(293, 41%, 95%, 1);
+  --color-purple-100: hsla(293, 41%, 88%, 1);
+  --color-purple-200: hsla(293, 41%, 76%, 1);
+  --color-purple-300: hsla(293, 41%, 64%, 1);
+  --color-purple-400: hsla(293, 41%, 52%, 1);
+  --color-purple-500: hsla(293, 41%, 44%, 1);
+  --color-purple-600: hsla(293, 41%, 39%, 1);
+  --color-purple-700: hsla(293, 41%, 30%, 1);
+  --color-purple-800: hsla(293, 41%, 22%, 1);
+  --color-purple-900: hsla(293, 41%, 14%, 1);
+}
+
+@utility bg-colors {
+  background-image: linear-gradient(30deg, var(--color-coral) 0%, var(--color-royal) 40%, var(--color-indian) 69%, var(--color-coral) 100%);
+}
+
+@utility bg-darkModeColors {
+  background-image: linear-gradient(30deg, var(--color-coral-900), var(--color-violet-900) 40%, var(--color-coral-red-900) 69%, var(--color-coral-900));
+}
+
+@utility border-colors {
+  border-color: linear-gradient(90deg, var(--color-coral) 0%, var(--color-royal) 40%, var(--color-indian) 69%, var(--color-coral) 100%);
+}
+
+@utility text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@utility text-shadow-md {
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@utility text-shadow-lg {
+  text-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+@utility text-shadow-xl {
+  text-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+}
+
+@utility text-shadow-2xl {
+  text-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+@utility text-shadow-none {
+  text-shadow: none;
+}
+
+@utility text-gradient-colors {
+  background-image: linear-gradient(30deg, var(--color-coral) 0%, var(--color-royal) 40%, var(--color-indian) 69%, var(--color-coral) 100%);
+  color: transparent;
+  background-clip: text;
+}
+
+@utility chipped-corner {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  &::after {
+    content: "";
+    width: 4rem;
+    height: 4rem;
+    position: absolute;
+    left: -2rem;
+    bottom: -2rem;
+    transform: rotate(45deg);
+  }
+}
+
+@utility chipped-corner-night {
+  &::after {
+    background-color: var(--color-night-900);
+  }
+}
+
+@utility chipped-corner-white {
+  &::after {
+    background-color: var(--color-white);
+  }
+}
 
 :root {
   color-scheme: light;
@@ -83,7 +273,7 @@ main > * + :is(section, .site-frame) {
 
 .site-hero::before {
   background:
-    radial-gradient(ellipse 48% 42% at 81% 69%, theme('colors.coral.500 / var(--hero-warmth)'), theme('colors.coral-red.500 / var(--hero-warmth)') 26%, transparent 80%),
+    radial-gradient(ellipse 48% 42% at 81% 69%, hsla(15, 88%, 61%, var(--hero-warmth)), hsla(0, 85%, 64%, var(--hero-warmth)) 26%, transparent 80%),
     radial-gradient(ellipse 64% 57% at 72% 61%, var(--color-purple-500) 10%, var(--color-violet-700) 42%, transparent 100%);
   mask-image: linear-gradient(black 62%, transparent);
   opacity: 0.33;
@@ -103,7 +293,7 @@ main > * + :is(section, .site-frame) {
 }
 
 .site-glow::before {
-  background: radial-gradient(ellipse 75% var(--glow-height, 55%) at 20% 85%, var(--color-coral-500), var(--color-coral-red-500) 22%, theme('colors.violet.700 / 70%') 48%, transparent 100%);
+  background: radial-gradient(ellipse 75% var(--glow-height, 55%) at 20% 85%, var(--color-coral-500), var(--color-coral-red-500) 22%, color-mix(in oklab, var(--color-violet-700) 70%, transparent) 48%, transparent 100%);
   mask-image: linear-gradient(black 52%, transparent);
   opacity: 0.25;
 }
@@ -116,4 +306,15 @@ main > * + :is(section, .site-frame) {
   :root {
     --gutter: 14px;
   }
+}
+
+.footer-border-glow {
+  background-attachment: fixed;
+  opacity: var(--glow-opacity, 0);
+  transition: opacity 0.2s ease-in-out;
+  background-image: radial-gradient(
+    240px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--color-periwinkle-700),
+    transparent 100%
+  );
 }
