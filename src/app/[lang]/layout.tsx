@@ -11,7 +11,6 @@ import ContactLink from "@/components/shared/ContactLink";
 import { fontFamily } from "@/lib/fonts";
 import "../globals.css";
 import Footer from "@/components/Footer";
-import { CookieBanner } from "@/components/Footer/CookieBanner";
 
 const icons = [
   {
@@ -125,7 +124,6 @@ export default async function RootLayout({
           <div id="dialog"></div>
           {children}
           <Footer lang={lang} />
-          <CookieBanner />
         </Providers>
       </body>
     </html>
