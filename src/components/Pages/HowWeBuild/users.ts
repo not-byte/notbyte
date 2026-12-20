@@ -1,5 +1,5 @@
 import { palette, withAlpha } from "@/lib/constants/palette";
-import { colorFade, ease, glow, path, rect, view, type Point } from "./geometry";
+import { colorFade, ease, glow, path, rect, view, type DrawingContext, type Point } from "./geometry";
 
 const { coral, periwinkle, purple, violet, "coral-red": red } = palette;
 const edge = withAlpha(purple[100], 0.27);
@@ -21,7 +21,7 @@ const heart: Point[] = [
   [1, 4], [1, 6], [-1, 6], [-1, 4], [-3, 4], [-3, 2], [-5, 2], [-5, 0], [-7, 0],
 ];
 
-export function drawUser(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, joy: number) {
+export function drawUser(ctx: DrawingContext, x: number, y: number, index: number, joy: number) {
   const { angle, skin, hair, shirt } = people[index];
   const cheer = ease(joy, 0, 0.82);
   const { point, slab } = view(ctx, { x, y, angle, scale: 1, tilt: 0.23 });

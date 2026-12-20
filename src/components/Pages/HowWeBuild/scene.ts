@@ -46,7 +46,7 @@ function floor(v: View, dark: boolean) {
   });
 }
 
-function pilotStatus(ctx: CanvasRenderingContext2D, monitor: number, dark: boolean, lang: Locale) {
+function pilotStatus(ctx: View["ctx"], monitor: number, dark: boolean, lang: Locale) {
   const paused = monitor >= 0.1 && monitor < 0.56;
   const label = monitor < 0.1 ? textFor(lang, "TRWA PILOTAŻ", "PILOT ACTIVE", "PILOTBETRIEB")
     : monitor < 0.34 ? textFor(lang, "PILOTAŻ WSTRZYMANY", "PILOT PAUSED", "PILOT PAUSIERT")

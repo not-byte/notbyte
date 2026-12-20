@@ -5,66 +5,74 @@ import { ArrowRight, RotateCcw, Split } from "lucide-react";
 import { useLocale } from "@/lib/providers";
 import { textFor } from "@/lib/i18n";
 import type { Example } from "./examples";
+import { createDiagramSurface } from "./surface";
 import styles from "./automation.module.css";
 
 export function Workflow({ example, blocked }: { example: Example; blocked: boolean }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const renderer = useRef<ReturnType<typeof createDiagramSurface> | null>(null);
+
+  useEffect(() => () => {
+    renderer.current?.dispose();
+    renderer.current = null;
+  }, []);
 
   useEffect(() => {
-    const element = canvas.current;
+    const element = host.current;
     if (!element || typeof IntersectionObserver === "undefined") return;
 
-    let disposed = false;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let visible = false;
     let cssWidth = 0;
-    let animate: FrameRequestCallback | undefined;
-    const schedule = () => {
-      if (visible && cssWidth && animate && !frame) frame = requestAnimationFrame(animate);
-    };
+    let startedAt: number | undefined;
+    let lastDraw = -Infinity;
+    let lastWidth = 0;
+    let finished = false;
+
+    function schedule() {
+      if (!visible || !cssWidth || document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!frame) {
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    function animate(now: number) {
+      frame = 0;
+      const width = Math.round(cssWidth * Math.min(window.devicePixelRatio, 2));
+      if (!element || !width || (finished && lastWidth === width)) return;
+      renderer.current ??= createDiagramSurface(element);
+      startedAt ??= now;
+      const progress = motion.matches || finished ? 1 : Math.min(1, (now - startedAt) / 950);
+      finished = progress === 1;
+      if (finished || lastWidth !== width || now - lastDraw >= 1000 / 30 - 1) {
+        lastWidth = width;
+        lastDraw = now;
+        renderer.current.draw({ width, start: example.start, end: example.end, blocked, progress });
+      }
+      if (!finished) schedule();
+    }
+
     const resize = new ResizeObserver(([entry]) => {
       cssWidth = entry.contentRect.width;
       schedule();
     });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      if (!visible) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        return;
-      }
-      if (animate) return schedule();
-      const ctx = element.getContext("2d");
-      if (!ctx) return;
-      import("./diagram").then(({ drawWorkflow }) => {
-        if (disposed || animate) return;
-        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        let startedAt: number | undefined;
-        let finished = false;
-        animate = (now) => {
-          frame = 0;
-          const width = Math.round(cssWidth * Math.min(window.devicePixelRatio, 2));
-          if (!width) return;
-          if (element.width !== width) {
-            element.width = width;
-            element.height = Math.round(width * 365 / 680);
-          } else if (finished) return;
-          startedAt ??= now;
-          const t = motion.matches || finished ? 1 : Math.min(1, (now - startedAt) / 950);
-          drawWorkflow(ctx, example, blocked, t);
-          finished = t === 1;
-          if (!finished) schedule();
-        };
-        schedule();
-      });
+      schedule();
     }, { threshold: 0.2 });
     resize.observe(element);
     observer.observe(element);
     // Browser zoom can change the pixel ratio without changing the CSS width.
     window.addEventListener("resize", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
     return () => {
-      disposed = true;
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+      motion.removeEventListener("change", schedule);
       resize.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);
@@ -73,7 +81,7 @@ export function Workflow({ example, blocked }: { example: Example; blocked: bool
 
   return (
     <div className={styles.diagram} aria-hidden="true">
-      <canvas ref={canvas} width="680" height="365" style={{ aspectRatio: "680 / 365" }} />
+      <div ref={host} style={{ aspectRatio: "680 / 365" }} />
       <span className={styles.input}>{example.input}</span>
       <span className={styles.chip}>{example.process}</span>
       <span className={styles.output} data-active={!blocked}>{example.output}</span>

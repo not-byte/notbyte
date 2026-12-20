@@ -126,10 +126,11 @@ try {
     await go("/pl");
     await read("/pl");
     await timing("startup");
-    const menu = 'button[aria-controls="primary-links"]';
+    const menu = 'summary[aria-controls="primary-links"]';
     await page.tap(menu);
-    await page.waitForSelector(menu + '[aria-expanded="true"]');
+    await page.waitForSelector("#primary-links", { visible: true });
     await page.tap(menu);
+    await page.waitForSelector("#primary-links", { hidden: true });
     await wait(400);
     await timing("menu");
     await page.tap("main a[aria-haspopup=dialog]");
@@ -261,6 +262,13 @@ try {
     );
     await page.setJavaScriptEnabled(false);
     await go("/pl");
+    // Both levels must work before the React bundle is available.
+    await page.tap(menu);
+    await page.waitForSelector("#primary-links", { visible: true });
+    await page.tap('summary[aria-controls="nav-services"]');
+    await page.waitForSelector("#nav-services a", { visible: true });
+    await page.tap(menu);
+    await page.waitForSelector("#primary-links", { hidden: true });
     assert(
         await page.waitForSelector('#projectForm a[href^="mailto:"]', {
             visible: true,

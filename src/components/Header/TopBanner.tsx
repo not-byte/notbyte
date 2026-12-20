@@ -12,7 +12,7 @@ export function TopBanner() {
   return (
     <div
       inert={!isAtTop}
-      className={`w-full overflow-hidden bg-violet-600 text-white transition-all duration-300 ease-in-out ${
+      className={`w-full overflow-hidden bg-violet-600 text-white motion-safe:transition-all motion-safe:duration-300 ease-in-out ${
         isAtTop ? 'max-h-12 opacity-100' : 'max-h-0 opacity-0'
       }`}
       aria-hidden={!isAtTop}

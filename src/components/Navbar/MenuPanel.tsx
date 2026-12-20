@@ -98,23 +98,23 @@ function getContent(panel: Panel, lang: Locale): Content {
   };
 }
 
-export default function MenuPanel({ panel, lang, open, onSelect }: {
+export default function MenuPanel({ panel, lang, preview, onSelect }: {
   panel: Panel;
   lang: Locale;
-  open: boolean;
+  preview: boolean;
   onSelect: () => void;
 }) {
   const { overview, cards, links } = getContent(panel, lang);
   const target = (href: string) => ({ href: localize(lang, href), onClick: onSelect, prefetch: false as const });
 
   return (
-    <div id={`nav-${panel}`} hidden={!open} className={styles.panel}>
+    <div id={`nav-${panel}`} className={styles.panel}>
       <div className={styles.cards}>
         {cards.map(({ href, label, description, visual }) => (
           <Link key={href} {...target(href)} className={styles.card}>
             <span className={styles.title}>{label}</span>
             <span className={styles.description}>{description}</span>
-            {open && <span aria-hidden="true" className={styles.visual}>{visual}</span>}
+            {preview && <span aria-hidden="true" className={styles.visual}>{visual}</span>}
           </Link>
         ))}
       </div>
