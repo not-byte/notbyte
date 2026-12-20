@@ -3,7 +3,7 @@ import { describe, expect, it, jest } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Providers from "@/lib/providers";
 
-const mockSend = jest.fn(async () => ({ error: false, message: "Otrzymaliśmy Twoją wiadomość." }));
+const mockSend = jest.fn(async (_form: FormData, _lang: string) => ({ error: false, message: "Otrzymaliśmy Twoją wiadomość." }));
 jest.mock("@/server-actions/navbarContact", () => ({ send: mockSend }));
 const { Contact } = jest.requireActual<typeof import("./Contact")>("./Contact");
 

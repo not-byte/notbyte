@@ -1,10 +1,13 @@
 'use client'
 
-import Link from 'next/link'
+import ContactTarget from '../shared/ContactTarget'
+import { useLocale } from '@/lib/providers'
+import { textFor } from '@/lib/i18n'
 import { useTopBanner } from '@/hooks/useTopBanner'
 
 export function TopBanner() {
   const { isAtTop } = useTopBanner()
+  const lang = useLocale()
 
   return (
     <div
@@ -16,10 +19,10 @@ export function TopBanner() {
     >
       <div className="w-full px-4 md:px-[84px]">
         <div className="flex items-center justify-center gap-2 border-x border-gray-stroke-500 px-6 py-2 text-xs font-medium">
-          <span>We are open for new projects in 2027.</span>
-          <Link href="?showDialog=y" scroll={false} aria-haspopup="dialog" className="underline hover:decoration-2">
-            Book a call
-          </Link>
+          <span>{textFor(lang, "Przyjmujemy projekty na 2027 rok.", "We are open for new projects in 2027.", "Wir nehmen Projekte für 2027 an.")}</span>
+          <ContactTarget className="underline hover:decoration-2">
+            {textFor(lang, "Omów projekt", "Discuss a project", "Projekt besprechen")}
+          </ContactTarget>
         </div>
       </div>
     </div>

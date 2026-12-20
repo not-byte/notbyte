@@ -1,3 +1,5 @@
+import { getServices as offers } from "@/lib/data/services";
+import { localize as urlFor } from "@/lib/i18n";
 import { getExamples } from "@/components/Content/Automation/examples";
 import { ArrowDown } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -52,6 +54,9 @@ export default async function Home(props: Props) {
         </div>
       </section>
       <Automation examples={getExamples(lang)} />
+      <div className="site-frame flex flex-wrap justify-center gap-x-6 gap-y-3 pb-12 text-sm">
+        {offers(lang).filter(s=>["/automatyzacja-procesow","/tworzenie-aplikacji","/agenci-ai"].includes(s.path)).map(s=><a key={s.path} href={urlFor(lang,s.path)} className="hover:underline">{s.name} ↗</a>)}
+      </div>
       <ProjectSection lang={lang} />
       <HowWeBuild lang={lang} />
       <About lang={lang} />

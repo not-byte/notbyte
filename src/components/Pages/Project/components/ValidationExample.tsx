@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Plus, RotateCcw } from "lucide-react";
-import { contactLimits, ContactSchema } from "@/lib/validators/contact";
+import { contactLimits } from "@/lib/validators/contactLimits";
 import { textFor } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers";
 import styles from "./examples.module.css";
@@ -15,7 +15,7 @@ export function ValidationExample() {
   const initial = textFor(lang, "Potrzebujemy strony", "We need a home page", "Wir planen eine App");
   const [message, setMessage] = useState(initial);
   const count = message.trim().length;
-  const valid = ContactSchema.shape.message.safeParse(message).success;
+  const valid = count >= messageMin && count <= messageMax;
   const missing = messageMin - count;
   const canComplete = missing === 1 && count < messageMax;
   return (

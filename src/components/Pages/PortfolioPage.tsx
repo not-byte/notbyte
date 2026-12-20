@@ -56,7 +56,7 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
             <p className={styles.description}>{project.demoHint}</p>
             <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">{project.technologies}</p>
             <div className={styles.links}>
-              <Link href={localize(lang, `/projects/${project.id}`)}>
+              <Link prefetch={false} href={localize(lang, `/projects/${project.id}`)}>
                 {project.linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>

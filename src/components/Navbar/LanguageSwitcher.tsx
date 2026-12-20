@@ -3,7 +3,7 @@
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 import DropdownDetails from "../shared/DropdownDetails";
-import { localeCookie, locales, localize, type Locale } from "@/lib/i18n";
+import { hasTranslation, localeCookie, locales, localize, type Locale } from "@/lib/i18n";
 import { preferenceDays } from "@/lib/preferences";
 import { useLocale } from "@/lib/providers";
 import { navigation } from "./copy";
@@ -24,6 +24,8 @@ type Props = { variant?: "navbar"; pathname: string } | { variant: "footer"; pat
 export default function LanguageSwitcher({ pathname, variant }: Props) {
   const lang = useLocale();
   const currentPath = usePathname();
+  const source = pathname ?? currentPath ?? "/";
+  const missing = !hasTranslation(source) || localize(lang, source) !== source;
   const footer = variant === "footer";
 
   return (
@@ -44,7 +46,7 @@ export default function LanguageSwitcher({ pathname, variant }: Props) {
         {locales.map((locale) => (
           <li key={locale}>
             <a
-              href={localize(locale, pathname ?? currentPath ?? "/")}
+              href={localize(locale, missing ? "/" : source)}
               lang={locale}
               hrefLang={locale}
               aria-current={lang === locale ? "page" : undefined}
@@ -52,7 +54,7 @@ export default function LanguageSwitcher({ pathname, variant }: Props) {
               onClick={(event) => {
                 remember(locale);
                 // The fragment can change without navigation (e.g. demos and process steps).
-                event.currentTarget.href = localize(locale, location.pathname + location.search + location.hash);
+                event.currentTarget.href = localize(locale, missing ? "/" : location.pathname + location.search + location.hash);
                 event.currentTarget.closest("details")?.removeAttribute("open");
               }}
             >

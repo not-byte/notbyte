@@ -4,8 +4,7 @@ import { useContext, useRef, useState } from "react";
 import { send } from "@/server-actions/navbarContact";
 import { company } from "@/lib/data/site";
 import { useLocale } from "@/lib/providers";
-import { contactLimits, validateContact } from "@/lib/validators/contact";
-import toast from "react-hot-toast";
+import { contactLimits } from "@/lib/validators/contactLimits";
 import DialogContext from "@/UI/Dialog/dialogContext";
 import { FormButton } from "./contactFormButton";
 
@@ -71,7 +70,12 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
   );
 
   const createContact = async (formData: FormData) => {
-    const fields = validateContact(formData, lang);
+    const validator = await import("@/lib/validators/contact").catch(() => null);
+    if (!validator) {
+      setError(text.failure);
+      return;
+    }
+    const fields = validator.validateContact(formData, lang);
     if (!fields.success) {
       const { message, path } = fields.error.issues[0];
       const field = String(path[0]);
@@ -94,7 +98,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
       if (onSent) {
         closeDialog();
         onSent();
-        toast.success(result.message);
+        void import("react-hot-toast").then(({ default: toast }) => toast.success(result.message));
       } else {
         setConfirmation(result.message);
       }
@@ -105,6 +109,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
 
   return (
     <form
+      data-contact=""
       action={createContact}
       aria-label={text.title}
       ref={form}
@@ -117,6 +122,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
       }}
       className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4"
     >
+      <noscript><a href="mailto:info@notbyte.com">Email · info@notbyte.com</a></noscript>
       <div className="min-w-0">
         <label htmlFor={`${formId}-name`}>{text.name}</label>
         <input

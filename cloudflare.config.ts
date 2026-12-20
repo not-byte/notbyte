@@ -3,7 +3,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 export default defineConfig({
     worker: defineWorker({
         name: "notbyte",
-        entrypoint: "vinext/server/fetch-handler",
+        entrypoint: "./src/worker.ts",
         compatibilityDate: "2026-12-19",
         workersDev: true,
         previewUrls: true,

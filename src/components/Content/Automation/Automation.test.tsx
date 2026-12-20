@@ -34,7 +34,9 @@ describe("Automation examples", () => {
     fireEvent(window, new Event("hashchange"));
     expect(screen.getByRole("status").textContent).toContain("oficjalnym wynikiem");
     expect(screen.getByRole<HTMLInputElement>("radio", { name: "Błędy w publikacjach" }).checked).toBe(true);
-    expect(screen.getByRole<HTMLSelectElement>("combobox").value).toBe("4");
+    const picker = screen.getByRole("combobox");
+    if (!(picker instanceof HTMLSelectElement)) throw Error("Expected a native select");
+    expect(picker.value).toBe("4");
     expect(screen.getByRole("button", { name: "Zamień wyniki drużyn" })).toBeTruthy();
   });
 
@@ -52,7 +54,8 @@ describe("Automation examples", () => {
     fireEvent.click(screen.getByRole("button", { name: "Usuń numer zamówienia" }));
     fireEvent.click(screen.getByRole("radio", { name: "Przepisywanie faktur" }));
     expect(window.location.hash).toBe("#invoice-validation");
-    const picker = screen.getByRole<HTMLSelectElement>("combobox");
+    const picker = screen.getByRole("combobox");
+    if (!(picker instanceof HTMLSelectElement)) throw Error("Expected a native select");
     expect(picker.selectedOptions[0].textContent).toEqual("Przepisywanie faktur");
     fireEvent.click(screen.getByRole("button", { name: "Zmień kwotę do zapłaty" }));
     expect(screen.getByRole("status").textContent).toContain("rozbieżnością");

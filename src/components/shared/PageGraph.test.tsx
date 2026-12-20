@@ -27,7 +27,16 @@ describe("Public page metadata", () => {
   it("publishes every translation exactly once with reciprocal language links", () => {
     const entries = sitemap();
     const urls = new Set(entries.map(entry => entry.url));
-    expect(urls.size).toBe(45);
+    const expected = locales.flatMap(lang => {
+      const paths = [
+        ...Object.values(getSite(lang)).map(page => page.path),
+        ...getServices(lang).map(service => service.path),
+        ...getGuides(lang).map(guide => guide.path),
+        ...getProjects(lang).map(project => "/projects/" + project.id),
+      ];
+      return paths.map(path => origin + localize(lang, path));
+    });
+    expect([...urls].sort()).toEqual(expected.sort());
     expect(entries).toHaveLength(urls.size);
     for (const { url, alternates } of entries) {
       const languages = alternates?.languages;

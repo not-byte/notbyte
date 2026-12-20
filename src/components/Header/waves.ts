@@ -53,7 +53,7 @@ export function createWaveRenderer(
   { bounds, anchor, hero, dpr, dark, ambient }: WaveLayout
 ) {
   const { canvas } = ctx;
-  const cssCell = Math.max(9, Math.sqrt(bounds.width * bounds.height / MAX_CELLS));
+  const cssCell = Math.max(bounds.width < 768 ? 10 : 9, Math.sqrt(bounds.width * bounds.height / MAX_CELLS));
   // Keep the grid density independent of the screen's pixel ratio. A larger
   // backing store adds little detail to these tiny monospace characters.
   const cell = Math.max(6, Math.min(12, Math.round(cssCell * dpr)));

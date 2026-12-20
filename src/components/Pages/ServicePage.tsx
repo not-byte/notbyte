@@ -52,13 +52,13 @@ function Illustration({ path, lang }: { path: string; lang: Locale }) {
 
 export default function ServicePage({ service, lang }: { service: Service; lang: Locale }) {
   const related = getServices(lang).find(item => item.path === service.related);
-  const guide = getGuides(lang).find(item => item.services.includes(service.path));
+  const guides = getGuides(lang).filter(item => item.services.includes(service.path));
   return (
     <main id="main" className={styles.content}>
       <header className="site-hero isolate" data-kind="service">
         <Header ambient />
         <div className={`site-frame ${styles.hero}`}>
-          <Link className={styles.back} href={localize(lang, "/")}><ArrowLeft size={15} aria-hidden="true" /> {navigation[lang].home}</Link>
+          <Link className={styles.back} prefetch={false} href={localize(lang, "/")}><ArrowLeft size={15} aria-hidden="true" /> {navigation[lang].home}</Link>
           <div>
             <h1>{service.heading}<span aria-hidden="true" className="text-coral">_</span></h1>
             <p className={styles.lead}>{service.lead}</p>
@@ -124,7 +124,8 @@ export default function ServicePage({ service, lang }: { service: Service; lang:
       <section className={`site-frame ${styles.row}`}>
         <h2>{textFor(lang, "Powiązane tematy", "Related reading", "Weitere Themen")}</h2>
         <div className="grid justify-items-start">
-          {guide && <Link className={styles.link} href={localize(lang, guide.path)}>{guide.title} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+          {["/tworzenie-aplikacji","/mvp-prototypy"].includes(service.path) && <Link className={styles.link} href={localize(lang,"/projects/tournament")}>Tournament <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+          {guides.map(guide => <Link key={guide.path} className={styles.link} href={localize(lang, guide.path)}>{guide.title} <ArrowUpRight size={16} aria-hidden="true" /></Link>)}
           {related && <Link className={styles.link} href={localize(lang, related.path)}>{related.name} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
         </div>
       </section>

@@ -4,14 +4,16 @@ import { demoText } from "@/components/Content/HarnessDemo/messages";
 import type { Service } from "@/lib/data/services";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { previewPost, testBuild } from "@/lib/scoreCheck";
-import { Banner } from "./Project/components/Banner";
 import { ValidationExample } from "./Project/components/ValidationExample";
 import ServiceCheck from "./ServiceCheck";
 import content from "@/app/content.module.css";
 import styles from "./serviceProof.module.css";
 
-function Preview({ path, lang }: { path: string; lang: Locale }) {
-  if (path === "/tworzenie-aplikacji") return <Banner id="tournament" />;
+async function Preview({ path, lang }: { path: string; lang: Locale }) {
+  if (path === "/tworzenie-aplikacji") {
+    const { Banner } = await import("./Project/components/Banner");
+    return <Banner id="tournament" />;
+  }
   if (path === "/tworzenie-stron") return <ValidationExample />;
 
   if (path === "/agenci-ai" || path === "/mvp-prototypy") {

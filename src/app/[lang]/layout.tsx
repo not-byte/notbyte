@@ -1,6 +1,7 @@
 import Providers from "@/lib/providers";
+import AgentTools from "@/components/AgentTools";
 import { initialThemeScript } from "@/lib/preferences";
-import { getSite, origin } from "@/lib/data/site";
+import { origin } from "@/lib/data/site";
 import { isLocale, locales, textFor } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
@@ -13,6 +14,7 @@ import "../globals.css";
 import Footer from "@/components/Footer";
 
 const icons = [
+  { url: "/dark/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
   {
     url: "/dark/favicon.ico",
     type: "image/x-icon",
@@ -59,20 +61,7 @@ const icons = [
   },
 ];
 
-const authors = [
-  {
-    name: "Przemek",
-    url: "https://github.com/botprzemek",
-  },
-  {
-    name: "Paweł",
-    url: "https://github.com/pawelos231",
-  },
-  {
-    name: "Łukasz",
-    url: "https://github.com/nozowymrozon",
-  },
-];
+const authors = [{ name: "notByte", url: origin + "/" }];
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -83,14 +72,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { homepage } = getSite(lang);
+  const missing = textFor(lang,"Nie znaleźliśmy tej strony","Page not found","Seite nicht gefunden");
   return {
     metadataBase: new URL(origin),
     title: {
-      default: `${homepage.title} | notByte`,
+      default: `${missing} | notByte`,
       template: "%s | notByte",
     },
-    description: homepage.description,
+    description: textFor(lang,"Wróć na stronę główną notByte.","Return to the notByte homepage.","Zurück zur Startseite von notByte."),
     icons,
     authors,
     manifest: "/site.webmanifest",
@@ -117,13 +106,14 @@ export default async function RootLayout({
           </a>
           <TopBanner />
           <Navbar>
-            <ContactLink label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
+            <ContactLink variant="nav" label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
           </Navbar>
           {/* not yet used, will be used for some external api calls */}
           <div id="progress_bar"></div>
           <div id="dialog"></div>
           {children}
           <Footer lang={lang} />
+          <AgentTools />
         </Providers>
       </body>
     </html>

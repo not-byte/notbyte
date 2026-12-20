@@ -2,14 +2,16 @@ import { isLocale, localize, textFor, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideChecklist from "@/components/Pages/GuideChecklist";
-import { GuideArt } from "@/components/shared/GuideArt";
+import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import { PageGraph } from "@/components/shared/PageGraph";
 import ContactLink from "@/components/shared/ContactLink";
 import { getGuides } from "@/lib/data/guides";
+import { guideDiagram, relatedGuides } from "@/lib/data/guideTopics";
 import { getServices } from "@/lib/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { modified, figures } from "@/lib/publication";
 import styles from "@/app/content.module.css";
 
 type Props = { params: Promise<{ lang: Locale; section: string; slug: string }> };
@@ -25,9 +27,10 @@ export function generateStaticParams({ params: { lang } }: { params: { lang: str
 async function currentGuide({ params }: Props) {
   const { lang, section, slug } = await params;
   if (!isLocale(lang)) notFound();
-  const guide = getGuides(lang).find(({ path }) => localize(lang, path) === `/${lang}/${section}/${slug}`);
+  const guides = getGuides(lang);
+  const guide = guides.find(({ path }) => localize(lang, path) === `/${lang}/${section}/${slug}`);
   if (!guide) notFound();
-  return { guide, lang };
+  return { guide, guides, lang };
 }
 
 export async function generateMetadata(props: Props) {
@@ -36,7 +39,7 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function GuidePage(props: Props) {
-  const { guide, lang } = await currentGuide(props);
+  const { guide, guides, lang } = await currentGuide(props);
   const related = getServices(lang).filter(item => guide.services.includes(item.path));
   return (
     <main id="main" className={styles.content}>
@@ -44,17 +47,26 @@ export default async function GuidePage(props: Props) {
         <header className="site-hero isolate" data-kind="article">
           <Header ambient />
           <div className={`site-frame ${styles.hero}`}>
-            <Link className={styles.back} href={localize(lang, "/poradniki")}><ArrowLeft size={15} aria-hidden="true" /> {textFor(lang, "Wszystkie poradniki", "All guides", "Alle Ratgeber")}</Link>
+            <Link className={styles.back} prefetch={false} href={localize(lang, "/poradniki")}><ArrowLeft size={15} aria-hidden="true" /> {textFor(lang, "Wszystkie poradniki", "All guides", "Alle Ratgeber")}</Link>
             <div>
               <span className={styles.topic}>{guide.topic} · {textFor(lang, "Zespół notByte", "The notByte team", "Das notByte-Team")}</span>
               <h1>{guide.title}</h1>
+              {modified(guide.path) && <p className="text-sm">{textFor(lang,"Aktualizacja","Updated","Aktualisiert")} <time dateTime={modified(guide.path)}>{modified(guide.path)}</time></p>}
               <p className={styles.lead}>{guide.lead}</p>
               <a className={`${styles.link} mt-4`} href="#checklist">
                 {textFor(lang, "Przejdź do listy kontrolnej", "Jump to the checklist", "Zur Checkliste")}
                 <ArrowDown size={16} aria-hidden="true" />
               </a>
             </div>
-            <div className={styles.art}><GuideArt path={guide.path} /></div>
+            <div className={styles.art}>
+              <ResponsiveImage
+                diagram
+                eager
+                sizes="(max-width: 364px) calc(90vw - 28px), (max-width: 767px) 300px, (max-width: 1280px) 37.5vw, 480px"
+                src={figures(localize(lang, guide.path))[1]}
+                alt={guideDiagram(guide.path, lang).alt}
+              />
+            </div>
           </div>
         </header>
         {guide.sections.map(({ heading, paragraphs }, index) => (
@@ -87,6 +99,13 @@ export default async function GuidePage(props: Props) {
             </Link>
           ))}
           <ContactLink className="mt-4 h-11 px-5 text-sm" />
+        </div>
+      </section>
+      <section className={`site-frame ${styles.row}`}>
+        <h2>{textFor(lang, "Powiązane poradniki", "Related guides", "Passende Ratgeber")}</h2>
+        <div className="grid justify-items-start">
+          {relatedGuides(guide.path, guides).map(g =>
+            <Link prefetch={false} key={g.path} className={styles.link} href={localize(lang,g.path)}>{g.title} <ArrowUpRight size={16} aria-hidden="true" /></Link>)}
         </div>
       </section>
       <PageGraph lang={lang} page={guide} />

@@ -39,7 +39,7 @@ const copy = {
     details: "Dane kontaktowe",
     privacy: "Prywatność",
     contact: "Formularz przesyła Twoje imię, adres e-mail i treść wiadomości do zespołu notByte. Na podany adres wysyłamy potwierdzenie i odpowiedź na zapytanie. W sprawach związanych z danymi napisz na",
-    cookies: `Plik notbyte_preferences przechowuje decyzję o zapisie motywu oraz, za Twoją zgodą, wybrany motyw. Możesz zmienić decyzję w ustawieniach cookies. Jeśli wybierzesz język w menu, zapiszemy go osobno w pliku ${localeCookie}. Oba pliki wygasają po ${preferenceDays} dniach.`,
+    cookies: `Plik notbyte_preferences przechowuje decyzję o zapisie motywu oraz, za Twoją zgodą, wybrany motyw. Możesz zmienić decyzję w ustawieniach cookies. Jeśli wybierzesz język w menu, zapiszemy go osobno w pliku ${localeCookie}. Opcjonalne notbyte_metrics zapamiętuje zgodę na pomiary wydajności. Pliki wygasają po ${preferenceDays} dniach.`,
   },
   en: {
     nav: "Footer navigation",
@@ -54,7 +54,7 @@ const copy = {
     details: "Contact details",
     privacy: "Privacy policy",
     contact: "The form sends your name, email address and message to notByte. We use your email address to confirm receipt and reply to your enquiry. For questions about your data, contact us at",
-    cookies: `The notbyte_preferences cookie stores your decision about saving the theme and, with your permission, your chosen theme. You can change this in the cookie settings. When you select a language from the menu, we save it separately in the ${localeCookie} cookie. Both cookies expire after ${preferenceDays} days.`,
+    cookies: `The notbyte_preferences cookie stores your decision about saving the theme and, with your permission, your chosen theme. You can change this in the cookie settings. When you select a language from the menu, we save it separately in the ${localeCookie} cookie. The optional notbyte_metrics cookie records your consent to performance measurement. Cookies expire after ${preferenceDays} days.`,
   },
   de: {
     nav: "Navigation in der Fußzeile",
@@ -69,7 +69,7 @@ const copy = {
     details: "Kontaktdaten",
     privacy: "Datenschutz",
     contact: "Das Formular übermittelt Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht an notByte. Wir nutzen Ihre E-Mail-Adresse für die Eingangsbestätigung und unsere Antwort. Bei Fragen zu Ihren Daten schreiben Sie uns an",
-    cookies: `Das Cookie notbyte_preferences speichert Ihre Entscheidung zur Darstellung und mit Ihrer Zustimmung auch den gewählten Modus. Sie können dies in den Cookie-Einstellungen ändern. Wenn Sie im Menü eine Sprache auswählen, speichern wir diese separat im Cookie ${localeCookie}. Beide Cookies laufen nach ${preferenceDays} Tagen ab.`,
+    cookies: `Das Cookie notbyte_preferences speichert Ihre Entscheidung zur Darstellung und mit Ihrer Zustimmung auch den gewählten Modus. Sie können dies in den Cookie-Einstellungen ändern. Wenn Sie im Menü eine Sprache auswählen, speichern wir diese separat im Cookie ${localeCookie}. Das optionale Cookie notbyte_metrics speichert Ihre Einwilligung zur Leistungsmessung. Die Cookies laufen nach ${preferenceDays} Tagen ab.`,
   },
 };
 
@@ -132,7 +132,8 @@ export default function Footer({ lang }: { lang: Locale }) {
           <p className="mt-1.5 text-xs leading-4 text-balance">{data.description}</p>
           <ContactLink
             label={data.action}
-            className="mt-4 px-5 text-xs bg-white text-purple-600 shadow-[inset_0_0_0_1px_var(--line)] dark:bg-periwinkle-50 dark:shadow-none [&_svg]:hidden"
+            variant="footer"
+            className="mt-4"
           />
         </div>
       </div>

@@ -1,19 +1,26 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { preferenceDays, readPreference, savePreference } from "@/lib/preferences";
+import { allowMetrics, setMetricsConsent, preferenceDays, readPreference, savePreference } from "@/lib/preferences";
 import { useLocale, useTheme } from "@/lib/providers";
 import styles from "./cookies.module.css";
 
-const subscribe = () => () => {};
+const Vitals = lazy(()=>import("./Vitals"));
+function subscribe(update: () => void) {
+  window.addEventListener("notbyte-preferences", update);
+  return () => window.removeEventListener("notbyte-preferences", update);
+}
+const metricsEnabled = () => allowMetrics() && !!document.querySelector('link[rel="canonical"]');
 const needsConsent = () => readPreference() === null;
 const hideOnServer = () => false;
 
 const messages = {
   pl: {
     title: "Pliki cookie",
+    metrics: "Pomiar wydajności",
+    metricsInfo: "Pozwól notByte mierzyć szybkość ładowania i reakcji strony. Przesyłamy wyniki, typ strony, język i klasę szerokości ekranu. Nie dołączamy adresu strony, danych z formularzy ani identyfikatora użytkownika.",
     notice: "Zapamiętujemy wybory dotyczące języka i plików cookie. Za Twoją zgodą zapiszemy też jasny lub ciemny motyw.",
     settings: "Ustawienia cookies",
     close: "Zamknij ustawienia cookies",
@@ -27,6 +34,8 @@ const messages = {
   },
   en: {
     title: "Cookies",
+    metrics: "Performance measurement",
+    metricsInfo: "Allow notByte to measure loading and response times. We send the measurements, page type, language and screen size category. We exclude URLs, form data and user identifiers.",
     notice: "We remember your language and cookie choices. With your permission, we’ll also save your light or dark theme.",
     settings: "Cookie settings",
     close: "Close cookie settings",
@@ -40,6 +49,8 @@ const messages = {
   },
   de: {
     title: "Cookies",
+    metrics: "Leistungsmessung",
+    metricsInfo: "Erlauben Sie notByte, Lade- und Reaktionszeiten zu messen. Wir senden Messwerte, Seitentyp, Sprache und Bildschirmgrößenklasse. Wir senden keine Seitenadressen, Formulardaten oder Nutzerkennungen.",
     notice: "Wir speichern Ihre Sprachwahl und Ihre Cookie-Einstellungen. Mit Ihrer Zustimmung merken wir uns auch den hellen oder dunklen Modus.",
     settings: "Cookie-Einstellungen",
     close: "Cookie-Einstellungen schließen",
@@ -61,13 +72,18 @@ export default function CookieSettings() {
   const showNotice = useSyncExternalStore(subscribe, needsConsent, hideOnServer) && !dismissed;
   const [remember, setRemember] = useState(false);
 
+  const [metrics,setMetrics]=useState(false);
+  const enabled = useSyncExternalStore(subscribe, metricsEnabled, hideOnServer);
+
   function openSettings() {
+    setMetrics(allowMetrics());
     const saved = readPreference();
     setRemember(saved === "dark" || saved === "light");
     dialog.current?.showModal();
   }
 
-  function save(allowTheme: boolean) {
+  function save(allowTheme: boolean, measure = false) {
+    setMetricsConsent(measure);
     savePreference(allowTheme ? resolvedTheme : "essential");
     try {
       // Remove the previous theme setting stored by next-themes.
@@ -77,10 +93,12 @@ export default function CookieSettings() {
     }
     if (dialog.current?.open) dialog.current.close();
     setDismissed(true);
+    window.dispatchEvent(new Event("notbyte-preferences"));
   }
 
   return (
     <>
+      {enabled && <Suspense fallback={null}><Vitals /></Suspense>}
       <button type="button" className={styles.settings} aria-haspopup="dialog" onClick={openSettings}>
         {text.settings}
       </button>
@@ -137,9 +155,15 @@ export default function CookieSettings() {
           />
           <span id="theme-description">{text.themeInfo}</span>
         </label>
+        <label className={styles.row}>
+          <span className="font-medium">{text.metrics}</span>
+          <input type="checkbox" checked={metrics} onChange={event=>setMetrics(event.target.checked)}
+            aria-label={text.metrics} aria-describedby="metrics-description" className="size-5 cursor-pointer accent-royal" />
+          <span id="metrics-description">{text.metricsInfo}</span>
+        </label>
         <div className={styles.actions}>
           <button type="button" onClick={() => save(false)}>{text.essentialOnly}</button>
-          <button type="button" onClick={() => save(remember)}>{text.save}</button>
+          <button type="button" onClick={() => save(remember, metrics)}>{text.save}</button>
         </div>
       </dialog>
     </>

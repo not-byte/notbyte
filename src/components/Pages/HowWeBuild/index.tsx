@@ -44,15 +44,41 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
     let drag: number | null = null;
     let previous = "";
     let origin = 0;
+    let displayWidth = 0;
+
+    const measure = (articleTop: number) => {
+      // Use the same reading line as the browser's chapter anchors.
+      origin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+        + parseFloat(getComputedStyle(chapters[0]).scrollMarginTop);
+      displayWidth = surface.clientWidth;
+      const layout = chapters.map((section) => ({
+        top: section.getBoundingClientRect().top - articleTop,
+        beats: Array.from(section.children, (beat) => {
+          const { top, bottom, height } = beat.getBoundingClientRect();
+          return { top: top - articleTop, bottom: bottom - articleTop, height };
+        }),
+      }));
+      const width = Math.round(displayWidth * Math.min(devicePixelRatio, 2));
+      if (surface.width !== width) {
+        surface.width = width;
+        surface.height = Math.round(width * 500 / 640);
+        previous = "";
+      }
+      return layout;
+    };
+    let layout: ReturnType<typeof measure> | undefined;
 
     const draw = () => {
       frame = 0;
-      const tops = chapters.map((section) => section.getBoundingClientRect().top);
-      const index = Math.max(0, tops.filter((top) => top <= origin + 1).length - 1);
-      const current = chapters[index];
-      const beats = Array.from(current.children, (el) => el.getBoundingClientRect());
+      // Scroll moves the whole article. Keep beats and both viewport lines
+      // in article coordinates so only one DOM measurement changes per frame.
+      const articleTop = article.getBoundingClientRect().top;
+      layout ??= measure(articleTop);
+      const line = origin - articleTop;
+      let index = 0;
+      while (index + 1 < layout.length && layout[index + 1].top <= line + 1) index++;
       const stage = stages[index].slug;
-      const progress = storyPosition(stage, beats, origin, window.innerHeight, reduced.matches);
+      const progress = storyPosition(stage, layout[index].beats, line, window.innerHeight - articleTop, reduced.matches);
       const key = `${stage}/${progress}/${rotation}`;
       if (previous === key) return;
       previous = key;
@@ -65,16 +91,8 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
       if (!frame) frame = requestAnimationFrame(draw);
     }
 
-    const measure = () => {
-      // Use the same reading line as the browser's chapter anchors.
-      origin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-        + parseFloat(getComputedStyle(chapters[0]).scrollMarginTop);
-      const width = Math.round(surface.clientWidth * Math.min(devicePixelRatio, 2));
-      if (surface.width !== width) {
-        surface.width = width;
-        surface.height = Math.round(width * 500 / 640);
-      }
-      previous = "";
+    const invalidateLayout = () => {
+      layout = undefined;
       schedule();
     };
     const start = (event: PointerEvent) => {
@@ -83,8 +101,8 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
       surface.setPointerCapture(event.pointerId);
     };
     const move = (event: PointerEvent) => {
-      if (drag === null || !event.isPrimary) return;
-      rotation -= (event.clientX - drag) * 2 * Math.PI / surface.clientWidth;
+      if (drag === null || !event.isPrimary || !displayWidth) return;
+      rotation -= (event.clientX - drag) * 2 * Math.PI / displayWidth;
       drag = event.clientX;
       schedule();
     };
@@ -96,22 +114,26 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
       schedule();
     };
 
-    const resize = new ResizeObserver(measure);
+    const resize = new ResizeObserver(invalidateLayout);
     resize.observe(surface);
     resize.observe(article);
+    for (const section of chapters) {
+      resize.observe(section, { box: "border-box" });
+      for (const beat of section.children) resize.observe(beat, { box: "border-box" });
+    }
     reduced.addEventListener("change", schedule);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", invalidateLayout);
     window.addEventListener("scroll", schedule, { passive: true });
     surface.addEventListener("pointerdown", start);
     surface.addEventListener("pointermove", move);
     surface.addEventListener("lostpointercapture", stop);
     surface.addEventListener("keydown", rotate);
-    measure();
+    schedule();
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       reduced.removeEventListener("change", schedule);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", invalidateLayout);
       window.removeEventListener("scroll", schedule);
       surface.removeEventListener("pointerdown", start);
       surface.removeEventListener("pointermove", move);

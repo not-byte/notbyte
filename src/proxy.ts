@@ -15,13 +15,29 @@ function countryCode(headers: Headers) {
 
 export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
-    if (isLocale(url.pathname.split("/")[1])) return NextResponse.next();
+    const prefix = url.pathname.split("/")[1];
+    const explicit = isLocale(prefix);
+    const path = explicit ? url.pathname.slice(prefix.length + 1) : url.pathname;
+    const stage = path.match(/^\/how-we-build\/(brief|build|test|fix|verify|review|deploy|monitor)$/)?.[1];
+    const person = path.match(/^\/profiles\/([^/]+)$/)?.[1];
+    const member = person && new Map([
+        ["Pawel_Linek", "development"], ["Lukasz_Ganczaryk", "testing"], ["Przemyslaw_Szymanski", "release"],
+    ]).get(person);
+    const oldImage = path.match(/^\/projects\/(tournament|post_manager)\/opengraph-image$/);
+    if (explicit && oldImage) {
+        url.pathname = `/cards/${prefix}--projects--${oldImage[1]}.png`;
+        return NextResponse.redirect(url, 308);
+    }
+    if (explicit && !stage && !member) return NextResponse.next();
 
-    const lang = preferredLocale(
+    const lang = explicit ? prefix : preferredLocale(
         request.cookies.get(localeCookie)?.value,
         countryCode(request.headers),
     );
-    url.pathname = localize(lang, url.pathname);
+    url.pathname = localize(lang, stage ? "/how-we-build" : member ? "/" : path);
+    if (stage) url.hash = stage === "verify" ? "review" : stage;
+    if (member) url.hash = "team-" + member;
+    if (explicit) return NextResponse.redirect(url, 308);
     const response = NextResponse.redirect(url, 307);
     response.headers.set("Cache-Control", "private, no-store");
     return response;

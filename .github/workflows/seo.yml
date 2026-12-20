@@ -1,0 +1,46 @@
+name: SEO regression
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BENCH_ORIGIN: http://127.0.0.1:4250
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npx tsc --noEmit --incremental false
+      - name: Audit production build
+        run: |
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4250 --strictPort &
+          pid=$!
+          trap 'kill "$pid" ${proxy:-} || true' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 "$BENCH_ORIGIN/sitemap.xml" -o /dev/null
+          kill -0 "$pid"
+          npm run test:seo
+          npm run test:browser
+          node scripts/compressed.mjs &
+          proxy=$!
+          export BENCH_ORIGIN=http://127.0.0.1:4254
+          curl -fsS --compressed --retry 20 --retry-connrefused --retry-delay 1 "$BENCH_ORIGIN/pl" -o /dev/null
+          kill -0 "$proxy"
+          BENCH_COMPRESSED=1 BENCH_RUNS=3 npm run bench
+      - name: Save audit results, Lighthouse reports and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-lighthouse
+          path: benchmarks/results/
+          if-no-files-found: warn
+          retention-days: 7

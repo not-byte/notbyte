@@ -2,9 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight, Bot, Box, Cable, PanelsTopLeft, Play, Users, type LucideIcon } from "lucide-react";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { navigation } from "./copy";
-import { ProjectPreview } from "./ProjectPreview";
-import { CodePreview, WorkflowPreview } from "./ServicePreview";
+import dynamic from "next/dynamic";
 import styles from "./menu.module.css";
+
+const ProjectPreview = dynamic(() => import("./ProjectPreview").then(m => m.ProjectPreview));
+const CodePreview = dynamic(() => import("./ServicePreview").then(m => m.CodePreview));
+const WorkflowPreview = dynamic(() => import("./ServicePreview").then(m => m.WorkflowPreview));
 
 export type Panel = "services" | "projects";
 

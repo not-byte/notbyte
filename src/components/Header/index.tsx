@@ -23,6 +23,7 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
         let visible = false;
         let frame = 0;
         let lastDraw = 0;
+        let resumeTimer: number | undefined;
         let preparedFor = "";
         let renderer: ReturnType<typeof createSurface> | undefined;
 
@@ -55,7 +56,7 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
 
         const animate = (now: number) => {
             const delta = now - lastDraw;
-            const fps = mobile.matches ? 12 : 24;
+            const fps = mobile.matches ? 10 : 24;
             const interval = 1000 / fps;
             if (delta >= interval - 1) {
                 elapsed.current += delta / 1000;
@@ -77,11 +78,21 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
 
         const updateAnimation = () => {
             cancelAnimationFrame(frame);
-            if (visible && !document.hidden) {
+            if (visible && !document.hidden && resumeTimer === undefined) {
                 frame = requestAnimationFrame(start);
             }
         };
 
+        const onScroll = () => {
+            if (!visible || !mobile.matches || reducedMotion.matches) return;
+            cancelAnimationFrame(frame);
+            window.clearTimeout(resumeTimer);
+            resumeTimer = window.setTimeout(() => {
+                resumeTimer = undefined;
+                updateAnimation();
+            }, 120);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
             updateAnimation();
@@ -96,6 +107,8 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
 
         return () => {
             cancelAnimationFrame(frame);
+            window.clearTimeout(resumeTimer);
+            window.removeEventListener("scroll", onScroll);
             renderer?.dispose();
             observer.disconnect();
             resizer.disconnect();

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { modified } from "@/lib/publication";
 import { guidesPage, homepage, origin, portfolioPage, processPage } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
 import { guides } from "@/lib/data/guides";
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return paths.flatMap(path => locales.map(lang => ({
     url: origin + localize(lang, path),
+    ...(modified(path) && { lastModified: modified(path) }),
     alternates: { languages: alternateUrls(path) },
   })));
 }
