@@ -133,6 +133,20 @@ try {
     await page.waitForSelector("#primary-links", { hidden: true });
     await wait(400);
     await timing("menu");
+    // The top banner must scroll away without moving the first anchor
+    // underneath the sticky navigation during a smooth scroll.
+    await page.tap('a[href="#work"]');
+    await page.waitForFunction(() => {
+        const work = document.getElementById("work").getBoundingClientRect();
+        const header = document.querySelector("body > header").getBoundingClientRect();
+        return location.hash === "#work" && Math.abs(work.top - header.bottom) < 2;
+    }, { timeout: 5000 });
+    await wait(350);
+    assert(await page.evaluate(() =>
+        Math.abs(document.getElementById("work").getBoundingClientRect().top -
+            document.querySelector("body > header").getBoundingClientRect().bottom) < 2
+    ), "First project section obscured by navigation");
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.tap("main a[aria-haspopup=dialog]");
     await page.waitForSelector("dialog[open],[role=dialog]", { visible: true });
     await page.keyboard.press("Escape");
