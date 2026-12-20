@@ -38,4 +38,5 @@ public/llms*.txt
 public/_headers
 public/favicon.ico
 public/inter-pl.woff2
+public/inter-latin.woff2
 public/maskable-512.png
