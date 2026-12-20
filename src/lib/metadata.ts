@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { assetsFor, modified } from "./publication";
 import { company, origin } from "./data/site";
-import { defaultLocale, locales, localize, regionalLocale, textFor, type Locale } from "./i18n";
+import { defaultLocale, locales, localize, regionalLocale, type Locale } from "./i18n";
 
 export interface PageInfo {
   path: string;
@@ -18,21 +19,23 @@ export function alternateUrls(path: string) {
 export function pageMetadata({ path, title, description }: PageInfo, lang: Locale): Metadata {
   const url = origin + localize(lang, path);
   const fullTitle = `${title} | ${company.name}`;
-  const project = path.startsWith("/projects/");
+  const assets = assetsFor(lang, path);
   const image = {
-    url: project ? url + "/opengraph-image" : origin + "/opengraph-image.jpg",
-    alt: project ? fullTitle : textFor(lang, "Logo notByte", "notByte logo", "notByte-Logo"),
+    url: origin + assets.image,
+    alt: fullTitle,
     width: 1200,
     height: 630,
   };
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url, languages: alternateUrls(path) },
+    robots: { googleBot: { "max-image-preview": "large" } },
+    alternates: { canonical: url, languages: alternateUrls(path), types: { "text/markdown": origin + assets.markdown } },
     openGraph: {
       locale: regionalLocale[lang].replace("-", "_"),
       alternateLocale: locales.filter(other => other !== lang).map(other => regionalLocale[other].replace("-", "_")),
       type: path.startsWith("/poradniki/") ? "article" : "website",
+      ...(modified(path) && { modifiedTime: modified(path) }),
       url,
       siteName: company.name,
       title: fullTitle,

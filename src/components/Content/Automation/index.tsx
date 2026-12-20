@@ -17,31 +17,55 @@ export function Workflow({ example, blocked }: { example: Example; blocked: bool
     let disposed = false;
     let frame = 0;
     let visible = false;
-    let startedAt: number | undefined;
+    let cssWidth = 0;
+    let animate: FrameRequestCallback | undefined;
+    const schedule = () => {
+      if (visible && cssWidth && animate && !frame) frame = requestAnimationFrame(animate);
+    };
+    const resize = new ResizeObserver(([entry]) => {
+      cssWidth = entry.contentRect.width;
+      schedule();
+    });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      cancelAnimationFrame(frame);
-      if (!visible) return;
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        return;
+      }
+      if (animate) return schedule();
       const ctx = element.getContext("2d");
       if (!ctx) return;
       import("./diagram").then(({ drawWorkflow }) => {
-        if (disposed || !visible) return;
-        cancelAnimationFrame(frame);
+        if (disposed || animate) return;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const now = performance.now();
-        const start = startedAt ??= now;
-        const animate = (now: number) => {
-          const t = motion.matches ? 1 : Math.min(1, Math.max(0, now - start) / 950);
+        let startedAt: number | undefined;
+        let finished = false;
+        animate = (now) => {
+          frame = 0;
+          const width = Math.round(cssWidth * Math.min(window.devicePixelRatio, 2));
+          if (!width) return;
+          if (element.width !== width) {
+            element.width = width;
+            element.height = Math.round(width * 365 / 680);
+          } else if (finished) return;
+          startedAt ??= now;
+          const t = motion.matches || finished ? 1 : Math.min(1, (now - startedAt) / 950);
           drawWorkflow(ctx, example, blocked, t);
-          if (t < 1) frame = requestAnimationFrame(animate);
-          else observer.disconnect();
+          finished = t === 1;
+          if (!finished) schedule();
         };
-        animate(now);
+        schedule();
       });
     }, { threshold: 0.2 });
+    resize.observe(element);
     observer.observe(element);
+    // Browser zoom can change the pixel ratio without changing the CSS width.
+    window.addEventListener("resize", schedule);
     return () => {
       disposed = true;
+      window.removeEventListener("resize", schedule);
+      resize.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
@@ -49,7 +73,7 @@ export function Workflow({ example, blocked }: { example: Example; blocked: bool
 
   return (
     <div className={styles.diagram} aria-hidden="true">
-      <canvas ref={canvas} width="1360" height="730" />
+      <canvas ref={canvas} width="680" height="365" style={{ aspectRatio: "680 / 365" }} />
       <span className={styles.input}>{example.input}</span>
       <span className={styles.chip}>{example.process}</span>
       <span className={styles.output} data-active={!blocked}>{example.output}</span>

@@ -1,28 +1,28 @@
 "use client";
 
-import Link from "next/link";
+import ContactTarget from "./ContactTarget";
 import { ArrowUpRight } from "lucide-react";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
-import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/providers";
 import { navigation } from "@/components/Navbar/copy";
 
-export default function ContactLink({ className, label }: { className?: string; label?: string }) {
+const variants = {
+  nav: "h-9 px-4 text-[13px] bg-[var(--ink)] text-[color:var(--page-bg)]",
+  footer: "h-9 px-5 text-xs bg-white text-purple-600 shadow-[inset_0_0_0_1px_var(--line)] dark:bg-periwinkle-50 dark:shadow-none [&_svg]:hidden",
+  content: "bg-[var(--ink)] text-[color:var(--page-bg)]",
+};
+
+type Props = { className?: string; label?: string; variant?: keyof typeof variants };
+
+export default function ContactLink({ className = "", label, variant = "content" }: Props) {
   const lang = useLocale();
   return (
-    <Link
-      href="?showDialog=y"
-      prefetch={false}
-      scroll={false}
-      aria-haspopup="dialog"
-      className={cn(
-        "relative isolate inline-flex h-9 min-h-11 md:min-h-0 items-center justify-center gap-3 whitespace-nowrap bg-[var(--ink)] px-4 text-[13px] font-medium text-[color:var(--page-bg)] outline-offset-4 dark:[&>canvas]:mix-blend-multiply",
-        className
-      )}
+    <ContactTarget
+      className={`relative isolate inline-flex min-h-11 md:min-h-0 items-center justify-center gap-3 whitespace-nowrap font-medium outline-offset-4 dark:[&>canvas]:mix-blend-multiply ${variants[variant]} ${className}`}
     >
       <GlitchSweep surface="button" />
       <span className="relative">{label ?? navigation[lang].discuss}</span>
       <ArrowUpRight aria-hidden="true" size={16} className="relative" />
-    </Link>
+    </ContactTarget>
   );
 }

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import Link from "next/link";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
 import { ProjectArt } from "@/components/shared/ProjectArt";
@@ -18,11 +18,9 @@ export function ProjectLink({ lang, project }: { lang: Locale; project: SmallPro
     >
       {featured ? (
         <div className={styles.photo}>
-          <Image
+          <ResponsiveImage
             src={tournamentPhoto}
             alt=""
-            fill
-            className="object-cover"
             sizes="(min-width: 1500px) 672px, (min-width: 920px) 46vw, calc(90vw - 28px)"
           />
         </div>

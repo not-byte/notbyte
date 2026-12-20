@@ -91,7 +91,7 @@ function screen(ctx: Context, [x, y]: Point, icon: Screen, lift: number) {
 }
 
 export function drawWorkflow(ctx: Context, example: Example, blocked: boolean, progress: number) {
-  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.setTransform(ctx.canvas.width / 680, 0, 0, ctx.canvas.height / 365, 0, 0);
   ctx.clearRect(0, 0, 680, 365);
   ctx.lineJoin = "round";
   const first = ease(progress, 0, 0.45);

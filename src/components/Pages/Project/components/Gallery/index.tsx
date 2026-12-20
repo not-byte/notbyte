@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import Image from "next/image";
+import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import { useRef, useState } from "react";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
 import { textFor } from "@/lib/i18n";
@@ -64,11 +65,9 @@ function ProjectImages({ images, archiveLabel }: { images: Picture[]; archiveLab
               className={`group relative w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-royal dark:focus-visible:outline-coral ${mosaic ? "" : "aspect-[4/3]"}`}
             >
               <span className="sr-only">{textFor(lang, "Powiększ", "Enlarge", "Vergrößern")} </span>
-              <Image
+              <ResponsiveImage
                 src={src}
                 alt={alt}
-                fill
-                className="object-cover"
                 sizes={index === 0
                   ? "(min-width: 1500px) 576px, (min-width: 768px) 40vw, calc(90vw - 28px)"
                   : "(min-width: 1500px) 350px, (min-width: 768px) 24vw, calc(46vw - 18px)"}

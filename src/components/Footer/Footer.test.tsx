@@ -59,7 +59,7 @@ describe('Footer Component', () => {
       ['/#o-nas', 'O nas'],
       ['/#team', 'Nasz zespół'],
       ['/#kontakt', 'Kontakt'],
-      ['?showDialog=y', 'Napisz do nas'],
+      ['/#kontakt', 'Napisz do nas'],
     ];
     for (const [href, name] of destinations) {
       assert.equal(screen.getByRole('link', { name }).getAttribute('href'), localize('pl', href));
@@ -72,7 +72,7 @@ describe('Footer Component', () => {
   ])('uses the %s navigation and contact labels', (lang, name, href, cta) => {
     render(<Providers lang={lang}><Footer lang={lang} /></Providers>);
     assert.equal(screen.getByRole('link', { name }).getAttribute('href'), href);
-    assert.equal(screen.getByRole('link', { name: cta }).getAttribute('href'), '?showDialog=y');
+    assert.equal(screen.getByRole('link', { name: cta }).getAttribute('href'), `/${lang}#kontakt`);
     assert(screen.getByText(/notbyte_locale/));
   });
 

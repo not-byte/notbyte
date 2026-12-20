@@ -1,12 +1,8 @@
 import { z } from "zod";
 import type { Locale } from "@/lib/i18n";
 
-export const contactLimits = {
-  name: 50,
-  email: 100,
-  messageMin: 20,
-  messageMax: 400,
-};
+import { contactLimits } from "./contactLimits";
+export { contactLimits };
 
 const errors = {
   pl: {

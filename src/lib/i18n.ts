@@ -5,64 +5,142 @@ export const defaultLocale: Locale = "en";
 export const regionalLocale = { pl: "pl-PL", en: "en-GB", de: "de-DE" };
 
 export function isLocale(value: unknown): value is Locale {
-  return locales.some(locale => locale === value);
+    return locales.some((locale) => locale === value);
 }
 
 // Keys are the original paths used by content, bookmarks and existing inbound links.
 const paths: Record<string, Record<Locale, string>> = {
-  "/how-we-build": { pl: "/jak-pracujemy", en: "/how-we-build", de: "/zusammenarbeit" },
-  "/realizacje": { pl: "/realizacje", en: "/work", de: "/referenzen" },
-  "/tworzenie-aplikacji": { pl: "/tworzenie-aplikacji", en: "/custom-applications", de: "/individuelle-software" },
-  "/automatyzacja-procesow": { pl: "/automatyzacja-procesow", en: "/process-automation", de: "/prozessautomatisierung" },
-  "/tworzenie-stron": { pl: "/tworzenie-stron", en: "/web-development", de: "/webentwicklung" },
-  "/integracje-systemow": { pl: "/integracje-systemow", en: "/system-integration", de: "/systemintegration" },
-  "/mvp-prototypy": { pl: "/mvp-prototypy", en: "/mvp-prototypes", de: "/mvp-prototypen" },
-  "/agenci-ai": { pl: "/agenci-ai", en: "/ai-agents", de: "/ki-agenten" },
-  "/poradniki": { pl: "/poradniki", en: "/guides", de: "/ratgeber" },
-  "/poradniki/ile-kosztuje-strona-internetowa": {
-    pl: "/poradniki/ile-kosztuje-strona-internetowa",
-    en: "/guides/business-website-cost",
-    de: "/ratgeber/kosten-firmenwebsite",
-  },
-  "/poradniki/automatyzacja-w-malej-firmie": {
-    pl: "/poradniki/automatyzacja-w-malej-firmie",
-    en: "/guides/small-business-automation",
-    de: "/ratgeber/automatisierung-in-kleinen-unternehmen",
-  },
-  "/poradniki/proof-of-concept-a-mvp": {
-    pl: "/poradniki/proof-of-concept-a-mvp",
-    en: "/guides/proof-of-concept-vs-mvp",
-    de: "/ratgeber/proof-of-concept-oder-mvp",
-  },
+    "/poradniki/zwrot-z-automatyzacji": {
+        pl: "/poradniki/zwrot-z-automatyzacji",
+        en: "/guides/automation-roi",
+        de: "/ratgeber/automatisierung-rentabilitaet",
+    },
+    "/poradniki/ocena-agenta-ai": {
+        pl: "/poradniki/ocena-agenta-ai",
+        en: "/guides/ai-agent-evaluation",
+        de: "/ratgeber/ki-agenten-testen",
+    },
+    "/poradniki/synchronizacja-erp-crm": {
+        pl: "/poradniki/synchronizacja-erp-crm",
+        en: "/guides/erp-crm-sync",
+        de: "/ratgeber/erp-crm-abgleich",
+    },
+    "/poradniki/api-czy-robot": {
+        pl: "/poradniki/api-czy-robot",
+        en: "/guides/api-vs-browser-automation",
+        de: "/ratgeber/api-oder-browser",
+    },
+    "/poradniki/kontrola-kodu-ai": {
+        pl: "/poradniki/kontrola-kodu-ai",
+        en: "/guides/ai-code-review",
+        de: "/ratgeber/ki-code-pruefung",
+    },
+    "/poradniki/harness-testowy": {
+        pl: "/poradniki/harness-testowy",
+        en: "/guides/test-harness",
+        de: "/ratgeber/test-harness",
+    },
+    "/how-we-build": {
+        pl: "/jak-pracujemy",
+        en: "/how-we-build",
+        de: "/zusammenarbeit",
+    },
+    "/realizacje": { pl: "/realizacje", en: "/work", de: "/referenzen" },
+    "/tworzenie-aplikacji": {
+        pl: "/tworzenie-aplikacji",
+        en: "/custom-applications",
+        de: "/individuelle-software",
+    },
+    "/automatyzacja-procesow": {
+        pl: "/automatyzacja-procesow",
+        en: "/process-automation",
+        de: "/prozessautomatisierung",
+    },
+    "/tworzenie-stron": {
+        pl: "/tworzenie-stron",
+        en: "/web-development",
+        de: "/webentwicklung",
+    },
+    "/integracje-systemow": {
+        pl: "/integracje-systemow",
+        en: "/system-integration",
+        de: "/systemintegration",
+    },
+    "/mvp-prototypy": {
+        pl: "/mvp-prototypy",
+        en: "/mvp-prototypes",
+        de: "/mvp-prototypen",
+    },
+    "/agenci-ai": { pl: "/agenci-ai", en: "/ai-agents", de: "/ki-agenten" },
+    "/poradniki": { pl: "/poradniki", en: "/guides", de: "/ratgeber" },
+    "/poradniki/ile-kosztuje-strona-internetowa": {
+        pl: "/poradniki/ile-kosztuje-strona-internetowa",
+        en: "/guides/business-website-cost",
+        de: "/ratgeber/kosten-firmenwebsite",
+    },
+    "/poradniki/automatyzacja-w-malej-firmie": {
+        pl: "/poradniki/automatyzacja-w-malej-firmie",
+        en: "/guides/small-business-automation",
+        de: "/ratgeber/automatisierung-in-kleinen-unternehmen",
+    },
+    "/poradniki/proof-of-concept-a-mvp": {
+        pl: "/poradniki/proof-of-concept-a-mvp",
+        en: "/guides/proof-of-concept-vs-mvp",
+        de: "/ratgeber/proof-of-concept-oder-mvp",
+    },
 };
 
-const originals = new Map(Object.entries(paths).flatMap(([key, variants]) =>
-  Object.values(variants).map(path => [path, key] as const)
-));
+const originals = new Map(
+    Object.entries(paths).flatMap(([key, variants]) =>
+        Object.values(variants).map((path) => [path, key] as const),
+    ),
+);
 
 export function logicalPath(pathname: string) {
-  const segment = pathname.split("/")[1];
-  const path = isLocale(segment) ? pathname.slice(segment.length + 1) || "/" : pathname;
-  return originals.get(path) ?? path;
+    const segment = pathname.split("/")[1];
+    const path = isLocale(segment)
+        ? pathname.slice(segment.length + 1) || "/"
+        : pathname;
+    return originals.get(path) ?? path;
 }
 
 export function localize(lang: Locale, href: string): string {
-  if (!href.startsWith("/") || href.startsWith("//")) return href;
-  const path = href.split(/[?#]/, 1)[0];
-  const key = logicalPath(path);
-  const target = paths[key]?.[lang] ?? key;
-  return "/" + lang + (target === "/" ? "" : target) + href.slice(path.length);
+    if (!href.startsWith("/") || href.startsWith("//")) return href;
+    const path = href.split(/[?#]/, 1)[0];
+    const key = logicalPath(path);
+    const target = paths[key]?.[lang] ?? key;
+    return (
+        "/" + lang + (target === "/" ? "" : target) + href.slice(path.length)
+    );
 }
 
-export function preferredLocale(saved: unknown, country: string | null): Locale {
-  if (isLocale(saved)) return saved;
-  switch (country?.trim().toUpperCase()) {
-  case "PL": return "pl";
-  case "DE": case "AT": case "CH": case "LI": return "de";
-  default: return defaultLocale;
-  }
+export function hasTranslation(pathname: string) {
+    const key = logicalPath(pathname);
+    return (
+        key === "/" ||
+        Object.hasOwn(paths, key) ||
+        /^\/projects\/(post_manager|tournament)$/.test(key)
+    );
+}
+
+export function preferredLocale(
+    saved: unknown,
+    country: string | null,
+): Locale {
+    if (isLocale(saved)) return saved;
+    switch (country?.trim().toUpperCase()) {
+        case "PL":
+            return "pl";
+        case "DE":
+        case "AT":
+        case "CH":
+        case "LI":
+            return "de";
+        default:
+            return defaultLocale;
+    }
 }
 
 export function textFor(lang: Locale, pl: string, en: string, de: string) {
-  return { pl, en, de }[lang];
+    return { pl, en, de }[lang];
 }

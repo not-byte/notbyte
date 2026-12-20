@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./..");
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
@@ -317,4 +317,10 @@ main > * + :is(section, .site-frame) {
     var(--color-periwinkle-700),
     transparent 100%
   );
+}
+
+@media (scripting: none) {
+  form[data-contact] > :not(noscript) {
+    display: none !important;
+  }
 }

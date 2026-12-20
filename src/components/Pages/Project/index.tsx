@@ -37,6 +37,10 @@ export default function ProjectDetails({ lang, project }: { lang: Locale; projec
               {project.archiveLabel && (
                 <ArchiveLink label={project.archiveLabel} src={project.bannerUrl} alt={project.bannerAlt} />
               )}
+              <Link prefetch={false} href={localize(lang, project.id === "tournament" ? "/poradniki/proof-of-concept-a-mvp" : "/poradniki/automatyzacja-w-malej-firmie")}>
+                {project.id === "tournament" ? textFor(lang, "Od prototypu do MVP", "From prototype to MVP", "Vom Prototyp zum MVP") : textFor(lang,"Jak wybrać proces do automatyzacji","Choosing a process to automate","Einen Prozess für die Automatisierung auswählen")}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
               {project.related.map(({ href, label }) => (
                 <Link key={href} href={localize(lang, href)}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
               ))}

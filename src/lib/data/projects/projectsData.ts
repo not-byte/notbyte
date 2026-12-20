@@ -138,7 +138,6 @@ function postManagerDetails(lang: Locale): ProjectDetails {
     related: [
       { href: "/automatyzacja-procesow", label: { pl: "Automatyzacja procesów", en: "Process automation", de: "Prozessautomatisierung" }[lang] },
       { href: "/integracje-systemow", label: { pl: "Integracje systemów", en: "System integration", de: "Systemintegration" }[lang] },
-      { href: "/poradniki/automatyzacja-w-malej-firmie", label: { pl: "Co zautomatyzować w małej firmie?", en: "What can a small business automate?", de: "Was können kleine Unternehmen automatisieren?" }[lang] },
     ],
     bannerUrl: "/notbyte_dev.jpg",
     milestones: [{ name: projectStart[lang], date: "2024-04-10" }],

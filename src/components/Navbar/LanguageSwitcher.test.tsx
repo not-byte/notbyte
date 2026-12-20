@@ -15,7 +15,7 @@ describe("Language switcher", () => {
     const path = "/de/ratgeber/kosten-firmenwebsite";
     window.history.replaceState(null, "", path);
     render(<Providers lang="de"><LanguageSwitcher pathname={path} /></Providers>);
-    fireEvent.click(screen.getByLabelText("Sprache ändern (Deutsch)"));
+    fireEvent.click(document.querySelector("summary")!);
     expect(screen.getByRole("link", { name: "Deutsch" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Polski" }).getAttribute("href")).toBe("/pl/poradniki/ile-kosztuje-strona-internetowa");
     expect(document.cookie).toBe("");
@@ -27,9 +27,20 @@ describe("Language switcher", () => {
     expect(document.cookie).toBe(`${localeCookie}=en`);
   });
 
+  it("keeps the same fallback before and after hydration on an invalid language alias", () => {
+    window.history.replaceState(null, "", "/en/realizacje");
+    render(<Providers lang="en"><LanguageSwitcher pathname="/en/realizacje" /></Providers>);
+    fireEvent.click(document.querySelector("summary")!);
+    const link = screen.getByRole("link", { name: "Polski" });
+    expect(link.getAttribute("href")).toBe("/pl");
+    link.addEventListener("click", event => event.preventDefault());
+    fireEvent.click(link);
+    expect(link.getAttribute("href")).toBe("/pl");
+  });
+
   it("closes on Escape without setting a preference", () => {
     render(<LanguageSwitcher pathname="/pl" />);
-    const summary = screen.getByLabelText("Zmień język (Polski)");
+    const summary = document.querySelector("summary")!;
     fireEvent.click(summary);
     const option = screen.getByRole("link", { name: "English" });
     fireEvent.keyDown(option, { key: "Escape" });

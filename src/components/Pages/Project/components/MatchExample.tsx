@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { previewPost } from "@/lib/scoreCheck";
@@ -20,12 +20,10 @@ export function MatchExample() {
   return (
     <figure className={`${styles.panel} ${styles.scoreboard}`}>
       <span className="absolute inset-0">
-        <Image
+        <ResponsiveImage
           src={tournamentPhoto}
           sizes="(min-width: 1500px) 656px, (min-width: 820px) 45vw, calc(90vw - 28px)"
-          fill
-          preload
-          className="object-cover"
+          eager
           alt=""
         />
         <GlitchSweep surface="project" />

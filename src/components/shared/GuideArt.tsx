@@ -77,6 +77,12 @@ function Prototype({ glass, face, orange }: Artwork) {
 }
 
 const covers = {
+"/poradniki/zwrot-z-automatyzacji":Report,
+"/poradniki/ocena-agenta-ai":Prototype,
+"/poradniki/synchronizacja-erp-crm":Report,
+"/poradniki/api-czy-robot":Website,
+"/poradniki/kontrola-kodu-ai":Website,
+"/poradniki/harness-testowy":Prototype,
   "/poradniki/ile-kosztuje-strona-internetowa": Website,
   "/poradniki/automatyzacja-w-malej-firmie": Report,
   "/poradniki/proof-of-concept-a-mvp": Prototype,

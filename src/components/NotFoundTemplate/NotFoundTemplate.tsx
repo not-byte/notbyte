@@ -11,6 +11,7 @@ export default function NotFoundTemplate() {
   const lang = useLocale();
   return (
     <main id="main" className="site-hero isolate">
+      <span id="missing-page" hidden />
       <Header ambient />
       <div className="site-frame flex min-h-[60svh] flex-col items-center justify-center px-[var(--gutter)] py-20 text-center">
         <p className="mb-5 text-sm font-medium tracking-wide">
