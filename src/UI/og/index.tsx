@@ -1,11 +1,37 @@
 import { ImageResponse } from "next/og";
 import { brand, logoPath } from "@/lib/constants/brand";
 import { palette, withAlpha } from "@/lib/constants/palette";
+import { textFor } from "@/lib/i18n";
+import type { PublicPage } from "@/lib/publicPages";
 import type { SmallProject } from "@/lib/model/project";
 
 export const projectOgSize = { width: 1200, height: 630 };
 
-export function projectOgImage({ title, summary, kind, status }: SmallProject) {
+export function projectOgImage(project: SmallProject) {
+  return ogCard(project);
+}
+
+export function pageOgImage(entry: PublicPage) {
+  const { lang, page } = entry;
+  const t = textFor.bind(null, lang);
+  const section = {
+    homepage: "notbyte.com",
+    service: t("Usługi", "Services", "Leistungen"),
+    guide: t("Poradniki", "Guides", "Ratgeber"),
+    guidesPage: t("Poradniki", "Guides", "Ratgeber"),
+    processPage: t("Współpraca", "How we work", "Zusammenarbeit"),
+    portfolioPage: t("Realizacje", "Projects", "Referenzen"),
+    project: t("Realizacje", "Projects", "Referenzen"),
+    topic: entry.kind === "topic" ? entry.page.topic : "",
+  };
+  return ogCard({ title: page.title, kind: section[entry.kind], status: lang.toUpperCase() });
+}
+
+type Card = Pick<SmallProject, "title" | "kind" | "status"> & { summary?: string };
+
+function ogCard({ title, summary, kind, status }: Card) {
+  const longestWord = Math.max(...title.split(" ").map(word => word.length));
+  const size = Math.min(title.length > 50 ? 72 : title.length > 34 ? 80 : 96, Math.floor(1660 / longestWord));
   const line = `1px solid ${withAlpha(palette["light-gray"][100], 0.2)}`;
   return new ImageResponse(
     <div
@@ -41,12 +67,16 @@ export function projectOgImage({ title, summary, kind, status }: SmallProject) {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 42px" }}>
-          <div style={{ display: "flex", fontSize: 104, letterSpacing: -5 }}>
-            {title}<span style={{ color: brand.coral }}>_</span>
+          <div style={{ fontSize: size, lineHeight: 1.07, letterSpacing: -size * 0.045 }}>
+            {title}
           </div>
-          <div style={{ marginTop: 22, maxWidth: 850, fontSize: 35, lineHeight: 1.35 }}>
-            {summary}
-          </div>
+          {summary ? (
+            <div style={{ marginTop: 22, maxWidth: 850, fontSize: 35, lineHeight: 1.35 }}>
+              {summary}
+            </div>
+          ) : (
+            <div style={{ marginTop: 38, width: 110, height: 7, background: brand.coral }} />
+          )}
         </div>
       </div>
     </div>,

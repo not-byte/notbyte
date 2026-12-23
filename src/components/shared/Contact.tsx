@@ -1,11 +1,11 @@
 "use client";
 
 import { useContext, useRef, useState } from "react";
+import { contactPrompt } from "@/lib/data/contactPrompts";
 import { send } from "@/server-actions/navbarContact";
 import { company } from "@/lib/data/site";
 import { useLocale } from "@/lib/providers";
-import { contactLimits, validateContact } from "@/lib/validators/contact";
-import toast from "react-hot-toast";
+import { contactLimits } from "@/lib/validators/contactLimits";
 import DialogContext from "@/UI/Dialog/dialogContext";
 import { FormButton } from "./contactFormButton";
 
@@ -52,7 +52,7 @@ const messages = {
   },
 };
 
-export const Contact = ({ onSent }: { onSent?: () => void }) => {
+export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathname?: string }) => {
   const lang = useLocale();
   const text = messages[lang];
   const formId = onSent ? "contactForm" : "projectForm";
@@ -71,7 +71,12 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
   );
 
   const createContact = async (formData: FormData) => {
-    const fields = validateContact(formData, lang);
+    const validator = await import("@/lib/validators/contact").catch(() => null);
+    if (!validator) {
+      setError(text.failure);
+      return;
+    }
+    const fields = validator.validateContact(formData, lang);
     if (!fields.success) {
       const { message, path } = fields.error.issues[0];
       const field = String(path[0]);
@@ -85,6 +90,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
     setInvalid("");
     setError("");
     try {
+      formData.set("sourcePath", window.location.pathname);
       const result = await send(formData, lang);
       if (result.error) {
         setError(result.message);
@@ -94,7 +100,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
       if (onSent) {
         closeDialog();
         onSent();
-        toast.success(result.message);
+        void import("react-hot-toast").then(({ default: toast }) => toast.success(result.message));
       } else {
         setConfirmation(result.message);
       }
@@ -159,7 +165,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
           </span>
         </div>
         <p id={`${formId}-hint`} className={`mt-1 ${hintStyle}`}>
-          {text.hint}
+          {contactPrompt(pathname, lang) ?? text.hint}
         </p>
         <textarea
           id={`${formId}-message`}

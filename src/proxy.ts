@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isLocale, localeCookie, localize, preferredLocale } from "@/lib/i18n";
+import { isLocale, localeCookie, localize, preferredLocale, translations } from "@/lib/i18n";
 
 // Only use a country code supplied by the reverse proxy. No IP lookups in the browser.
 function countryCode(headers: Headers) {
@@ -16,7 +16,8 @@ export function proxy(request: NextRequest) {
   if (isLocale(url.pathname.split("/")[1])) return NextResponse.next();
 
   const lang = preferredLocale(request.cookies.get(localeCookie)?.value, countryCode(request.headers));
-  url.pathname = localize(lang, url.pathname);
+  const available = translations(url.pathname);
+  url.pathname = localize(available.includes(lang) ? lang : available[0], url.pathname);
   const response = NextResponse.redirect(url, 307);
   response.headers.set("Cache-Control", "private, no-store");
   return response;

@@ -10,6 +10,59 @@
   padding: clamp(42px, 5vw, 82px) var(--gutter) clamp(36px, 4vw, 64px);
 }
 
+.intro {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  max-width: 70ch;
+  margin-top: -12px;
+  line-height: 1.6;
+}
+
+.copy p {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+}
+
+.copy svg {
+  justify-self: center;
+  margin-top: .81em;
+  transform: translateY(-50%);
+  color: var(--ink);
+}
+.copy p + p svg, .offer svg { color: var(--accent); }
+.copy p + p { margin-top: 16px; }
+
+.offer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 4vw, 72px);
+  padding-top: clamp(28px, 4vw, 64px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+
+.offer h2, .offer .price {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.offer h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.offer h3 a:hover { text-decoration: underline; }
+.offer svg { flex-shrink: 0; }
+.offer p { margin-top: 16px; }
+.offer p:not(.price) { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.lead > a { margin-top: 24px; }
+
 .switch {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -188,6 +241,11 @@
 }
 
 @media (max-width: 767px) {
+  .offer { grid-template-columns: 1fr; }
+  .lead { display: contents; }
+  .lead p, .offer p { margin-top: 8px; }
+  .lead p { margin-top: -14px; }
+  .lead > a { order: 1; justify-self: start; margin-top: 0; }
   .steps {
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
@@ -264,4 +322,26 @@
 
   .copy { margin-bottom: 6px; }
   .action { margin-top: 12px; }
+}
+
+.other {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+.other a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.other svg { color: var(--accent); flex: none; }
+.other a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .other { display: grid; }
+  .lead h3 { margin-top: -8px; }
 }

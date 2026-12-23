@@ -52,7 +52,7 @@ describe('Footer Component', () => {
       ['/mvp-prototypy', 'MVP i prototypy'],
       ['/agenci-ai', 'Agenci AI dla firm'],
       ['/realizacje', 'Realizacje'],
-      ['/realizacje#demo', 'Interaktywne demo'],
+      ['/#automation', 'Interaktywne demo'],
       ['/how-we-build', 'Jak pracujemy'],
       ['/poradniki', 'Poradniki'],
       ['/#faq', 'FAQ'],

@@ -21,6 +21,7 @@ describe("Navigation dropdowns", () => {
     const services = screen.getByRole("button", { name: navigation[lang].services });
     const projects = screen.getByRole("button", { name: navigation[lang].projects });
     const servicePaths = getServices(lang).map(({ path }) => localize(lang, path));
+    servicePaths.splice(2, 0, localize(lang, "/#pricing"));
     const projectPaths = ["/realizacje", ...getSmallProjects(lang).map(({ id }) => `/projects/${id}`)];
 
     expect(openPanel(services).map(link => link.getAttribute("href"))).toEqual(servicePaths);

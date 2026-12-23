@@ -5,6 +5,7 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: "standalone",
+    images: { formats: ["image/avif", "image/webp"] },
     allowedDevOrigins: ["127.0.0.1"],
     outputFileTracingRoot: root,
     turbopack: { root },

@@ -9,7 +9,15 @@ export function isLocale(value: unknown): value is Locale {
 }
 
 // Keys are the original paths used by content, bookmarks and existing inbound links.
-const paths: Record<string, Record<Locale, string>> = {
+const paths: Record<string, Partial<Record<Locale, string>>> = {
+  "/agent-ai-do-obslugi-maili": { pl: "/agent-ai-do-obslugi-maili", en: "/ai-email-automation" },
+  "/automatyzacja-obiegu-faktur": { pl: "/automatyzacja-obiegu-faktur", en: "/invoice-processing-automation" },
+  "/integracja-crm-z-erp": { pl: "/integracja-crm-z-erp", en: "/crm-erp-integration" },
+  "/kalkulator-roi-automatyzacji": { pl: "/kalkulator-roi-automatyzacji", en: "/automation-roi-calculator" },
+  "/automatyzacja-raportow-excel": { pl: "/automatyzacja-raportow-excel" },
+  "/excel-to-web-app": { en: "/excel-to-web-app" },
+  "/poradniki/ile-kosztuje-agent-ai": { pl: "/poradniki/ile-kosztuje-agent-ai" },
+  "/poradniki/mvp-development-cost-poland": { en: "/guides/mvp-development-cost-poland" },
   "/how-we-build": { pl: "/jak-pracujemy", en: "/how-we-build", de: "/zusammenarbeit" },
   "/realizacje": { pl: "/realizacje", en: "/work", de: "/referenzen" },
   "/tworzenie-aplikacji": { pl: "/tworzenie-aplikacji", en: "/custom-applications", de: "/individuelle-software" },
@@ -46,10 +54,26 @@ export function logicalPath(pathname: string) {
   return originals.get(path) ?? path;
 }
 
+export function translations(path: string) {
+  const variants = paths[logicalPath(path)];
+  return variants ? locales.filter(lang => variants[lang]) : locales;
+}
+
+// A language switch can lead to the parent when there is no equivalent article.
+const parents: Record<string, string> = {
+  "/agent-ai-do-obslugi-maili": "/agenci-ai",
+  "/automatyzacja-obiegu-faktur": "/automatyzacja-procesow",
+  "/integracja-crm-z-erp": "/integracje-systemow",
+  "/kalkulator-roi-automatyzacji": "/poradniki/automatyzacja-w-malej-firmie",
+  "/automatyzacja-raportow-excel": "/automatyzacja-procesow",
+  "/excel-to-web-app": "/tworzenie-aplikacji",
+};
+
 export function localize(lang: Locale, href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   const path = href.split(/[?#]/, 1)[0];
   const key = logicalPath(path);
+  if (paths[key] && !paths[key][lang]) return localize(lang, parents[key] ?? "/poradniki");
   const target = paths[key]?.[lang] ?? key;
   return "/" + lang + (target === "/" ? "" : target) + href.slice(path.length);
 }

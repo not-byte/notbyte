@@ -12,7 +12,7 @@ const scanGlow = colorFade(coral[400], 0.65);
 const cornerGuide = withAlpha(violet[300], 0.62);
 const passGlow = colorFade(coral[400], 0.45);
 const failGlow = colorFade(red[600], 0.86);
-const phoneGlow = colorFade(violet[500], 0.59);
+const panelGlow = colorFade(violet[500], 0.59);
 
 const firstRun = testBuild(true).checks;
 const rerun = testBuild(false).checks;
@@ -91,25 +91,31 @@ export function scan(v: View, t: number, failedRun: boolean, opacity: number) {
   ctx.restore();
 }
 
-// Bring up the editor’s phone next to the module during the private review.
 export function editorPreview(ctx: CanvasRenderingContext2D, t: number, reveal: number, lang: Locale) {
   if (!reveal) return;
   const draft = t < 0.52 ? original : corrected;
   const accent = draft.blocked ? red[400] : coral[300];
   ctx.save();
   ctx.globalAlpha = reveal;
-  ctx.translate(476, 238 + 90 * (1 - reveal));
-  ctx.rotate(-0.09);
-  glow(ctx, [0, 0], 214, phoneGlow);
-  path(ctx, rect(-7, 5, 224, 374, 22), purple[700], violet[200], 2);
-  path(ctx, rect(0, 0, 224, 374, 22), night[900], violet[100], 2);
-  path(ctx, rect(0, 0, 207, 358, 17), periwinkle[900], periwinkle[500]);
-  path(ctx, rect(0, -166, 52, 8, 4), night[900]);
+  const y = 206 + 96 * (1 - reveal);
+  const beam = ctx.createLinearGradient(255, 249, 441, y);
+  beam.addColorStop(0, withAlpha(violet[200], .42));
+  beam.addColorStop(1, withAlpha(violet[400], .02));
+  path(ctx, [[230, 239], [365, y - 120], [589, y + 100]], beam);
+  glow(ctx, [230, 239], 34, panelGlow);
+  ctx.translate(474, y);
+  ctx.transform(1, -.13, 0, 1, 0, 0);
+  glow(ctx, [0, 0], 193, panelGlow);
+  path(ctx, rect(-6, 6, 248, 280, 12), withAlpha(violet[300], .12), violet[400]);
+  path(ctx, rect(0, 0, 248, 280, 12), withAlpha(night[900], .86), violet[200], 1.6);
+  for (const sign of [-1, 1]) {
+    path(ctx, [[sign * 124, -108], [sign * 124, -128], [sign * 112, -140], [sign * 91, -140]], undefined, violet[50], 3);
+  }
   ctx.textAlign = "center";
   ctx.fillStyle = violet[200];
   ctx.font = "600 16px ui-monospace, monospace";
-  ctx.fillText(textFor(lang, "PODGLĄD WPISU", "POST PREVIEW", "BEITRAGSVORSCHAU"), 0, -124);
-  path(ctx, [[-85, -103], [85, -103]], undefined, periwinkle[500]);
+  ctx.fillText(textFor(lang, "PODGLĄD WPISU", "POST PREVIEW", "BEITRAGSVORSCHAU"), 0, -109);
+  path(ctx, [[-99, -90], [99, -90]], undefined, periwinkle[500]);
   ctx.fillStyle = palette.white;
   ctx.font = `500 18px ${fontFamily}`;
   ctx.fillText("Falcons – Wolves", 0, -62);
@@ -117,15 +123,14 @@ export function editorPreview(ctx: CanvasRenderingContext2D, t: number, reveal: 
   ctx.fillStyle = accent;
   ctx.fillText(draft.score, 0, 4);
   for (const [i, width] of [162, 146, 98].entries()) {
-    path(ctx, rect(-81 + width / 2, 36 + i * 14, width, 5), periwinkle[500]);
+    path(ctx, rect(-81 + width / 2, 25 + i * 12, width, 5), periwinkle[500]);
   }
-  path(ctx, rect(0, 117, 176, 44, 6), accent);
+  path(ctx, rect(0, 94, 194, 40, 4), accent);
   ctx.fillStyle = purple[900];
   ctx.font = `600 16px ${fontFamily}`;
   const action = draft.blocked
     ? textFor(lang, "Sprawdź wynik", "Check score", "Ergebnis prüfen")
     : textFor(lang, "Do akceptacji", "For approval", "Zur Freigabe");
-  ctx.fillText(action, 0, 123);
-  path(ctx, rect(0, 165, 60, 3), violet[200]);
+  ctx.fillText(action, 0, 100);
   ctx.restore();
 }

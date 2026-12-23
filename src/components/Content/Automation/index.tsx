@@ -3,59 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, Split } from "lucide-react";
 import { useLocale } from "@/lib/providers";
-import { textFor } from "@/lib/i18n";
+import Link from "next/link";
+import { localize, textFor } from "@/lib/i18n";
 import type { Example } from "./examples";
+import { DemoStage } from "./DemoStage";
 import styles from "./automation.module.css";
 
 export function Workflow({ example, blocked }: { example: Example; blocked: boolean }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const element = canvas.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-
-    let disposed = false;
-    let frame = 0;
-    let visible = false;
-    let startedAt: number | undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      cancelAnimationFrame(frame);
-      if (!visible) return;
-      const ctx = element.getContext("2d");
-      if (!ctx) return;
-      import("./diagram").then(({ drawWorkflow }) => {
-        if (disposed || !visible) return;
-        cancelAnimationFrame(frame);
-        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const now = performance.now();
-        const start = startedAt ??= now;
-        const animate = (now: number) => {
-          const t = motion.matches ? 1 : Math.min(1, Math.max(0, now - start) / 950);
-          drawWorkflow(ctx, example, blocked, t);
-          if (t < 1) frame = requestAnimationFrame(animate);
-          else observer.disconnect();
-        };
-        animate(now);
-      });
-    }, { threshold: 0.2 });
-    observer.observe(element);
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [example, blocked]);
-
-  return (
-    <div className={styles.diagram} aria-hidden="true">
-      <canvas ref={canvas} width="1360" height="730" />
-      <span className={styles.input}>{example.input}</span>
-      <span className={styles.chip}>{example.process}</span>
-      <span className={styles.output} data-active={!blocked}>{example.output}</span>
-      <span className={styles.review} data-active={blocked}>{example.reviewer}</span>
-    </div>
-  );
+  const lang = useLocale();
+  return <DemoStage key={`${lang}-${example.slug}-${blocked}`} example={example} lang={lang} blocked={blocked} />;
 }
 
 export default function Automation({ examples }: { examples: readonly Example[] }) {
@@ -65,6 +21,14 @@ export default function Automation({ examples }: { examples: readonly Example[] 
   const [index, setIndex] = useState(0);
   const [blocked, setBlocked] = useState(false);
   const example = examples[index];
+  const target = {
+    "order-lookup": lang === "de" ? "/agenci-ai" : "/agent-ai-do-obslugi-maili",
+    "invoice-validation": lang === "de" ? "/automatyzacja-procesow" : "/automatyzacja-obiegu-faktur",
+    "sales-reporting": lang === "pl" ? "/automatyzacja-raportow-excel" : "/automatyzacja-procesow",
+    crm: lang === "de" ? "/integracje-systemow" : "/integracja-crm-z-erp",
+    "payment-reminders": "/automatyzacja-procesow",
+    "match-recap": "/projects/tournament",
+  }[example.slug];
 
   useEffect(() => {
     function followFragment() {
@@ -90,7 +54,9 @@ export default function Automation({ examples }: { examples: readonly Example[] 
     <section ref={section} id="automation" aria-labelledby="automation-heading">
       <div className={`site-frame ${styles.layout}`}>
         <div>
-          <h2 id="automation-heading">{textFor(lang, "Co zabiera czas w Twojej firmie?", "What takes up your team’s time?", "Was kostet Ihr Team Zeit?")}</h2>
+          <h2 id="automation-heading">{textFor(lang, "Co zabiera czas Twojemu zespołowi?", "Where does work stall?", "Was kostet Ihr Team Zeit?")}</h2>
+          <h3 className="mt-3 text-sm text-[color:var(--muted)]">{textFor(lang,
+            "Poczta, faktury czy raporty", "Email, invoices and reporting", "E-Mails, Rechnungen und Berichte")}</h3>
           <fieldset className={styles.choices}>
             <legend className="sr-only">{chooseLabel}</legend>
             {examples.map(({ area }, i) => (
@@ -118,6 +84,9 @@ export default function Automation({ examples }: { examples: readonly Example[] 
           </select>
         </div>
         <div className={styles.preview}>
+          <p className="mb-1 text-[13px] text-[color:var(--muted)]">
+            {textFor(lang, "Symulacja na fikcyjnych danych", "Demo using fictional data", "Demo mit fiktiven Daten")}
+          </p>
           <Workflow example={example} blocked={blocked} />
           {examples.map(({ slug, area, result, exception, measure }, i) => {
             const active = i === index;
@@ -136,6 +105,10 @@ export default function Automation({ examples }: { examples: readonly Example[] 
             {blocked ? <RotateCcw size={15} aria-hidden="true" /> : <Split size={15} aria-hidden="true" />}
             {blocked ? example.reset : example.issue}
           </button>
+          {target && <Link prefetch={false} href={localize(lang, target)} className={styles.detail}>
+            {textFor(lang, "Zobacz rozwiązanie", "Explore the solution", "Lösung ansehen")}
+            <ArrowRight size={15} aria-hidden />
+          </Link>}
         </div>
       </div>
     </section>

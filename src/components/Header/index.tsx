@@ -21,6 +21,7 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
     let visible = false;
     let frame = 0;
     let lastDraw = 0;
+    let resumeTimer: number | undefined;
     let preparedFor = "";
     let renderer: ReturnType<typeof createSurface> | undefined;
 
@@ -69,11 +70,22 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
 
     const updateAnimation = () => {
       cancelAnimationFrame(frame);
-      if (visible && !document.hidden) {
+      if (visible && !document.hidden && resumeTimer === undefined) {
         frame = requestAnimationFrame(start);
       }
     };
 
+    // Keep the last painted frame while the compositor scrolls on mobile.
+    const onScroll = () => {
+      if (!mobile.matches || !visible || reducedMotion.matches) return;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        resumeTimer = undefined;
+        updateAnimation();
+      }, 120);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       updateAnimation();
@@ -89,6 +101,8 @@ export default function Header({ ambient = false }: { ambient?: boolean }) {
     return () => {
       cancelAnimationFrame(frame);
       renderer?.dispose();
+      window.clearTimeout(resumeTimer);
+      window.removeEventListener("scroll", onScroll);
       observer.disconnect();
       resizer.disconnect();
       reducedMotion.removeEventListener("change", updateAnimation);

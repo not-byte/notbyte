@@ -4,6 +4,8 @@ import { getSite } from "@/lib/data/site";
 import { isLocale, localize, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PageGraph } from "@/components/shared/PageGraph";
+import { getTopics } from "@/lib/data/topics";
+import TopicPage from "@/components/Pages/TopicPage";
 import ServicePage from "@/components/Pages/ServicePage";
 import PortfolioPage from "@/components/Pages/PortfolioPage";
 import GuidesPage from "@/components/Pages/GuidesPage";
@@ -17,6 +19,7 @@ function sections(lang: Locale) {
     { page: guidesPage, render: () => <GuidesPage lang={lang} /> },
     { page: processPage, render: () => <ProcessPage lang={lang} /> },
     { page: portfolioPage, render: () => <PortfolioPage lang={lang} /> },
+    ...getTopics(lang).map(page => ({ page, render: () => <TopicPage page={page} /> })),
     ...getServices(lang).map(page => ({ page, render: () => <ServicePage lang={lang} service={page} /> })),
   ];
 }

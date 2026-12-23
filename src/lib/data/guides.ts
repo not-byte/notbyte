@@ -6,7 +6,10 @@ import en from "./guides.en";
 export interface Guide extends PageInfo {
   topic: string;
   lead: string;
-  sections: { heading: string; paragraphs: string[] }[];
+  heading?: string;
+  cta?: string;
+  comparison?: { caption: string; columns: string[]; rows: [string, string, string][] };
+  sections: { heading: string; subtitle?: string; paragraphs: string[] }[];
   takeaway: string;
   checklist: string[];
   services: string[];
@@ -18,31 +21,45 @@ export const guides = [
     path: "/poradniki/ile-kosztuje-strona-internetowa" as const,
     title: "Ile kosztuje strona internetowa dla firmy?",
     topic: "Strony internetowe",
-    description: "Jak porównać dwie wyceny strony firmowej? Rozdziel koszt projektu, treści, integracji i późniejszego utrzymania. Skorzystaj z listy pytań do wykonawcy.",
-    lead: "Dwie firmy mogą zaproponować tę samą liczbę podstron i wycenić zupełnie inny zakres pracy. Żeby porównać oferty, opisz najpierw, co ma zrobić klient i kto będzie aktualizował stronę.",
+    description: "Porównaj wizytówkę, rozbudowaną ofertę i stronę połączoną z CRM. Sprawdź koszty jednorazowe, opłaty roczne i listę pytań do wykonawcy.",
+    heading: "Ile kosztuje strona internetowa dla firmy?",
+    cta: "Poproś o wycenę swojego wariantu",
+    lead: "Żeby porównać koszt strony firmowej, poproś o ten sam zakres w dwóch ofertach. Wpisz kwoty netto w PLN do tabeli poniżej i sprawdź, ile zapłacisz na starcie oraz w kolejnym roku.",
     sections: [
       {
-        heading: "Zacznij od jednego zapytania",
+        heading: "Jakiego zakresu potrzebujesz?",
+        subtitle: "Wizytówka, oferta usług i formularz wyceny",
         paragraphs: [
-          "Wyobraź sobie zakład stolarski, który wykonuje kuchnie na wymiar. Klient chce obejrzeć podobną realizację, sprawdzić, czy ekipa dojeżdża do Gliwic, i umówić pomiar. Prosta strona z galerią, opisem obszaru pracy i linkiem do telefonu pozwoli mu to zrobić.",
-          "Teraz dodaj możliwość przesłania rzutu kuchni i wybrania wolnego terminu. Trzeba ustalić, jakie pliki będzie można przesłać, gdzie trafią, jak pobrać dostępne terminy i co zrobić, gdy dwie osoby wybiorą tę samą godzinę. Liczba podstron może pozostać taka sama.",
+          "Pracownia z Zabrza chce pozyskiwać zlecenia na kuchnie. Wizytówka pokaże realizacje, obszar dojazdu i numer telefonu. Na stronie usługowej można dodatkowo opisać etapy pomiaru i osobno przedstawić projekty dla firm.",
+          "Jeśli część klientów pisze po angielsku, ustalcie, kto tłumaczy i zatwierdza teksty. W formularzu zapisz język strony. Zapytanie PL może trafić do zespołu lokalnego, EN do osoby prowadzącej rozmowy po angielsku. W obu przypadkach w CRM powinno powstać jedno zgłoszenie.",
         ],
       },
       {
-        heading: "Policz różne układy i materiały",
+        heading: "Za co płacisz po uruchomieniu?",
+        subtitle: "Domena, hosting, treści i aktualizacje",
         paragraphs: [
-          "Dwanaście realizacji może korzystać z jednego szablonu. Projektant przygotowuje układ raz, ale ktoś nadal musi wybrać zdjęcia, opisać zakres prac i uzupełnić każdą realizację. Zapytaj, ile wpisów obejmuje oferta i kto przygotowuje treść.",
-          "Jeśli co tydzień dochodzi nowa kuchnia, przyda się panel do samodzielnej edycji. Jeśli zmiany robisz raz w roku, porównaj koszt panelu z jednorazową aktualizacją przez wykonawcę.",
+          "Wdrożenie obejmuje jednorazowe prace, np. projekt układów, przygotowanie materiałów, konfigurację formularza i test odbioru. Osobno wpisz tłumaczenie oraz połączenie z CRM.",
+          "Sprawdź odnowienie domeny po promocji, hosting, licencje i miesięczną opiekę. Dopytaj, czy poprawienie oferty w dwóch językach wchodzi w abonament. Jeśli nie, dopisz roczny koszt takich zmian.",
         ],
       },
       {
-        heading: "Porównaj koszt pierwszego roku",
+        heading: "Jak porównać dwie oferty?",
+        subtitle: "Pierwszy rok i kolejne lata w jednej tabeli",
         paragraphs: [
-          "Do ceny projektu i wdrożenia dodaj przygotowanie materiałów, domenę, hosting, płatne dodatki oraz zaplanowane aktualizacje. Opłaty miesięczne przelicz na dwanaście miesięcy. Sprawdź też cenę odnowienia domeny po promocji.",
-          "Poproś o osobną wycenę podstawowej strony i dodatków. Gdy budżet jest ograniczony, można najpierw uruchomić galerię oraz kontakt, a rezerwacje dołożyć po sprawdzeniu, jak często klienci pytają o pomiar online.",
+          "Poproś o koszt tego samego formularza w obu ofertach. W prostej wersji powiadamia pracownika e-mailem. W rozszerzonej tworzy też wpis w CRM, wybiera opiekuna i sygnalizuje błąd zapisu.",
+          "Porównaj tę samą liczbę ekranów, wpisów i wersji językowych. Puste pole oznacza brak danych. Zero wpisz tylko przy pozycji, której nie potrzebujesz albo która jest wliczona w inną stawkę.",
         ],
       },
     ],
+    comparison: {
+      caption: "Trzy warianty strony",
+      columns: ["Wariant", "Co robi klient", "Co wycenić osobno"],
+      rows: [
+        ["Wizytówka", "Sprawdza dojazd i dzwoni", "Zdjęcia i tekst"],
+        ["Oferta usług", "Wybiera usługę i wysyła zapytanie", "Szablony, formularz i publikacja treści"],
+        ["PL i EN z CRM", "Prosi o wycenę w swoim języku", "Tłumaczenie, przydział opiekuna i test wpisu"],
+      ],
+    },
     takeaway: "Co wysłać do wyceny strony?",
     checklist: [
       "Listę usług i jedną najważniejszą czynność, którą klient ma wykonać na telefonie.",
@@ -51,37 +68,51 @@ export const guides = [
       "Plan aktualizacji i pytanie o koszty stałe po publikacji.",
     ],
     services: ["/tworzenie-stron"],
-    example: { path: "/tworzenie-stron#demo", name: "Wypróbuj sprawdzanie długości wiadomości w formularzu" },
+    example: { path: "/tworzenie-stron#demo", name: "Porównaj wygląd strony na telefonie i komputerze" },
   },
   {
     path: "/poradniki/automatyzacja-w-malej-firmie" as const,
-    title: "Automatyzacja procesów w małej firmie. Od czego zacząć?",
+    title: "Automatyzacja w małej firmie. Co wybrać na start?",
     topic: "Automatyzacja",
-    description: "Na przykładzie raportu sprzedaży policz czas pracy, uwzględnij wyjątki i zaplanuj małą próbę automatyzacji bez zmiany wszystkich systemów.",
-    lead: "Wybierz zadanie, którego początek i wynik da się jednoznacznie opisać. Zbieranie sprzedaży z kilku sklepów to dobry przykład. Wiadomo, jakie dane mają przyjść i jak sprawdzić gotowy raport.",
+    description: "Porównaj obsługę maili, faktur i raportów. Zmierz czas, policz wyjątki i zobacz, kiedy warto zacząć od prostego usprawnienia w obecnym narzędziu.",
+    heading: "Automatyzacja procesów w małej firmie krok po kroku",
+    cta: "Sprawdź swój przykład",
+    lead: "Przez tydzień zapisuj liczbę powtórzeń, minuty aktywnej pracy i wyjątki. Zacznij od zadania, w którym łatwo sprawdzić wynik i cofnąć błąd.",
     sections: [
       {
-        heading: "Przez tydzień zapisuj także poprawki",
+        heading: "Co powtarza się co tydzień?",
+        subtitle: "Lista zadań i liczba powtórzeń",
         paragraphs: [
-          "Pracownik otwiera pliki ze sklepów, ujednolica nazwy kolumn, odejmuje zwroty, sprawdza sumy i wysyła raport. W środę brakuje pliku z jednego sklepu, więc wraca do zadania po południu. Zapisz czas obu podejść. Zaznacz też, ile trwało samo oczekiwanie na plik.",
-          "Oddziel czynności, które można opisać regułą, od decyzji wymagających rozmowy. Program może sprawdzić, czy wpłynęły wszystkie pliki. To kierownik decyduje, czy wyjątkowo wysłać niepełne zestawienie.",
+          "W skrzynce zapisz czas wyszukania zamówienia i przygotowania odpowiedzi. Przy fakturze policz przepisanie danych i sprawdzenie numeru zamówienia. Przy raporcie uwzględnij połączenie plików i korekty.",
+          "W poniższym przykładzie faktury pochłaniają najwięcej czasu, ale to raport może być najprostszą próbą. Pliki mają stały układ, sumę można sprawdzić, a raport przed wysłaniem obejrzy jedna osoba.",
         ],
       },
       {
-        heading: "Oszacuj, ile pracy faktycznie zostanie",
+        heading: "Jak wybrać pierwszy proces?",
+        subtitle: "Czas obsługi, wyjątki i dostęp do danych",
         paragraphs: [
-          "Załóżmy, że zespół przygotowuje 20 raportów miesięcznie. Przy 30 minutach na raport poświęca na nie 10 godzin. Jeśli po automatyzacji nadal potrzeba 5 minut na sprawdzenie każdego raportu i 20 minut miesięcznie na wyjątki, zostają 2 godziny pracy.",
-          "Różnica to 8 godzin miesięcznie w tym scenariuszu. Podstaw własny koszt godziny pracy i odejmij opłaty za narzędzia oraz utrzymanie. Jeżeli różnica jest niewielka, zacznij od wspólnego szablonu plików i powtórz pomiar.",
+          "Oddziel czas pracy od oczekiwania na odpowiedź. Użyj tej samej próbki przed zmianą i po niej. Jeśli obsługa jednej faktury trwa 6 minut, kontrola trwa 2 minuty, a co piąty dokument wymaga dodatkowych 5 minut, średnio zostają 3 minuty pracy.",
+          "Ustal, kto ma dostęp do danych i kto rozstrzyga wyjątki. Na kopii dokumentów przetestuj brak numeru, powtórne przesłanie tej samej faktury i różnicę w kwocie.",
         ],
       },
       {
-        heading: "Przetestuj sytuację, której nie ma w instrukcji",
+        heading: "Kiedy zlecić wdrożenie?",
+        subtitle: "Granica między ustawieniem narzędzia a integracją",
         paragraphs: [
-          "Uruchom próbę na kopii danych. Sprawdź zwykły dzień, brak pliku i ponowne przesłanie tej samej sprzedaży. Dla każdej sytuacji zapisz oczekiwany wynik oraz osobę, która dostanie powiadomienie.",
-          "Przez pierwsze cykle porównuj oba raporty przed wysyłką. Jeśli sumy się różnią, znajdź konkretną pozycję i uzupełnij regułę. Dopiero po wyjaśnieniu różnic zdecyduj o automatycznej wysyłce.",
+          "Gdy maile da się rozdzielić po temacie, zacznij od reguły w skrzynce. Przy raportach można najpierw ujednolicić nagłówki i sprawdzić, czy wystarczy funkcja odświeżania danych w Excelu.",
+          "Rozmowa o integracji ma sens, gdy do sprawdzenia jednej sprawy regularnie otwierasz kilka narzędzi. Zmierz ponownie pracę po prostych zmianach i dopiero wtedy porównaj koszt wdrożenia z pozostałym nakładem.",
         ],
       },
     ],
+    comparison: {
+      caption: "Przykładowy tydzień pracy jednej osoby",
+      columns: ["Zadanie", "Liczba × minuty", "Czas tygodniowo"],
+      rows: [
+        ["Maile", "40 × 4", "2 h 40 min"],
+        ["Faktury", "30 × 6", "3 h"],
+        ["Raporty", "2 × 45", "1 h 30 min"],
+      ],
+    },
     takeaway: "Jak ocenić próbę?",
     checklist: [
       "Ile czasu zajmuje przygotowanie i sprawdzenie raportu wraz z poprawkami?",
@@ -94,33 +125,47 @@ export const guides = [
   },
   {
     path: "/poradniki/proof-of-concept-a-mvp" as const,
-    title: "Proof of concept a MVP. Co zbudować najpierw?",
+    title: "Proof of concept a MVP. Co warto zbudować?",
     topic: "Aplikacje",
-    description: "Makieta, próba techniczna czy pierwsza wersja aplikacji? Zobacz, jak dobrać zakres pracy do pytania na przykładzie aplikacji do obsługi turnieju.",
-    lead: "Proof of concept (PoC) sprawdza, czy da się rozwiązać konkretny problem techniczny. MVP to najmniejsza wersja produktu, z którą użytkownik może wykonać prawdziwe zadanie. Możesz potrzebować tylko jednej z tych rzeczy.",
+    description: "Porównaj makietę, próbę techniczną i pierwszą wersję produktu na przykładzie rezerwacji. Zobacz, do jakiej decyzji prowadzi każdy z tych testów.",
+    heading: "Proof of concept a MVP. Jak wybrać właściwy test?",
+    cta: "Dobierz zakres testu",
+    lead: "PoC odpowiada na pytanie, czy rozwiązanie jest wykonalne. MVP sprawdza, czy klient z niego skorzysta. Gdy problemem jest sam układ ekranu, zacznij od prototypu.",
     sections: [
       {
-        heading: "Makieta sprawdza, czy wiadomo, co kliknąć",
+        heading: "Co trzeba sprawdzić?",
+        subtitle: "Wykonalność techniczna i zainteresowanie klienta",
         paragraphs: [
-          "Weźmy przykład organizatora turnieju koszykówki. Osoba przy stoliku sędziowskim ma zapisać wynik, zanim rozpocznie się kolejne spotkanie. Jeśli zastanawiasz się, czy rozpozna właściwe drużyny, wystarczy klikalny ekran z nazwami, wynikiem i przyciskiem zatwierdzenia.",
-          "Daj makietę komuś, kto jej nie projektował. Poproś o wpisanie wyniku i poprawienie pomyłki. Obserwuj, gdzie się zatrzyma. Do tej próby nie potrzebujesz jeszcze serwera.",
+          "W aplikacji do rezerwacji są trzy niewiadome. Czy klient znajdzie termin na telefonie? Czy kalendarz potrafi zablokować miejsce, gdy dwie osoby klikną równocześnie? Czy klient faktycznie zarezerwuje płatną wizytę?",
+          "Zacznij od odpowiedzi, która może zatrzymać projekt. Jeżeli kalendarz nie pozwala potwierdzić terminu, można przetestować popyt z ręcznym potwierdzeniem.",
         ],
       },
       {
-        heading: "PoC sprawdza najtrudniejsze założenie",
+        heading: "Jakie narzędzie wybrać?",
+        subtitle: "Klikalny prototyp, PoC lub działające MVP",
         paragraphs: [
-          "Załóżmy, że na hali czasem zanika sieć. Czy po ponownym połączeniu wynik zapisze się dokładnie raz? Do takiej próby wystarczy mały program wysyłający ten sam zapis dwukrotnie. Kryterium powodzenia to jedna zgodna pozycja w historii.",
-          "Jeżeli próba ujawni problem, zmieniasz sposób synchronizacji przed projektowaniem reszty panelu. Jeśli mechanizm jest już sprawdzony i ryzyko jest niewielkie, można pominąć osobny PoC.",
+          "Prototyp pokaże, gdzie użytkownik zgubił się przed wyborem terminu. W PoC wykonaj dwa jednoczesne żądania do testowego kalendarza. W MVP udostępnij jedną usługę i sprawdź rzeczywiste rezerwacje.",
+          "Skrypt z próby technicznej może wymagać przepisania. Przed produkcją trzeba uzgodnić uprawnienia, ponawianie błędów, historię zmian i obsługę anulowania.",
         ],
       },
       {
-        heading: "MVP pozwala rozegrać prawdziwe spotkanie",
+        heading: "Kiedy zakończyć test?",
+        subtitle: "Wynik, który zmienia decyzję o budowie",
         paragraphs: [
-          "Pierwsza wersja dla obsługi jednego boiska może obejmować wybór meczu, zapis punktów, korektę i wgląd w historię. Powinna umożliwić bezpieczne dokończenie pracy nawet wtedy, gdy operator popełni błąd. Automatyczna relacja do mediów społecznościowych może poczekać.",
-          "Po próbie zapytaj obsługę, w którym miejscu musiała wrócić do papieru. To konkretna wskazówka do kolejnej wersji. Ten scenariusz służy do planowania zakresu. Faktycznie dostarczone funkcje Tournament opisujemy w realizacjach.",
+          "Zapisz kryterium zanim zaczniesz. Dla próby API oczekuj jednego potwierdzenia oraz czytelnej odmowy drugiej osobie. Dwa potwierdzenia tego samego terminu oznaczają powrót do projektu integracji.",
+          "Po teście popytu sprawdź, czy klienci przyszli na wizytę. Jeśli zgłoszeń jest mało, porozmawiaj z osobami, które przerwały rezerwację, zanim zamówisz kolejny moduł.",
         ],
       },
     ],
+    comparison: {
+      caption: "Przykładowe kryteria decyzji dla rezerwacji",
+      columns: ["Test", "Ryzyko i koszt błędu", "Kiedy zakończyć"],
+      rows: [
+        ["Prototyp", "Nieczytelny ekran wymaga ponownego projektu", "Klient znajduje termin bez podpowiedzi"],
+        ["PoC", "Podwójna rezerwacja generuje zwroty", "Tylko jedna osoba otrzymuje potwierdzenie"],
+        ["MVP", "Brak popytu oznacza koszt utrzymania pustego systemu", "Drugi niezależny klient korzysta z płatnej wizyty"],
+      ],
+    },
     takeaway: "Jak wybrać następny krok?",
     checklist: [
       "Gdy nie wiadomo, jak użytkownik przejdzie przez zadanie, zacznij od makiety.",

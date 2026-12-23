@@ -87,7 +87,7 @@ export default function Footer({ lang }: { lang: Locale }) {
       title: data.resources,
       links: [
         { path: "/realizacje", name: text.projects },
-        { path: "/realizacje#demo", name: text.demo },
+        { path: "/#automation", name: text.demo },
         { path: "/poradniki", name: text.guides },
         { path: "/#faq", name: "FAQ" },
       ],

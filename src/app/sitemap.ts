@@ -1,23 +1,13 @@
 import type { MetadataRoute } from "next";
-import { guidesPage, homepage, origin, portfolioPage, processPage } from "@/lib/data/site";
-import { services } from "@/lib/data/services";
-import { guides } from "@/lib/data/guides";
-import { smallProjects } from "@/lib/data/projects/smallProjectsData";
-import { locales, localize } from "@/lib/i18n";
+import { revision } from "@/lib/data/editorial";
+import { origin } from "@/lib/data/site";
 import { alternateUrls } from "@/lib/metadata";
+import { publicPages } from "@/lib/publicPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    homepage.path,
-    ...services.map(({ path }) => path),
-    portfolioPage.path,
-    processPage.path,
-    ...smallProjects.map(({ id }) => `/projects/${id}`),
-    guidesPage.path,
-    ...guides.map(({ path }) => path),
-  ];
-  return paths.flatMap(path => locales.map(lang => ({
-    url: origin + localize(lang, path),
-    alternates: { languages: alternateUrls(path) },
-  })));
+  return publicPages.map(({ page, lang, pathname }) => ({
+    url: origin + pathname,
+    lastModified: revision(lang, page.path)?.modified,
+    alternates: { languages: alternateUrls(page.path) },
+  }));
 }

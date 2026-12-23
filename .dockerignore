@@ -11,6 +11,7 @@ node_modules
 .git
 .playwright-mcp
 lighthouse-reports
+benchmarks
 notByte-walkthrough.mp4
 
 # Logs

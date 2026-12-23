@@ -1,6 +1,8 @@
+import type { ProjectData } from "./model/project";
 import type { Metadata } from "next";
+import { revision } from "./data/editorial";
 import { company, origin } from "./data/site";
-import { defaultLocale, locales, localize, regionalLocale, textFor, type Locale } from "./i18n";
+import { defaultLocale, translations, localize, regionalLocale, type Locale } from "./i18n";
 
 export interface PageInfo {
   path: string;
@@ -8,31 +10,50 @@ export interface PageInfo {
   description: string;
 }
 
+export function projectPage(project: ProjectData) {
+  return { path: `/projects/${project.id}`, title: project.pageTitle, description: project.description };
+}
+
 export function alternateUrls(path: string) {
+  const available = translations(path);
   return {
-    ...Object.fromEntries(locales.map(lang => [lang, origin + localize(lang, path)])),
-    "x-default": origin + localize(defaultLocale, path),
+    ...Object.fromEntries(available.map(lang => [lang, origin + localize(lang, path)])),
+    "x-default": origin + localize(available.includes(defaultLocale) ? defaultLocale : available[0], path),
   };
 }
 
+export function markdownUrl(pathname: string) {
+  return origin + "/markdown" + pathname + ".md";
+}
+
+export function ogUrl(pathname: string) {
+  return pathname.includes("/projects/") ? origin + pathname + "/opengraph-image" : origin + "/og" + pathname + ".png";
+}
+
 export function pageMetadata({ path, title, description }: PageInfo, lang: Locale): Metadata {
-  const url = origin + localize(lang, path);
+  const pathname = localize(lang, path);
+  const url = origin + pathname;
   const fullTitle = `${title} | ${company.name}`;
-  const project = path.startsWith("/projects/");
+  const dates = revision(lang, path);
   const image = {
-    url: project ? url + "/opengraph-image" : origin + "/opengraph-image.jpg",
-    alt: project ? fullTitle : textFor(lang, "Logo notByte", "notByte logo", "notByte-Logo"),
+    url: ogUrl(pathname),
+    alt: fullTitle,
     width: 1200,
     height: 630,
   };
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url, languages: alternateUrls(path) },
+    alternates: { canonical: url, languages: alternateUrls(path), types: { "text/markdown": markdownUrl(pathname) } },
     openGraph: {
       locale: regionalLocale[lang].replace("-", "_"),
-      alternateLocale: locales.filter(other => other !== lang).map(other => regionalLocale[other].replace("-", "_")),
-      type: path.startsWith("/poradniki/") ? "article" : "website",
+      alternateLocale: translations(path).filter(other => other !== lang).map(other => regionalLocale[other].replace("-", "_")),
+      ...(path.startsWith("/poradniki/") ? {
+        type: "article" as const,
+        modifiedTime: dates?.modified,
+        publishedTime: dates?.published,
+        authors: [origin + localize(lang, "/")],
+      } : { type: "website" as const }),
       url,
       siteName: company.name,
       title: fullTitle,

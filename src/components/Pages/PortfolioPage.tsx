@@ -1,7 +1,7 @@
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
-import HarnessDemo from "@/components/Content/HarnessDemo";
 import { Banner } from "@/components/Pages/Project/components/Banner";
 import styles from "@/components/Pages/Project/project.module.css";
 import ContactLink from "@/components/shared/ContactLink";
@@ -21,6 +21,7 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
       <header className={`site-hero isolate ${styles.hero}`} data-kind="portfolio">
         <Header ambient />
         <div className={`site-frame ${styles.intro} ${styles.portfolioIntro}`}>
+          <Breadcrumbs lang={lang} current={textFor(lang, "Realizacje", "Projects", "Projekte")} className={styles.back} />
           <h1>
             {textFor(lang, "Nasze aplikacje", "Software we’ve built", "Unsere Softwareprojekte")}
             <span aria-hidden="true" className="text-coral">_</span>
@@ -33,12 +34,6 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
                 "Erfassen Sie ein Spielergebnis in Tournament und entwerfen Sie anschließend mit Post Manager einen Beitrag für Facebook und LinkedIn. Beide Demos verwenden Beispieldaten."
               )}
             </p>
-            <div className={styles.links}>
-              <a href="#demo">
-                {textFor(lang, "Wypróbuj demo Software Factory", "Try the Software Factory demo", "Demo der Software Factory testen")}
-                <ArrowDown size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </header>
@@ -56,7 +51,7 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
             <p className={styles.description}>{project.demoHint}</p>
             <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">{project.technologies}</p>
             <div className={styles.links}>
-              <Link href={localize(lang, `/projects/${project.id}`)}>
+              <Link prefetch={false} href={localize(lang, `/projects/${project.id}`)}>
                 {project.linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -64,8 +59,6 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
           <Banner id={project.id} />
         </section>
       ))}
-
-      <HarnessDemo />
 
       <section className="site-glow" aria-labelledby="factory-title">
         <div className={`site-frame ${styles.handoff}`}>

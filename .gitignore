@@ -9,10 +9,21 @@
 # testing
 /coverage
 /lighthouse-reports/
+/benchmark/
+/benchmarks/
+/.lighthouseci/
+/.unlighthouse/
+/.playwright-mcp/
+/playwright-report/
+/test-results/
 /notByte-walkthrough.mp4
 
 # next.js
 /.next/
+/.swc/
+/.vinext/
+/.cloudflare/
+/.wrangler/
 /out/
 
 # production

@@ -1,7 +1,12 @@
+import { revision } from "@/lib/data/editorial";
+import { startingPrices } from "@/lib/data/servicePricing";
+import { getTopics, type Topic } from "@/lib/data/topics";
+import { getGuides } from "@/lib/data/guides";
+import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
 import { getServices } from "@/lib/data/services";
 import { company, getSite, origin } from "@/lib/data/site";
 import { localize, regionalLocale, textFor, type Locale } from "@/lib/i18n";
-import type { PageInfo } from "@/lib/metadata";
+import { ogUrl, type PageInfo } from "@/lib/metadata";
 
 const organization = { "@id": origin + "/#organization" };
 const website = { "@id": origin + "/#website" };
@@ -12,28 +17,82 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
   const root = origin + localize(lang, "/");
   const home = page.path === "/";
   const article = page.path.startsWith("/poradniki/");
+  const collection = page.path === guidesPage.path ? [...getGuides(lang), ...getTopics(lang, true)]
+    : page.path === portfolioPage.path ? getSmallProjects(lang).map(project => ({
+      title: project.title, path: "/projects/" + project.id,
+    })) : undefined;
   const parent = article ? guidesPage : page.path.startsWith("/projects/") ? portfolioPage : null;
-  const offers = getServices(lang).map(({ path, name, summary }) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      "@id": origin + localize(lang, path) + "#service",
-      url: origin + localize(lang, path),
-      name,
-      description: summary,
-      provider: organization,
-    },
-  }));
-  const mainEntity = article ? {
-    "@type": "Article",
-    "@id": url + "#article",
-    headline: page.title,
-    description: page.description,
-    author: organization,
-    publisher: organization,
-    mainEntityOfPage: { "@id": url + "#webpage" },
-    inLanguage: regionalLocale[lang],
-  } : offers.find(({ itemOffered }) => itemOffered.url === url)?.itemOffered;
+  const areaServed = [
+    "Zabrze", "Gliwice", "Katowice", textFor(lang, "Śląsk", "Silesia", "Schlesien"),
+    textFor(lang, "Polska", "Poland", "Polen"), textFor(lang, "Unia Europejska", "European Union", "Europäische Union"),
+  ];
+  const image = ogUrl(localize(lang, page.path));
+  const dates = revision(lang, page.path);
+  const offers = getServices(lang).map(({ path, name, summary }) => {
+    const serviceUrl = origin + localize(lang, path);
+    const price = startingPrices[path];
+    return {
+      "@type": "Offer",
+      url: serviceUrl + "#wycena",
+      priceSpecification: price ? {
+        "@type": "PriceSpecification", minPrice: price, priceCurrency: "PLN", valueAddedTaxIncluded: false,
+      } : undefined,
+      itemOffered: {
+        "@type": "Service",
+        "@id": serviceUrl + "#service",
+        url: serviceUrl, name, description: summary, provider: organization,
+      },
+    };
+  });
+  const offer = offers.find(({ itemOffered }) => itemOffered.url === url);
+  const topic = "kind" in page ? page as Topic : undefined;
+  const tool = topic && ["roi", "agentCost", "mvpCost"].includes(topic.kind) ? {
+    "@type": "WebApplication",
+    "@id": url + "#calculator",
+    name: topic.heading, url: url + "#demo", applicationCategory: "BusinessApplication",
+    description: topic.lead, operatingSystem: "Web", inLanguage: regionalLocale[lang],
+    publisher: organization, isAccessibleForFree: true,
+    featureList: topic.sections.map(([, subtitle]) => subtitle),
+  } : undefined;
+  function mainEntity() {
+    if (home) return organization;
+    if (collection) return {
+      "@type": "ItemList",
+      itemListElement: collection.map(({ title, path }, index) => ({
+        "@type": "ListItem", position: index + 1, name: title, url: origin + localize(lang, path),
+      })),
+    };
+    if (article) return {
+      "@type": "Article",
+      "@id": url + "#article",
+      headline: "heading" in page && page.heading ? page.heading : page.title,
+      url, image, description: page.description,
+      dateModified: dates?.modified, datePublished: dates?.published,
+      author: organization, publisher: organization,
+      mainEntityOfPage: { "@id": url + "#webpage" },
+      inLanguage: regionalLocale[lang],
+      hasPart: tool,
+    };
+    if (page.path.startsWith("/projects/")) return {
+      "@type": "CreativeWork", "@id": url + "#project",
+      name: page.title, url, image, description: page.description, creator: organization,
+    };
+    if (tool) return tool;
+    if (topic) return {
+      "@type": "Service", "@id": url + "#service", name: topic.heading,
+      url, areaServed, serviceType: topic.topic, provider: organization, description: topic.description,
+    };
+    if (offer) return {
+      ...offer.itemOffered,
+      areaServed,
+      serviceType: offer.itemOffered.name,
+      offers: {
+        "@type": "Offer", url: offer.url, seller: organization,
+        priceSpecification: offer.priceSpecification,
+      },
+    };
+  }
+
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,7 +105,7 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
         email: company.email,
         telephone: company.phone.replaceAll(" ", ""),
         address: { "@type": "PostalAddress", ...company.address },
-        areaServed: ["Zabrze", "Gliwice", textFor(lang, "Śląsk", "Silesia", "Schlesien"), textFor(lang, "Polska", "Poland", "Polen")],
+        areaServed,
         sameAs: Object.values(company.socials),
         hasOfferCatalog: home ? {
           "@type": "OfferCatalog",
@@ -69,9 +128,11 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
         name: page.title,
         description: page.description,
         inLanguage: regionalLocale[lang],
+        dateModified: dates?.modified,
+        image,
         isPartOf: website,
         publisher: organization,
-        mainEntity: home ? organization : mainEntity,
+        mainEntity: mainEntity(),
         breadcrumb: home ? undefined : {
           "@type": "BreadcrumbList",
           itemListElement: [

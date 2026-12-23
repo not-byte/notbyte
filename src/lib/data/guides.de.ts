@@ -36,7 +36,7 @@ const de: GuideDictionary = {
       "Die Adresse der bisherigen Website und die Funktionen, die Sie behalten möchten.",
       "Ihre Pläne für die laufende Pflege und die Bitte um eine Aufstellung der Kosten nach dem Start.",
     ],
-    example: "Testen Sie die Längenprüfung im Kontaktformular",
+    example: "Vergleichen Sie die Website auf Smartphone und Desktop",
   },
   "/poradniki/automatyzacja-w-malej-firmie": {
     title: "Prozesse im kleinen Betrieb automatisieren. Wo anfangen?",

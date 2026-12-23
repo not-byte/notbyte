@@ -1,133 +1,158 @@
-import { localize, textFor, type Locale } from "@/lib/i18n";
+import { DemoNotes } from "./DemoNotes";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowUpRight, Boxes, BriefcaseBusiness, CalendarCheck, ChartNoAxesColumn, Factory,
-  FlaskConical, Headset, Inbox, MapPin, Newspaper, PanelsTopLeft, ReceiptText, Rocket,
-  ShoppingCart, Trophy, Users, Wrench, type LucideIcon,
+  ArrowUpRight, BellRing, ChartNoAxesColumn, ClipboardCheck,
+  Gauge, History, Inbox, Layers, ListChecks, MailCheck, MapPin, MonitorSmartphone,
+  MousePointer2, RefreshCw, Route, Send, Split, Users, type LucideIcon,
 } from "lucide-react";
 import Header from "@/components/Header";
-import { Workflow } from "@/components/Content/Automation";
-import { getExamples } from "@/components/Content/Automation/examples";
 import { FAQItem } from "@/components/Content/FAQ/FAQItem";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { BriefBuilder } from "./Services/BriefBuilder";
 import ContactLink from "@/components/shared/ContactLink";
-import { ProjectArt } from "@/components/shared/ProjectArt";
-import ServiceProof from "./ServiceProof";
-import { navigation } from "@/components/Navbar/copy";
-import { getServices, type Service } from "@/lib/data/services";
+import { company } from "@/lib/data/site";
 import { getGuides } from "@/lib/data/guides";
-import type { SmallProject } from "@/lib/model/project";
-import styles from "@/app/content.module.css";
+import { startingPrice } from "@/lib/data/servicePricing";
+import { getServices, type LocalizedService } from "@/lib/data/services";
+import { localize, textFor, type Locale } from "@/lib/i18n";
+import { Byline } from "./Byline";
+import RelatedContent from "./RelatedContent";
+import ServiceProof from "./ServiceProof";
+import styles from "./Services/service.module.css";
 
-const symbols: Record<string, LucideIcon[]> = {
-  "/tworzenie-aplikacji": [Wrench, CalendarCheck, Trophy],
-  "/automatyzacja-procesow": [ShoppingCart, ReceiptText, ChartNoAxesColumn],
-  "/tworzenie-stron": [MapPin, Factory, BriefcaseBusiness],
-  "/integracje-systemow": [Boxes, Users, ReceiptText],
-  "/mvp-prototypy": [PanelsTopLeft, FlaskConical, Rocket],
-  "/agenci-ai": [Headset, Inbox, Newspaper],
+const symbols: Record<LocalizedService["path"], [LucideIcon, LucideIcon, LucideIcon]> = {
+  "/agenci-ai": [Inbox, MailCheck, ChartNoAxesColumn],
+  "/automatyzacja-procesow": [Layers, BellRing, Send],
+  "/integracje-systemow": [Route, Split, RefreshCw],
+  "/mvp-prototypy": [ListChecks, MousePointer2, ClipboardCheck],
+  "/tworzenie-aplikacji": [Users, History, MonitorSmartphone],
+  "/tworzenie-stron": [MapPin, MonitorSmartphone, Gauge],
 };
 
-function Illustration({ path, lang }: { path: string; lang: Locale }) {
-  const example = {
-    "/automatyzacja-procesow": "sales-reporting",
-    "/integracje-systemow": "order-lookup",
-    "/agenci-ai": "match-recap",
-  }[path];
-  const workflow = getExamples(lang).find(({ slug }) => slug === example);
-  const art: Record<string, SmallProject["id"] | "terminal"> = {
-    "/tworzenie-stron": "terminal",
-    "/mvp-prototypy": "post_manager",
-    "/tworzenie-aplikacji": "tournament",
-  };
-  return workflow ? (
-    <div className={styles.diagram}>
-      <Workflow example={workflow} blocked={false} />
-    </div>
-  ) : path in art ? (
-    <div className={styles.art}>
-      <ProjectArt id={art[path]} />
-    </div>
-  ) : null;
+function quoteResource(lang: Locale, path: LocalizedService["path"]) {
+  const guide = getGuides(lang).find(item => item.services.includes(path));
+  switch (path) {
+  case "/automatyzacja-procesow":
+    return lang === "de" ? { path: "/poradniki/automatyzacja-w-malej-firmie#roi", title: "Zeitgewinn und ROI berechnen" } : {
+      path: "/kalkulator-roi-automatyzacji",
+      title: lang === "pl" ? "Policz czas i zwrot z automatyzacji" : "Calculate time saved and ROI",
+    };
+  case "/agenci-ai":
+    return lang === "pl" ? { path: "/poradniki/ile-kosztuje-agent-ai", title: "Oblicz roczny koszt agenta AI" } : guide;
+  case "/mvp-prototypy":
+    return lang === "en" ? { path: "/poradniki/mvp-development-cost-poland", title: "Compare two MVP budgets" } : guide;
+  case "/integracje-systemow":
+    return lang === "de" ? guide : {
+      path: "/integracja-crm-z-erp",
+      title: lang === "pl" ? "Sprawdź przykładową mapę pól CRM i ERP" : "Try the CRM and ERP field map",
+    };
+  default:
+    return guide;
+  }
 }
 
-export default function ServicePage({ service, lang }: { service: Service; lang: Locale }) {
+export default function ServicePage({ service, lang }: { service: LocalizedService; lang: Locale }) {
+  const t = textFor.bind(null, lang);
   const related = getServices(lang).find(item => item.path === service.related);
-  const guide = getGuides(lang).find(item => item.services.includes(service.path));
+  const price = startingPrice(lang, service.path);
+  const resource = quoteResource(lang, service.path);
+  const example = service.path === "/tworzenie-aplikacji"
+    ? { href: "/projects/tournament", name: t("Zobacz aplikację Tournament", "Explore Tournament", "Die Tournament-App entdecken") }
+    : { href: "/how-we-build", name: t("Jak pracujemy", "How we work", "So arbeiten wir") };
+
   return (
-    <main id="main" className={styles.content}>
-      <header className="site-hero isolate" data-kind="service">
+    <main id="main" className={styles.page}>
+      <header className="site-hero isolate" data-kind={service.path.slice(1)}>
         <Header ambient />
         <div className={`site-frame ${styles.hero}`}>
-          <Link className={styles.back} href={localize(lang, "/")}><ArrowLeft size={15} aria-hidden="true" /> {navigation[lang].home}</Link>
-          <div>
-            <h1>{service.heading}<span aria-hidden="true" className="text-coral">_</span></h1>
+          <div className={styles.intro}>
+            <Breadcrumbs lang={lang} current={service.name} className={styles.trail} />
+            <h1>{service.heading}</h1>
             <p className={styles.lead}>{service.lead}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <ContactLink className="h-11 px-5 text-sm" />
-              <a className={styles.link} href="#wycena">{textFor(lang, "Jak wyceniamy projekt?", "How we estimate costs", "Wie kalkulieren wir die Kosten?")}</a>
+            <div className={styles.actions}>
+              <ContactLink className="min-h-12 px-6 text-sm" label={service.cta} />
+              {price && (
+                <a href="#wycena" className={styles.rate}>
+                  {price} {t("netto", "excl. VAT", "netto")}
+                </a>
+              )}
             </div>
           </div>
-          <Illustration lang={lang} path={service.path} />
+          <div className={styles.column}>
+            <section id="demo" className={styles.preview} aria-label={t("Interaktywny przykład", "Interactive example", "Interaktives Beispiel")}>
+              <ServiceProof path={service.path} lang={lang} />
+            </section>
+            <DemoNotes path={service.path} lang={lang} />
+          </div>
         </div>
       </header>
-      <section className={`site-frame ${styles.row}`}>
-        <h2>{textFor(lang, "Co możemy usprawnić?", "What could work better?", "Was lässt sich verbessern?")}</h2>
-        <div className={styles.prose}>
-          <p>{service.problem}</p>
-          <p>{service.solution}</p>
-        </div>
-      </section>
-      <section className={`site-frame ${styles.examples}`}>
-        <h2>{textFor(lang, "Przykłady zastosowań", "Practical examples", "Beispiele aus der Praxis")}</h2>
-        <dl>
-          {service.uses.map(([title, detail], i) => {
-            const Icon = symbols[service.path]?.[i];
+
+      <div className={`site-frame ${styles.scope}`}>
+        {lang === "de" && <h2>{service.scope}</h2>}
+        <div className={styles.outcomes}>
+          {service.deliverables.map(([title, detail, prompt], i) => {
+            const Icon = symbols[service.path][i];
             return (
-              <div key={title}>
-                <dt>{Icon && <Icon aria-hidden="true" size={26} strokeWidth={1.4} />}{title}</dt>
-                <dd>{detail}</dd>
-              </div>
+              <section key={title}>
+                <Icon aria-hidden size={27} strokeWidth={1.5} />
+                {prompt && <h2>{prompt}</h2>}
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </section>
             );
           })}
-        </dl>
-      </section>
-      <section className={`site-frame ${styles.row}`}>
-        <h2>{textFor(lang, "Zakres prac", "Project scope", "Leistungsumfang")}</h2>
-        <dl className={styles.list}>
-          <div><dt>{textFor(lang, "Co dostarczamy", "What we deliver", "Was wir liefern")}</dt><dd>{service.scope}</dd></div>
-          <div><dt>{textFor(lang, "Opcje dodatkowe", "Optional extras", "Zusatzleistungen")}</dt><dd>{service.options}</dd></div>
-          <div><dt>{textFor(lang, "Technologie", "Technology", "Technologien")}</dt><dd>{service.technology}</dd></div>
-        </dl>
-      </section>
-      <ServiceProof service={service} lang={lang} />
-      <section id="wycena" className={`site-frame ${styles.row}`}>
-        <h2>{textFor(lang, "Od wyceny do wdrożenia", "From estimate to launch", "Vom Angebot bis zur Einführung")}</h2>
-        <div className={styles.prose}>
+        </div>
+      </div>
+
+      <section id="wycena" className={`site-frame ${styles.estimate}`}>
+        <div className={styles.quote}>
+          <h2>{price ?? t("Wycena indywidualna", "A quote for your project", "Individuelles Angebot")}</h2>
+          {price && <p className={styles.terms}>{t("Orientacyjna cena jednorazowa netto", "Estimated one-time fee, excluding VAT", "Einmaliger Richtpreis, netto")}</p>}
           <p>{service.estimate}</p>
-          <p>{service.launch}</p>
-          <Link className={styles.link} href={localize(lang, "/how-we-build")}>
-            {textFor(lang, "Poznaj etapy współpracy", "How we work with you", "So arbeiten wir zusammen")} <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          {resource && (
+            <Link className="mt-4 block text-sm underline underline-offset-4" href={localize(lang, resource.path)}>
+              {resource.title}
+            </Link>
+          )}
+          <ContactLink className="mt-6 px-5 text-sm" label={service.cta} />
+          {service.path === "/mvp-prototypy" && lang !== "de" && <Byline path={service.path} lang={lang} />}
+          {service.path === "/tworzenie-stron" && (
+            <address className="mt-5 text-sm not-italic leading-6 text-[color:var(--muted)]">
+              <strong className="font-medium text-[color:var(--ink)]">{company.name}</strong> · ul. {company.address.streetAddress},
+              {" "}{company.address.postalCode} {company.address.addressLocality}, {company.address.addressCountry}
+              <div className="flex flex-wrap gap-x-4">
+                <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
+                <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`mailto:${company.email}`}>{company.email}</a>
+              </div>
+            </address>
+          )}
+          <BriefBuilder lang={lang} path={service.path} name={service.name} />
         </div>
-      </section>
-      <section className={`site-frame ${styles.row}`}>
-        <div>
-          <h2>{textFor(lang, "Przed rozpoczęciem prac", "Before we start", "Vor dem Projektstart")}</h2>
-          <ContactLink className="mt-6 h-11 px-5 text-sm" />
-        </div>
-        <div className="divide-y divide-[var(--line)] md:-mt-4">
+        <div className={styles.details}>
           {service.questions.map(([question, answer], i) => (
-            <FAQItem lang={lang} key={question} defaultOpen={!i} faq={{ id: "pytanie-" + i, question, answer }} />
+            <FAQItem lang={lang} key={question} faq={{ id: "pytanie-" + i, question, answer }} />
           ))}
+          <details>
+            <summary>{service.usesTitle}</summary>
+            <dl>{service.uses.map(([title, detail]) => (
+              <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
+            ))}</dl>
+          </details>
+          <details>
+            <summary>{t("Technologie i opcje dodatkowe", "Technology and add-ons", "Technik und Zusatzleistungen")}</summary>
+            <dl>
+              <div><dt>{t("Technologie", "Technology", "Technik")}</dt><dd>{service.technology}</dd></div>
+              <div><dt>{t("Opcje dodatkowe", "Add-ons", "Zusatzleistungen")}</dt><dd>{service.options}</dd></div>
+            </dl>
+          </details>
         </div>
       </section>
-      <section className={`site-frame ${styles.row}`}>
-        <h2>{textFor(lang, "Powiązane tematy", "Related reading", "Weitere Themen")}</h2>
-        <div className="grid justify-items-start">
-          {guide && <Link className={styles.link} href={localize(lang, guide.path)}>{guide.title} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
-          {related && <Link className={styles.link} href={localize(lang, related.path)}>{related.name} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
-        </div>
-      </section>
+
+      {lang !== "de" ? <RelatedContent lang={lang} path={service.path} /> : <nav className={`site-frame ${styles.links}`} aria-label={t("Powiązane tematy", "Related pages", "Weitere Themen")}>
+        {resource && <Link href={localize(lang, resource.path)}>{resource.title}<ArrowUpRight size={17} aria-hidden /></Link>}
+        <Link href={localize(lang, example.href)}>{example.name}<ArrowUpRight size={17} aria-hidden /></Link>
+        {related && <Link href={localize(lang, related.path)}>{related.name}<ArrowUpRight size={17} aria-hidden /></Link>}
+      </nav>}
     </main>
   );
 }

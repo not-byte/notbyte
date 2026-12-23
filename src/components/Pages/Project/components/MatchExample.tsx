@@ -25,6 +25,7 @@ export function MatchExample() {
           sizes="(min-width: 1500px) 656px, (min-width: 820px) 45vw, calc(90vw - 28px)"
           fill
           preload
+          fetchPriority="high"
           className="object-cover"
           alt=""
         />
