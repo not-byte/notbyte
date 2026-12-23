@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import Header from "@/components/Header";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
 import ContactLink from "@/components/shared/ContactLink";
@@ -14,12 +15,10 @@ export function DetailHero({ lang, project, children }: { lang: Locale; project:
     <header className={`site-hero isolate ${styles.hero}`} data-kind="project">
       <Header ambient />
       <div className={`site-frame ${styles.intro}`}>
-        <Link href={localize(lang, "/realizacje")} prefetch={false} className={styles.back}>
-          <ArrowLeft size={15} aria-hidden="true" /> {textFor(lang, "Wszystkie realizacje", "All projects", "Alle Projekte")}
-        </Link>
+        <Breadcrumbs lang={lang} parent="work" current={project.title} className={styles.back} />
         <div>
           <p className={styles.label}>{project.kind} · {project.status}</p>
-          <h1>{project.title}<span aria-hidden="true" className="text-coral">_</span></h1>
+          <h1>{project.heading ?? project.title}</h1>
           <p className={styles.description}>{project.description}</p>
           <a className={styles.read} href="#project-story">
             {textFor(lang, "Jak to działa", "How it works", "So funktioniert es")} <ArrowDown size={16} aria-hidden="true" />
@@ -31,13 +30,13 @@ export function DetailHero({ lang, project, children }: { lang: Locale; project:
   );
 }
 
-export function ProjectFooter({ lang, next, question }: { lang: Locale; next: SmallProject; question: string }) {
+export function ProjectFooter({ lang, next, question, estimate }: { lang: Locale; next: SmallProject; question: string; estimate?: ProjectData["estimate"] }) {
   return (
     <section className={`site-glow ${styles.close}`} aria-labelledby="enquiry-title">
       <div className={`site-frame ${styles.handoff}`}>
         <div>
           <h2 id="enquiry-title" className={styles.heading}>{question}</h2>
-          <ContactLink className="mt-6 h-11 px-5 text-sm" />
+          <ContactLink className="mt-6 px-5 text-sm" href={estimate && localize(lang, estimate.href)} label={estimate?.label} />
         </div>
         <Link href={localize(lang, `/projects/${next.id}`)} className={styles.next}>
           <GlitchSweep surface="project" />

@@ -2,7 +2,7 @@
   max-width: 66ch;
 }
 
-.actions, .actions button {
+.actions, .copy {
   display: flex;
   align-items: center;
   font-size: 14px;
@@ -11,31 +11,32 @@
 }
 
 .actions {
+  flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
 
-.actions button {
+.copy {
   min-height: 44px;
   text-align: start;
   text-decoration-color: var(--accent);
   text-underline-offset: 4px;
 }
 
-.actions button:hover {
+.copy:hover {
   text-decoration-line: underline;
 }
 
 /* Reserve space for both labels so copying never resizes the progress bar. */
-.actions button span::after {
+.copy span::after {
   content: attr(data-alternate);
   display: block;
   height: 0;
   visibility: hidden;
 }
 
-.actions svg {
+.copy svg {
   color: var(--accent);
 }
 
@@ -96,6 +97,8 @@
 }
 
 .manual {
+  flex-basis: 100%;
+  width: 100%;
   display: grid;
   gap: 8px;
   margin-bottom: 16px;

@@ -79,66 +79,6 @@
   text-align: center;
 }
 
-.diagram {
-  position: relative;
-  margin: 0 auto clamp(16px, 2vw, 30px);
-  max-width: 680px;
-}
-
-.diagram::before {
-  content: "";
-  position: absolute;
-  inset: -6% max(-5%, calc(-1 * var(--gutter)));
-  background: radial-gradient(var(--line) 1px, transparent 1.2px) center / 14px 14px;
-  mask-image: radial-gradient(ellipse, black 10%, transparent 72%);
-}
-
-.diagram canvas {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.diagram span {
-  position: absolute;
-  transform: translateX(-50%);
-  width: 31%;
-  line-height: 1.15;
-  font-size: clamp(11px, 1vw, 14px);
-  text-wrap: balance;
-}
-
-.input {
-  top: 54%;
-  left: 13.4%;
-}
-
-.chip {
-  top: 69%;
-  left: 44.4%;
-}
-
-.output, .review {
-  left: 84.5%;
-}
-
-.output {
-  top: 41%;
-}
-
-.review {
-  top: 93%;
-}
-
-.diagram [data-active="true"] {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.diagram [data-active="false"] {
-  color: var(--muted);
-}
-
 .result {
   margin-inline: auto;
   max-width: 62ch;
@@ -212,13 +152,6 @@
     font-size: 16px;
   }
 
-  .diagram {
-    max-width: 500px;
-  }
-
-  .preview .diagram span {
-    font-size: clamp(11px, 3.1vw, 14px);
-  }
 }
 
 @media (max-width: 400px) {
@@ -229,7 +162,7 @@
 
 /* With no scripting, each fragment leads directly to its complete workflow. */
 @media (scripting: none) {
-  .choices, .picker, .diagram, .toggle {
+  .choices, .picker, .toggle {
     display: none;
   }
 
@@ -264,3 +197,14 @@
     line-height: 1.6;
   }
 }
+
+.detail {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 8px 12px 0;
+}
+.detail svg { color: var(--accent); }
+.detail:hover { text-decoration: underline; text-underline-offset: 4px; }

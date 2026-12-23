@@ -8,17 +8,12 @@ import {
 import { tournamentPhoto } from "../src/lib/data/projects/media";
 import { heroVariants } from "../src/lib/heroImages";
 import { createCanvas, GlobalFonts, Path2D, loadImage } from "@napi-rs/canvas";
-import { getExamples } from "../src/components/Content/Automation/examples";
 import { logoPath } from "../src/lib/constants/brand";
-import { getDelivery } from "../src/lib/data/delivery";
-import { getFaqs } from "../src/lib/data/FAQ";
-import { getGuides } from "../src/lib/data/guides";
-import { guideDiagram, relatedGuides } from "../src/lib/data/guideTopics";
-import { getProjects } from "../src/lib/data/projects/projectsData";
-import { getServices } from "../src/lib/data/services";
-import { getSite, origin, company } from "../src/lib/data/site";
-import { locales, localize, textFor, type Locale } from "../src/lib/i18n";
-import type { PageInfo } from "../src/lib/metadata";
+import { guideDiagram } from "../src/lib/data/guideTopics";
+import { origin } from "../src/lib/data/site";
+import { type Locale } from "../src/lib/i18n";
+import { asMarkdown, llmsIndex } from "../src/lib/markdown";
+import { publicPages } from "../src/lib/publicPages";
 import { assetsFor, figures } from "../src/lib/publication";
 
 for (const part of ["latin", "latin-ext"]) {
@@ -173,172 +168,32 @@ async function publishHero(source: string) {
 await publishHero(tournamentPhoto);
 copyFileSync("public/dark/favicon.ico", "public/favicon.ico");
 writeFileSync("public/maskable-512.png", maskableIcon());
-const index = ["# notByte", "> " + company.email + " · " + company.phone];
 const full: string[] = [];
 const urls = new Set<string>();
-for (const lang of locales) {
-    const site = getSite(lang),
-        services = getServices(lang),
-        guides = getGuides(lang),
-        projects = getProjects(lang);
-    index.push("## " + lang.toUpperCase());
-    const link = (p: Pick<PageInfo, "title" | "path">) =>
-        "- [" + p.title + "](" + origin + localize(lang, p.path) + ")";
-    const reference = ({ href, label }: { href: string; label: string }) =>
-        link({ path: href.startsWith("#") ? "/" + href : href, title: label });
-    const projectLink = (project: (typeof projects)[number]) =>
-        link({ path: "/projects/" + project.id, title: project.title });
-    const demo = link({
-        path: site.portfolioPage.path + "#demo",
-        title: textFor(
-            lang,
-            "Wypróbuj kontrolę wyniku",
-            "Try the score checker",
-            "Ergebnisprüfung testen",
-        ),
-    });
-    const related = "## " + textFor(lang, "Powiązane tematy", "Related topics", "Weitere Themen");
-    const { streetAddress, postalCode, addressLocality, addressCountry } = company.address;
-    function publish(p: PageInfo, label: string, content: string[]) {
-        const { image, markdown } = assetsFor(lang, p.path);
-        if (urls.has(image)) throw Error("Duplicate asset " + image);
-        urls.add(image);
-        files.add(image);
-        files.add(markdown);
-        const url = origin + localize(lang, p.path);
-        headers.push(markdown, "  Link: <" + url + '>; rel="canonical"');
-        const text = [
-            "# " + p.title,
-            url,
-            p.description,
-            ...content,
-            company.email + " · " + company.phone,
-        ].join("\n\n");
-        writeFileSync("public" + image, card(p.title, label, lang, p.path));
-        writeFileSync("public" + markdown, text + "\n");
-        index.push("- [" + p.title + "](" + origin + markdown + ")");
-        full.push(text);
-    }
-    publish(site.homepage, "notByte", [
-        ...services.map(link),
-        link(site.portfolioPage),
-        ...projects.map(projectLink),
-        demo,
-        link(site.processPage),
-        link(site.guidesPage),
-        ...getExamples(lang).map(
-            (e) => "## " + e.area + "\n\n" + e.result + "\n\n" + e.exception,
-        ),
-        ...getFaqs(lang).flatMap((q) => [
-            "## " + q.question + "\n\n" + q.answer,
-            ...(q.example ? [reference(q.example)] : []),
-        ]),
-        "## " + textFor(lang, "Kontakt", "Contact", "Kontakt"),
-        `${company.name} · ${streetAddress}, ${postalCode} ${addressLocality}, ${addressCountry}`,
-        textFor(
-            lang,
-            "Obsługujemy Zabrze, Gliwice i cały Śląsk. Z firmami z innych regionów Polski pracujemy zdalnie.",
-            "We work with businesses in Zabrze, Gliwice and across Silesia. We also work remotely with clients throughout Poland.",
-            "Wir betreuen Unternehmen in Zabrze, Gliwice und ganz Schlesien. In anderen Regionen Polens arbeiten wir online mit Ihnen zusammen.",
-        ),
-    ]);
-    publish(site.guidesPage, site.guidesPage.title, guides.map(link));
-    publish(site.portfolioPage, site.portfolioPage.title, [
-        ...projects.map(projectLink),
-        demo,
-        link(site.processPage),
-    ]);
-    publish(site.processPage, "notByte", [
-        ...getDelivery(lang).map(
-            (s) =>
-                "## " +
-                s.title +
-                "\n\n" +
-                s.scene +
-                "\n\n" +
-                s.steps
-                    .map((step) => "### " + step.heading + "\n\n" + step.body)
-                    .join("\n\n"),
-        ),
-        related,
-        ...projects.filter((p) => p.id === "tournament").map(projectLink),
-        demo,
-    ]);
-    for (const s of services)
-        publish(s, s.name, [
-            s.lead,
-            s.problem,
-            s.solution,
-            ...s.uses.flat(),
-            s.scope,
-            s.options,
-            s.technology,
-            s.estimate,
-            s.launch,
-            ...s.questions.flatMap(([q, a]) => ["## " + q, a]),
-            related,
-            s.proof.detail,
-            reference(s.proof),
-            ...projects
-                .filter((p) =>
-                    s.proof.href !== "/projects/" + p.id &&
-                    (p.related.some((r) => r.href === s.path) ||
-                        (s.path === "/mvp-prototypy" && p.id === "tournament")),
-                )
-                .map(projectLink),
-            ...guides.filter((g) => g.services.includes(s.path)).map(link),
-            ...services.filter((other) => other.path === s.related).map(link),
-        ]);
-    for (const g of guides) {
-        const { steps, alt } = guideDiagram(g.path, lang);
-        figures(localize(lang, g.path)).forEach((path, i) => {
+for (const entry of publicPages) {
+    const { lang, page, pathname } = entry;
+    const { image, markdown } = assetsFor(lang, page.path);
+    if (urls.has(image)) throw Error("Duplicate asset " + image);
+    urls.add(image);
+    files.add(image);
+    files.add(markdown);
+    headers.push(markdown, "  Link: <" + origin + pathname + '>; rel="canonical"', '  X-Robots-Tag: noindex');
+    const text = asMarkdown(entry);
+    const label = "topic" in page ? page.topic : "name" in page ? page.name : "notByte";
+    writeFileSync("public" + image, card(page.title, String(label), lang, page.path));
+    writeFileSync("public" + markdown, text);
+    full.push(text.trimEnd());
+    if (page.path.startsWith("/poradniki/")) {
+        const steps = entry.kind === "guide" ? guideDiagram(entry.page.path as Parameters<typeof guideDiagram>[0], lang).steps
+          : entry.kind === "topic" ? entry.page.sections.map(([, label]) => label) : [];
+        const sizes = [[1200, 675], [1200,900], [1200,1200]];
+        figures(pathname).forEach((path, i) => {
             files.add(path);
-            writeFileSync(
-                "public" + path,
-                diagram(steps, 1200, [675, 900, 1200][i]),
-            );
+            writeFileSync("public" + path, diagram(steps, sizes[i][0], sizes[i][1]));
         });
-        await publishHero(figures(localize(lang, g.path))[1]);
-        publish(g, g.topic, [
-            g.lead,
-            alt,
-            ...g.sections.flatMap((s) => ["## " + s.heading, ...s.paragraphs]),
-            "## " + g.takeaway,
-            ...g.checklist.map((x) => "- " + x),
-            link({ title: g.example.name, path: g.example.path }),
-            related,
-            ...services.filter((s) => g.services.includes(s.path)).map(link),
-            ...relatedGuides(g.path, guides).map(link),
-        ]);
     }
-    for (const p of projects)
-        publish(
-            {
-                path: "/projects/" + p.id,
-                title: p.pageTitle,
-                description: p.description,
-            },
-            p.kind,
-            [
-                p.status,
-                p.challenge,
-                p.solution,
-                p.outcome,
-                p.technologies,
-                p.demoHint,
-                related,
-                ...p.related.map(reference),
-                ...guides
-                    .filter((g) =>
-                        p.id === "tournament"
-                            ? g.example.path === "/projects/tournament"
-                            : g.path === "/poradniki/automatyzacja-w-malej-firmie",
-                    )
-                    .map(link),
-            ],
-        );
 }
-writeFileSync("public/llms.txt", index.join("\n") + "\n");
+writeFileSync("public/llms.txt", llmsIndex());
 writeFileSync("public/llms-full.txt", full.join("\n\n---\n\n") + "\n");
 writeFileSync("public/_headers", headers.join("\n") + "\n");
 for (const dir of ["cards", "markdown"])

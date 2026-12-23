@@ -154,14 +154,14 @@ try {
     await timing("contact");
     await centre("#automation select");
     await page.select("#automation select", "1");
-    await centre("#automation button");
-    await page.tap("#automation button");
+    await centre("#automation button:not([aria-label])");
+    await page.tap("#automation button:not([aria-label])");
     await page.waitForFunction(
         () =>
             location.hash === "#invoice-validation" &&
             document
-                .querySelector("#automation button")
-                .textContent.includes("Popraw kwotę"),
+                .querySelector("#automation button:not([aria-label])")
+                .textContent.includes("Przywróć błędną kwotę"),
     );
     await wait(450);
     await timing("demo");

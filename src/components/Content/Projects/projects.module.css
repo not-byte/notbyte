@@ -54,7 +54,7 @@
 .art::before {
   content: "";
   position: absolute;
-  inset: -18%;
+  inset: -18% 0 -18% -18%;
   background: radial-gradient(var(--line) 1px, transparent 1.2px) center / 12px 12px;
   mask-image: radial-gradient(ellipse, black, transparent 72%);
 }
@@ -164,8 +164,7 @@
   }
 
   .art {
-    right: -2%;
-    width: 41%;
+    width: 39%;
   }
 
   .kind {
@@ -175,7 +174,7 @@
 
 @media (max-width: 380px) {
   .secondary .words {
-    width: 69%;
+    width: 65%;
   }
 
   .card {

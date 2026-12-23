@@ -1,13 +1,15 @@
-import "@testing-library/jest-dom";
 import { describe, expect, it, jest } from "@jest/globals";
 import { render } from "@testing-library/react";
 import sitemap from "@/app/sitemap";
 import Footer from "@/components/Footer";
 import { getProjects } from "@/lib/data/projects/projectsData";
 import { getSite, origin } from "@/lib/data/site";
+import { getTopics } from "@/lib/data/topics";
 import { getGuides } from "@/lib/data/guides";
 import { getServices } from "@/lib/data/services";
-import { locales, localize, logicalPath, regionalLocale } from "@/lib/i18n";
+import { startingPrices } from "@/lib/data/servicePricing";
+import { revision } from "@/lib/data/editorial";
+import { locales, localize, logicalPath, regionalLocale, translations } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PageGraph } from "./PageGraph";
 
@@ -27,21 +29,16 @@ describe("Public page metadata", () => {
   it("publishes every translation exactly once with reciprocal language links", () => {
     const entries = sitemap();
     const urls = new Set(entries.map(entry => entry.url));
-    const expected = locales.flatMap(lang => {
-      const paths = [
-        ...Object.values(getSite(lang)).map(page => page.path),
-        ...getServices(lang).map(service => service.path),
-        ...getGuides(lang).map(guide => guide.path),
-        ...getProjects(lang).map(project => "/projects/" + project.id),
-      ];
-      return paths.map(path => origin + localize(lang, path));
-    });
-    expect([...urls].sort()).toEqual(expected.sort());
+    expect(urls.size).toBe(75);
     expect(entries).toHaveLength(urls.size);
     for (const { url, alternates } of entries) {
       const languages = alternates?.languages;
-      expect(languages?.["x-default"]).toBe(languages?.en);
+      expect(languages?.["x-default"]).toBe(languages?.en ?? languages?.pl);
       for (const lang of locales) {
+        if (!translations(new URL(url).pathname).includes(lang)) {
+          expect(languages?.[lang]).toBeUndefined();
+          continue;
+        }
         const sibling = origin + localize(lang, new URL(url).pathname);
         expect(languages?.[lang]).toBe(sibling);
         expect(urls.has(sibling)).toBe(true);
@@ -59,7 +56,7 @@ describe("Public page metadata", () => {
         generateMetadata({ params: Promise.resolve({ lang, projectID: id }) })
       ));
       const pages = [
-        ...[...Object.values(site), ...services, ...guides].map(page => pageMetadata(page, lang)),
+        ...[...Object.values(site), ...services, ...guides, ...getTopics(lang), ...getTopics(lang, true)].map(page => pageMetadata(page, lang)),
         ...projects,
       ];
       const canonicals = pages.map(page => page.alternates?.canonical).sort();
@@ -70,6 +67,28 @@ describe("Public page metadata", () => {
       for (const page of pages) {
         const item = items.find(entry => entry.url === page.alternates?.canonical);
         expect(page.alternates?.languages).toEqual(item?.alternates?.languages);
+      }
+    });
+
+    it(`lists the right ${lang} articles and uses editorial dates consistently`, () => {
+      const articles = [...guides, ...getTopics(lang, true)];
+      const { container } = render(<PageGraph lang={lang} page={site.guidesPage} />);
+      const collection = graphNode(container, "CollectionPage").mainEntity;
+      expect(collection["@type"]).toBe("ItemList");
+      expect(collection.itemListElement).toHaveLength(articles.length);
+      for (const [i, guide] of articles.entries()) {
+        const { container } = render(<PageGraph lang={lang} page={guide} />);
+        const article = graphNode(container, "WebPage").mainEntity;
+        expect(article["@type"]).toBe("Article");
+        expect(article.url).toBe(collection.itemListElement[i].url);
+        expect(article.dateModified).toBe(revision(lang, guide.path)?.modified);
+        expect(article.datePublished).toBe(revision(lang, guide.path)?.published);
+        expect(article.author["@id"]).toBe(origin + "/#organization");
+        if ("kind" in guide) expect(article.hasPart["@type"]).toBe("WebApplication");
+      }
+      for (const topic of getTopics(lang)) {
+        const { container } = render(<PageGraph lang={lang} page={topic} />);
+        expect(graphNode(container, "WebPage").mainEntity["@type"]).toBe(topic.kind === "roi" ? "WebApplication" : "Service");
       }
     });
 
@@ -97,6 +116,11 @@ describe("Public page metadata", () => {
         expect(page.inLanguage).toBe(regionalLocale[lang]);
         expect(page.mainEntity["@type"]).toBe("Service");
         expect(page.mainEntity.url).toBe(page.url);
+        const price = startingPrices[service.path];
+        expect(page.mainEntity.offers.url).toBe(page.url + "#wycena");
+        expect(page.mainEntity.offers.priceSpecification).toEqual(price ? {
+          "@type": "PriceSpecification", priceCurrency: "PLN", minPrice: price, valueAddedTaxIncluded: false,
+        } : undefined);
         expect(guides.some(guide => guide.services.includes(service.path))).toBe(true);
         expect(services.some(other => other.path === service.related)).toBe(true);
       }

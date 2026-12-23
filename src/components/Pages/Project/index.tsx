@@ -25,10 +25,20 @@ export default function ProjectDetails({ lang, project }: { lang: Locale; projec
         <section className={styles.story} id="project-story" aria-labelledby="story-title">
           <div className={styles.art}><ProjectArt id={project.id} /></div>
           <div>
-            <h2 className={styles.heading} id="story-title">{project.sectionTitle}</h2>
-            <p>{project.challenge}</p>
-            <p>{project.solution}</p>
-            <p>{project.outcome}</p>
+            {project.storyHeadings ? project.storyHeadings.map(([heading, subheading], index) => (
+              <section key={heading} className={index === 0 ? "" : "mt-8"}>
+                <h2 className={styles.heading} id={index === 0 ? "story-title" : undefined}>{heading}</h2>
+                <h3 className="mt-3 font-medium">{subheading}</h3>
+                <p>{[project.challenge, project.solution, project.outcome][index]}</p>
+              </section>
+            )) : (
+              <>
+                <h2 className={styles.heading} id="story-title">{project.sectionTitle}</h2>
+                <p>{project.challenge}</p>
+                <p>{project.solution}</p>
+                <p>{project.outcome}</p>
+              </>
+            )}
             <dl className="mt-5 border-t border-[var(--line)] pt-4 text-sm leading-relaxed">
               <dt className="font-medium">{textFor(lang, "Technologie", "Technologies", "Technologien")}</dt>
               <dd className="text-[color:var(--muted)]">{project.technologies}</dd>
@@ -54,12 +64,23 @@ export default function ProjectDetails({ lang, project }: { lang: Locale; projec
             <h2 className={`${styles.heading} mb-6`} id="gallery-title">
               {textFor(lang, "Zdjęcia z turnieju w Knurowie", "Photos from the tournament in Knurów", "Fotos vom Turnier in Knurów")}
             </h2>
-            <Gallery gallery={project.gallery} />
+            <figure>
+              <Gallery gallery={project.gallery} />
+              {project.id === "tournament" && (
+                <figcaption className="mt-4 max-w-[74ch] text-sm leading-relaxed text-[color:var(--muted)]">
+                  {textFor(lang,
+                    "Knury Knurów, turniej koszykówki ulicznej. Obsługa obu boisk zapisywała wyniki w jednej aplikacji. Mecz pokazany w demonstracji jest fikcyjny.",
+                    "Knury Knurów street basketball tournament in Poland. Staff on both courts recorded scores in one app. The game in the demo is fictional.",
+                    "Streetballturnier Knury Knurów in Polen. Das Team erfasste die Ergebnisse beider Spielfelder in einer App. Das Spiel in der Demo ist fiktiv."
+                  )}
+                </figcaption>
+              )}
+            </figure>
           </section>
         )}
         <Collaborators lang={lang} collaborators={project.collaborators} />
       </div>
-      <ProjectFooter lang={lang} next={next} question={project.question} />
+      <ProjectFooter lang={lang} next={next} question={project.question} estimate={project.estimate} />
     </main>
   );
 }

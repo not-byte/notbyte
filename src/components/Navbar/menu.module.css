@@ -186,30 +186,6 @@ a.overview:is(:hover, :focus-visible) {
 }
 
 /* Static, non-interactive service previews. */
-.code {
-  display: grid;
-  height: 100%;
-  grid-template-rows: 1fr .45fr repeat(5, 1fr);
-  white-space: pre;
-  font-size: clamp(12px, 1.06vw, 14px);
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.code b {
-  color: var(--icon);
-  font-weight: 500;
-}
-
-.code i, .code em {
-  font-style: normal;
-  color: var(--accent);
-}
-
-.code em {
-  color: var(--ink);
-}
-
 .editor {
   display: block;
   background: var(--page-bg);

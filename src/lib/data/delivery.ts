@@ -156,17 +156,17 @@ export function getDelivery(lang: Locale) {
       title: t("Odbiór", "Review", "Abnahme"),
       role: roles.testing,
       scene: t(
-        "Redaktor poprawia wynik gości na telefonie. Ostrzeżenie znika, a wpis czeka na akceptację.",
-        "An editor corrects the away score on a phone. The warning clears and the post awaits approval.",
-        "Ein Redakteur korrigiert die Gästepunkte auf dem Smartphone. Die Warnung verschwindet und der Beitrag wartet auf Freigabe.",
+        "Redaktor poprawia wynik gości w podglądzie. Ostrzeżenie znika, a wpis czeka na akceptację.",
+        "An editor corrects the away score in the preview. The warning clears and the post awaits approval.",
+        "Ein Redakteur korrigiert die Gästepunkte in der Vorschau. Die Warnung verschwindet und der Beitrag wartet auf Freigabe.",
       ),
       steps: [
         {
           heading: t("Teraz próbuje redaktor", "The editor tries it out", "Die Redaktion testet mit"),
           body: t(
-            "Po przeglądzie kodu i testów udostępniamy organizatorowi wersję próbną. Prosimy redaktora, żeby poprawił wpis na telefonie. W tym widoku publikacja jest wyłączona.",
-            "After reviewing the code and tests, we share a trial version with the organiser. We ask an editor to correct a post on a phone. Publishing is disabled in this view.",
-            "Nach der Prüfung von Code und Tests stellen wir dem Veranstalter eine Testversion bereit. Ein Redakteur korrigiert darin einen Beitrag auf dem Smartphone. Die Veröffentlichung ist in dieser Ansicht gesperrt.",
+            "Po przeglądzie kodu i testów udostępniamy organizatorowi wersję próbną. Prosimy redaktora, żeby poprawił wpis w podglądzie. W tym widoku publikacja jest wyłączona.",
+            "After reviewing the code and tests, we share a trial version with the organiser. We ask an editor to correct a post in the preview. Publishing is disabled in this view.",
+            "Nach der Prüfung von Code und Tests stellen wir dem Veranstalter eine Testversion bereit. Ein Redakteur korrigiert darin einen Beitrag in der Vorschau. Die Veröffentlichung ist in dieser Ansicht gesperrt.",
           ),
         },
         {

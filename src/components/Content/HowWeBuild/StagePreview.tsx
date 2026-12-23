@@ -8,7 +8,7 @@ import type { Stage } from "@/lib/data/delivery";
 const previews = {
   brief: [0, 0.72],
   fix: [0.405, 0.92],
-  monitor: [0.94, 1],
+  monitor: [0.66, 1],
 } satisfies Partial<Record<Stage, [number, number]>>;
 
 export default function StagePreview({ stage }: { stage: keyof typeof previews }) {
@@ -54,7 +54,7 @@ export default function StagePreview({ stage }: { stage: keyof typeof previews }
         if (disposed) return;
         draw = () => {
           const mix = progress * progress * (3 - 2 * progress);
-          paintScene(ctx, stage, start + (end - start) * mix, 0.24 * mix, resolvedTheme === "dark", lang);
+          paintScene(ctx, stage, start + (end - start) * mix, stage === "monitor" ? 0 : 0.24 * mix, resolvedTheme === "dark", lang, true);
         };
         // Avoid drawing all three static scenes in the same frame as the project photo.
         if (window.requestIdleCallback && !link.matches(":hover, :focus-visible")) {

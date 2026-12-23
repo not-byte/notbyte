@@ -22,6 +22,7 @@ describe("Navigation dropdowns", () => {
     const services = screen.getByText(navigation[lang].services, { selector: "summary" });
     const projects = screen.getByText(navigation[lang].projects, { selector: "summary" });
     const servicePaths = getServices(lang).map(({ path }) => localize(lang, path));
+    servicePaths.splice(2, 0, localize(lang, "/#pricing"));
     const projectPaths = ["/realizacje", ...getSmallProjects(lang).map(({ id }) => `/projects/${id}`)];
 
     expect(openPanel(services).map(link => link.getAttribute("href"))).toEqual(servicePaths);

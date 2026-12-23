@@ -1,7 +1,7 @@
 import ProjectDetails from "@/components/Pages/Project";
 import { getProjects } from "@/lib/data/projects/projectsData";
 import { notFound } from "next/navigation";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, projectPage } from "@/lib/metadata";
 import { PageGraph } from "@/components/shared/PageGraph";
 
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -22,7 +22,7 @@ async function getProject({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const project = getProjects(lang).find(item => item.id === projectID);
   if (!project) notFound();
-  const page = { path: `/projects/${project.id}`, title: project.pageTitle, description: project.description };
+  const page = projectPage(project);
   return { project, page, lang };
 }
 

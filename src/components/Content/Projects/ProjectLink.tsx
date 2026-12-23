@@ -8,12 +8,14 @@ import { localize, type Locale } from "@/lib/i18n";
 import { tournamentPhoto } from "@/lib/data/projects/smallProjectsData";
 import styles from "./projects.module.css";
 
-export function ProjectLink({ lang, project }: { lang: Locale; project: SmallProject }) {
+type DemoLink = Omit<SmallProject, "id"> & { id: "terminal"; path: string };
+
+export function ProjectLink({ lang, project }: { lang: Locale; project: SmallProject | DemoLink }) {
   const featured = project.id === "tournament";
 
   return (
     <Link
-      href={localize(lang, `/projects/${project.id}`)}
+      href={localize(lang, project.id === "terminal" ? project.path : `/projects/${project.id}`)}
       className={`${styles.card} ${featured ? styles.featured : styles.secondary}`}
     >
       {featured ? (

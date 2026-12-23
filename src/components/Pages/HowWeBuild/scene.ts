@@ -1,4 +1,4 @@
-import { palette, withAlpha } from "@/lib/constants/palette";
+import { palette } from "@/lib/constants/palette";
 import type { Stage } from "@/lib/data/delivery";
 import { textFor, type Locale } from "@/lib/i18n";
 import { drawModule } from "./module";
@@ -6,9 +6,8 @@ import { colorFade, ease, glow, path, ramp, rect, view, type Point, type View } 
 import { brief } from "./brief";
 import { editorPreview, scan } from "./inspection";
 import { repair } from "./repair";
-import { drawUser } from "./users";
 
-const { coral, night, periwinkle, purple, violet, "coral-red": red } = palette;
+const { coral, night, periwinkle, purple, violet } = palette;
 const darkFloor = {
   grid: colorFade(violet[200], 0.36),
   shadow: colorFade(night[900], 1),
@@ -19,13 +18,8 @@ const lightFloor = {
   shadow: colorFade(violet[900], 0.4),
   glow: colorFade(violet[400], 0.21),
 };
-const pausedPilot = { tint: red[500], glow: colorFade(red[500], 0.5) };
-const activePilot = { tint: coral[400], glow: colorFade(coral[400], 0.5) };
-const dockGlow = colorFade(coral[400], 0.48);
-const caseFill = withAlpha(violet[200], 0.07);
-const caseEdge = withAlpha(coral[200], 0.67);
-const caseGlow = colorFade(coral[300], 0.7);
-const plugGlow = colorFade(coral[300], 0.67);
+const dockGlow = colorFade(coral[400], .62);
+const plugGlow = colorFade(violet[400], .64);
 
 const focus = 320;
 const restingAngle = 0.65;
@@ -47,133 +41,129 @@ function floor(v: View, dark: boolean) {
 }
 
 function pilotStatus(ctx: View["ctx"], monitor: number, dark: boolean, lang: Locale) {
-  const paused = monitor >= 0.1 && monitor < 0.56;
   const label = monitor < 0.1 ? textFor(lang, "TRWA PILOTAŻ", "PILOT ACTIVE", "PILOTBETRIEB")
     : monitor < 0.34 ? textFor(lang, "PILOTAŻ WSTRZYMANY", "PILOT PAUSED", "PILOT PAUSIERT")
       : monitor < 0.56 ? textFor(lang, "CZEKAMY NA WYNIK", "AWAITING SCORE", "WARTE AUF ERGEBNIS")
-        : monitor < 0.76 ? textFor(lang, "PILOTAŻ WZNOWIONY", "PILOT RESUMED", "PILOT LÄUFT WIEDER")
+        : monitor < 0.96 ? textFor(lang, "PILOTAŻ WZNOWIONY", "PILOT RESUMED", "PILOT LÄUFT WIEDER")
           : textFor(lang, "DLA CAŁEGO ZESPOŁU", "WHOLE TEAM", "FÜR DAS GANZE TEAM");
-  const { tint, glow: tipGlow } = paused ? pausedPilot : activePilot;
   ctx.fillStyle = dark ? violet[50] : purple[800];
   ctx.font = "600 19px ui-monospace, monospace";
   ctx.textAlign = "center";
   ctx.fillText(label, focus, 51);
-  // A trace grows out on either side as a delayed score interrupts the pilot.
-  const length = ease(monitor, 0, 0.24);
-  for (const sign of [-1, 1]) {
-    const trace: Point[] = [];
-    for (let i = 0; i <= 88 * length; i++) {
-      const x = focus + sign * (120 + i);
-      const pulse = Math.sin(i / 5 - monitor * 16) * Math.exp(-(((i - 45) / 17) ** 2));
-      trace.push([x, 44 + pulse * (paused ? 26 : 9)]);
+}
+
+function workstation(ctx: View["ctx"], [x, y]: Point, signal: number, paused: boolean) {
+  const pad = view(ctx, { x, y, angle: Math.PI / 4, tilt: 0.43, scale: 1 });
+  const ink = paused ? coral[400] : violet[200];
+  const lit = ease(signal, .8, 1);
+  pad.slab(rect(0, 0, 105, 105, 11), -10, 10, {
+    top: [periwinkle[700], night[800]], side: [violet[800], night[900]], edge: violet[400],
+  });
+  pad.slab(rect(0, 0, 91, 91, 9), 0, 3, {
+    top: [night[800], periwinkle[800]], side: [night[900], violet[800]], edge: lit || paused ? ink : periwinkle[500],
+  });
+  ctx.save();
+  ctx.translate(x, y - 10);
+  ctx.transform(1, (x - focus) * .00063, 0, 1, 0, 0);
+  path(ctx, [[-28, 16], [28, 16], [22, 8], [-22, 8]], periwinkle[700], violet[300]);
+  path(ctx, rect(0, -4, 12, 14), periwinkle[600], violet[300]);
+  path(ctx, rect(-3, -44, 99, 65, 5), purple[800], violet[300]);
+  path(ctx, rect(0, -46, 99, 65, 5), night[900], lit || paused ? ink : periwinkle[400], 1.6);
+  path(ctx, rect(0, -65, 84, 2), periwinkle[700]);
+  for (let i = 0; i < 3; i++) path(ctx, rect(-38 + i * 6, -71, 3, 3), i ? periwinkle[600] : ink);
+  ctx.globalAlpha *= paused ? 1 : lit;
+  glow(ctx, [0, -40], 68, paused ? dockGlow : plugGlow);
+  if (paused) {
+    for (const sign of [-1, 1]) path(ctx, rect(sign * 6, -41, 6, 21), ink);
+  } else {
+    path(ctx, [[-34, -42], [-27, -35], [-14, -50]], undefined, ink, 4);
+    for (const [i, width] of [37, 28, 33].entries())
+      path(ctx, rect(width / 2, -51 + i * 9, width, 4), i ? violet[300] : violet[100]);
+  }
+  ctx.restore();
+}
+
+function circuit(ctx: View["ctx"], points: Point[], signal: number, paused: boolean) {
+  path(ctx, points, undefined, violet[600], 3);
+  const ink = paused ? coral[400] : violet[200];
+  const tip = signal * (points.length - 1);
+  for (let i = 0; i < tip; i++) {
+    const [x, y] = points[i], [u, v] = points[i + 1];
+    const f = Math.min(1, tip - i);
+    const end: Point = [x + f * (u - x), y + f * (v - y)];
+    path(ctx, [points[i], end], undefined, ink, 2);
+    if (i + 1 >= tip) {
+      glow(ctx, end, 23, paused ? dockGlow : plugGlow);
+      path(ctx, rect(...end, 7, 7, 1), ink);
     }
-    const tip = trace[trace.length - 1];
-    path(ctx, trace, undefined, dark ? tint : violet[700], 2);
-    glow(ctx, tip, 17, tipGlow);
-    path(ctx, rect(...tip, 8, 8), tint);
   }
 }
 
-function production(v: View, t: number, monitor: number, dark: boolean, lang: Locale) {
+function production(v: View, t: number, monitor: number, dark: boolean, lang: Locale, compact: boolean) {
   const { ctx, camera } = v;
-  const arrival = ease(t, 0.22, 0.54);
-  const release = ease(t, 0.6, 0.69);
-  const base = view(ctx, { ...camera, angle: Math.PI / 4, scale: 0.7, tilt: 0.46, x: focus, y: 241 });
-
-  // Keep the inspection grid under the module until lift-off.
+  const zoom = ease(t, 0, .35);
+  const lift = zoom * (1 - ease(t, .35, .58));
+  const arrival = ease(t, .12, .38);
+  const release = ease(t, .59, .73);
+  const angle = camera.angle + (Math.PI / 4 - restingAngle) * zoom;
+  const base = view(ctx, { ...camera, angle, scale: .74, tilt: .46, x: focus, y: 233 });
+  const docked = view(ctx, {
+    ...camera, angle, y: camera.y + (229 - camera.y) * zoom - 78 * lift,
+    scale: camera.scale + (.7 - camera.scale) * zoom,
+  });
   ctx.save();
-  ctx.globalAlpha = 1 - ease(t, 0.18, 0.32);
+  ctx.globalAlpha = 1 - arrival;
   if (ctx.globalAlpha) floor(v, dark);
   ctx.globalAlpha = arrival;
   floor(base, dark);
-  base.slab(rect(0, 0, 356, 356, 22), -18, 19, {
+  base.slab(rect(0, 0, 366, 366, 20), -19, 19, {
     top: [violet[700], periwinkle[800]], side: [purple[800], night[800]], edge: violet[200],
   });
-  const socket = base.plane(rect(0, 0, 325, 325, 14), 2);
-  path(ctx, socket, periwinkle[900], violet[300], 2);
-  ctx.globalAlpha = arrival * release;
-  path(ctx, [...socket, socket[0]], undefined, coral[400], 2);
-  ctx.globalAlpha = arrival;
-  glow(ctx, [focus, 242], 175, dockGlow);
+  const socket = base.plane(rect(0, 0, 322, 322, 14), 2);
+  path(ctx, socket, night[900], violet[300], 2);
+  glow(ctx, [focus, 225], 163, plugGlow);
+  const waiting = monitor > .1 && monitor < .56;
+  if (release) {
+    ctx.globalAlpha = release;
+    path(ctx, [...socket, socket[0]], undefined, waiting ? coral[400] : violet[200], 2);
+    const pilot = ease(t, .69, .94) - .69 * (ease(monitor, .04, .16) - ease(monitor, .55, .68));
+    circuit(ctx, [[320, 305], [320, 344], [320, 395], [320, 446]], pilot, waiting);
+    for (const sign of [-1, 1]) {
+      const start = sign < 0 ? .68 : .78;
+      const signal = ease(monitor, start, start + .21);
+      const x = 320 + sign * 226;
+      circuit(ctx, [[320 + sign * 107, 258], [320 + sign * 153, 281], [x, 281], [x, 360]], signal, false);
+      workstation(ctx, [x, 360], signal, false);
+    }
+    workstation(ctx, [320, 446], pilot, waiting);
+    if (!compact) pilotStatus(ctx, monitor, dark, lang);
+  }
   ctx.restore();
 
-  // The packaged build lifts off, then docks in the production platform.
-  const launch = ease(t, 0.22, 0.43);
-  const flight = (1 - ease(t, 0.43, 0.65)) * launch;
-  const docked = view(ctx, {
-    ...camera,
-    y: camera.y + (237 - camera.y) * launch - 68 * flight,
-    scale: camera.scale + (0.66 - camera.scale) * launch,
-    angle: camera.angle + (base.camera.angle - restingAngle) * launch + 0.11 * flight,
+  // Draw the far catches behind the module, then lock the front pair over its rim.
+  const catches = [[-1,-1], [1,-1], [-1,1], [1,1]].map(([x,y], i) => {
+    const lock = ease(t, .54 + i * .04, .63 + i * .04);
+    const r = 166 - lock * 22;
+    return { x: x*r, y: y*r, lock, depth: base.point(x*r, y*r, 0)[1] };
   });
-
-  if (flight > 0) {
-    for (let i = 0; i < 30; i++) {
-      const r = (i * 0.618 + t * 4) % 1;
-      const x = focus + Math.sin(i * 12.35) * 112;
-      ctx.save();
-      ctx.globalAlpha = flight * Math.sin(r * Math.PI);
-      path(ctx, [[x, 260 - r * 190], [x, 230 - r * 190]], undefined, i % 2 ? coral[400] : violet[200], 1.7);
-      ctx.restore();
+  function clamps(front: boolean) {
+    ctx.save();
+    ctx.globalAlpha = arrival;
+    for (const {x,y,lock,depth} of catches) {
+      if ((depth >= 233) !== front) continue;
+      base.slab(rect(x,y,38,38,6), 0, 19, {
+        top: [periwinkle[500], periwinkle[800]], side: [night[900], violet[800]], edge: violet[200],
+      });
+      path(ctx, base.plane(rect(x,y,18,6),20), lock === 1 ? violet[100] : coral[400]);
     }
+    ctx.restore();
   }
+  clamps(false);
   drawModule(docked);
-  if (t > 0.08 && t < 0.33) {
-    // Close a wireframe shipping case around the tested module before lift-off.
-    const height = ease(t, 0.08, 0.27) * 157;
-    const rim = rect(0, 0, 306, 306, 9);
-    ctx.save();
-    ctx.globalAlpha = ease(t, 0.08, 0.14) * (1 - ease(t, 0.26, 0.33));
-    for (const z of [-8, height]) {
-      path(ctx, docked.plane(rim, z), caseFill, coral[400], 1.8);
-    }
-    for (const [x, y] of rim) {
-      const end = docked.point(x, y, height);
-      path(ctx, [docked.point(x, y, -8), end], undefined, caseEdge);
-      glow(ctx, end, 12, caseGlow);
-    }
-    ctx.restore();
-  }
-  if (!release) return;
-
-  ctx.save();
-  ctx.globalAlpha = release;
-  pilotStatus(ctx, monitor, dark, lang);
-  const pause = ease(monitor, 0.05, 0.2) - ease(monitor, 0.53, 0.66);
-  const targets: Point[] = [[101, 370], [320, 458], [539, 370]];
-  targets.forEach(([x, y], i) => {
-    const pilot = i === 1;
-    const signal = pilot ? ramp(t, 0.66, 0.84) : ramp(monitor, 0.7 + 0.04 * i, 0.86 + 0.04 * i);
-    const connected = signal * (1 - pause);
-    const plug = i === 1 ? base.point(166, 166, -8) : base.point(i === 0 ? -70 : 178, i === 0 ? 178 : -70, -8);
-    const cable: Point[] = [plug, [x, y - 50], [x, y]];
-    path(ctx, cable, undefined, violet[400], 2);
-    ctx.save();
-    ctx.globalAlpha *= connected;
-    ctx.setLineDash([5, 6]);
-    ctx.lineDashOffset = -connected * 110;
-    path(ctx, cable, undefined, coral[300], 2.5);
-    glow(ctx, plug, 10, plugGlow);
-    path(ctx, rect(...plug, 5, 5), coral[50]);
-    ctx.restore();
-    const pad = view(ctx, { x, y, angle: Math.PI / 4, tilt: 0.4, scale: 1 });
-    pad.slab(rect(0, 0, 83, 83, 7), -9, 9, {
-      top: [violet[400], purple[800]], side: [violet[800], purple[900]], edge: connected === 1 ? coral[400] : violet[200],
-    });
-    const appear = ease(signal, 0.33, 1);
-    if (!appear) return;
-    ctx.save();
-    ctx.globalAlpha *= appear;
-    ctx.translate(x, y);
-    ctx.scale(appear, appear);
-    const joy = ramp(monitor, 0.8 + i * 0.02, 0.96 + i * 0.02);
-    drawUser(ctx, 0, -Math.sin(joy * Math.PI) * 12, i, joy);
-    ctx.restore();
-  });
-  ctx.restore();
+  clamps(true);
 }
 
-export function paintScene(ctx: CanvasRenderingContext2D, stage: Stage, t: number, rotation: number, dark: boolean, lang: Locale) {
+export function paintScene(ctx: View["ctx"], stage: Stage, t: number, rotation: number, dark: boolean, lang: Locale, compact = false) {
   ctx.setTransform(ctx.canvas.width / 640, 0, 0, ctx.canvas.height / 500, 0, 0);
   ctx.clearRect(0, 0, 640, 500);
   ctx.lineJoin = "round";
@@ -192,7 +182,7 @@ export function paintScene(ctx: CanvasRenderingContext2D, stage: Stage, t: numbe
   });
   glow(ctx, [focus, 235], 235, (dark ? darkFloor : lightFloor).glow);
   if (stage === "deploy" || stage === "monitor") {
-    production(v, stage === "deploy" ? t : 1, stage === "monitor" ? t : 0, dark, lang);
+    production(v, stage === "deploy" ? t : 1, stage === "monitor" ? t : 0, dark, lang, compact);
     return;
   }
   floor(v, dark);
