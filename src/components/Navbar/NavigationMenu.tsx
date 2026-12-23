@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { localize } from "@/lib/i18n";
@@ -14,48 +14,63 @@ const panels = ["services", "projects"] as const;
 export default function NavigationMenu() {
   const lang = useLocale();
   const text = navigation[lang];
-  const [expanded, setExpanded] = useState(false);
-  const [active, setActive] = useState<Panel | null>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const toggle = useRef<HTMLDetailsElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  // Native disclosures own their state, including clicks before hydration.
+  // React only needs to know when to load the decorative desktop previews.
+  const [preview, setPreview] = useState<Panel | null>(null);
 
   function cancelHover() {
     window.clearTimeout(timer.current);
   }
 
-  const dismiss = useCallback(() => {
-    cancelHover();
-    setActive(null);
-    setExpanded(false);
-  }, []);
-
-  function hover(event: PointerEvent, panel: Panel | null) {
-    if (event.pointerType !== "mouse" || toggle.current?.offsetWidth) return;
-    cancelHover();
-    if (panel === active || menu.current?.closest("nav")?.querySelector("details[open]")) return;
-    // Allow diagonal movement from a trigger into the wide panel.
-    timer.current = window.setTimeout(() => setActive(panel), panel ? 110 : 180);
+  function activePanel() {
+    return menu.current?.querySelector<HTMLDetailsElement>("details[data-panel][open]");
   }
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function closePanel() {
+    cancelHover();
+    const active = activePanel();
+    if (active) active.open = false;
+  }
+
+  function dismiss() {
+    closePanel();
+    if (toggle.current) toggle.current.open = false;
+  }
+
+  function syncPreview() {
+    const active = activePanel();
+    setPreview(active && !toggle.current?.offsetWidth ? active.dataset.panel as Panel : null);
+  }
+
+  function hover(event: PointerEvent, panel: HTMLDetailsElement | null) {
+    if (event.pointerType !== "mouse" || toggle.current?.offsetWidth) return;
+    cancelHover();
+    const other = menu.current?.closest("nav")?.querySelector("details[open]");
+    if (panel?.open || (other && !menu.current?.contains(other))) return;
+    // Allow diagonal movement from a trigger into the wide panel.
+    timer.current = window.setTimeout(() => {
+      closePanel();
+      if (panel) panel.open = true;
+    }, panel ? 110 : 180);
+  }
 
   useEffect(() => {
-    if (!active && !expanded) return;
+    syncPreview();
     const outside = (event: Event) => {
       if (!menu.current?.contains(event.target as Node)) dismiss();
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      cancelHover();
+      const active = activePanel();
       if (active) {
-        setActive(null);
-        if (menu.current?.contains(document.activeElement)) {
-          menu.current.querySelector<HTMLButtonElement>(`[aria-controls="nav-${active}"]`)?.focus();
-        }
-      } else {
-        setExpanded(false);
-        toggle.current?.focus();
+        closePanel();
+        if (menu.current?.contains(document.activeElement)) active.querySelector("summary")?.focus();
+      } else if (toggle.current?.open) {
+        dismiss();
+        toggle.current.querySelector("summary")?.focus();
       }
     };
     const wide = window.matchMedia?.("(min-width: 960px)");
@@ -64,12 +79,13 @@ export default function NavigationMenu() {
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", escape);
     return () => {
+      cancelHover();
       wide?.removeEventListener("change", dismiss);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [active, expanded, dismiss]);
+  }, []);
 
   return (
     <div
@@ -78,44 +94,50 @@ export default function NavigationMenu() {
       onPointerEnter={cancelHover}
       onPointerLeave={(event) => hover(event, null)}
     >
-      <button
-        ref={toggle}
-        type="button"
-        aria-label={expanded ? text.close : text.open}
-        aria-controls="primary-links"
-        aria-expanded={expanded}
-        className={styles.toggle}
-        onClick={() => expanded ? dismiss() : setExpanded(true)}
-      >
-        {expanded ? <X size={21} /> : <Menu size={21} />}
-      </button>
+      {/* Keep the links outside this mobile disclosure so desktop never needs JS to expose them. */}
+      <details ref={toggle} className={styles.toggle} suppressHydrationWarning>
+        <summary aria-controls="primary-links" onClick={closePanel}>
+          <span><Menu size={21} aria-hidden="true" /><span className="sr-only">{text.open}</span></span>
+          <span><X size={21} aria-hidden="true" /><span className="sr-only">{text.close}</span></span>
+        </summary>
+      </details>
       <div id="primary-links" className={styles.links}>
         {panels.map(panel => (
-          <div className={styles.group} key={panel}>
-            <button
-              type="button"
+          <details
+            key={panel}
+            className={styles.group}
+            name="nav-panels"
+            data-panel={panel}
+            suppressHydrationWarning
+            onToggle={syncPreview}
+          >
+            <summary
               className={styles.label}
-              aria-expanded={active === panel}
               aria-controls={`nav-${panel}`}
-              onPointerEnter={event => hover(event, panel)}
+              onPointerEnter={event => hover(event, event.currentTarget.closest("details"))}
               onPointerLeave={cancelHover}
-              onFocus={() => { if (!expanded && active !== panel) setActive(null); }}
-              onClick={() => {
+              onFocus={event => {
+                if (!toggle.current?.open && !event.currentTarget.closest("details")?.open) closePanel();
+              }}
+              onClick={event => {
                 cancelHover();
-                setActive(active === panel ? null : panel);
+                // Older browsers may not implement exclusive details groups.
+                if (!event.currentTarget.closest("details")?.open) closePanel();
               }}
               onKeyDown={event => {
                 if (event.key !== "ArrowDown") return;
                 event.preventDefault();
-                cancelHover();
-                setActive(panel);
-                requestAnimationFrame(() => menu.current?.querySelector<HTMLAnchorElement>(`#nav-${panel} a`)?.focus());
+                const group = event.currentTarget.closest("details");
+                if (!group) return;
+                closePanel();
+                group.open = true;
+                group.querySelector("a")?.focus();
               }}
             >
               {text[panel]} <ChevronDown size={15} strokeWidth={1.8} aria-hidden="true" />
-            </button>
-            <MenuPanel panel={panel} lang={lang} open={active === panel} onSelect={dismiss} />
-          </div>
+            </summary>
+            <MenuPanel panel={panel} lang={lang} preview={preview === panel} onSelect={dismiss} />
+          </details>
         ))}
         {[
           ["/how-we-build", text.process],
@@ -128,7 +150,7 @@ export default function NavigationMenu() {
             prefetch={false}
             className={styles.label}
             onPointerEnter={event => hover(event, null)}
-            onFocus={() => { if (!expanded) setActive(null); }}
+            onFocus={() => { if (!toggle.current?.open) closePanel(); }}
             onClick={dismiss}
           >
             {label}

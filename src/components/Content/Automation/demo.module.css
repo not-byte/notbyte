@@ -1,0 +1,192 @@
+.demo {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  max-width: 640px;
+  margin: 0 auto 20px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo::before, .demo::after {
+  content: "";
+  position: absolute;
+  inset: -5% -3%;
+  z-index: -1;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--icon) 16%, transparent), transparent 70%);
+}
+
+.demo::after {
+  background: radial-gradient(var(--muted) 1px, transparent 1px) center / 14px 14px;
+  mask-image: radial-gradient(ellipse, black, transparent 76%);
+  opacity: .36;
+}
+
+.stage {
+  --beat: calc(1s / 1.5);
+  padding: 14px 5% 0;
+  min-height: 28.5em;
+  font-size: clamp(12px, 2.45cqw, 15px);
+  line-height: 1.4;
+  --pad: clamp(12px, 3cqw, 20px);
+  --signal: var(--icon);
+}
+
+.stage[data-blocked="true"] { --signal: var(--accent); }
+
+.replay {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 3%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+
+.replay:hover, .replay:focus-visible { color: var(--accent); }
+
+.stage b { display: block; font-weight: 500; }
+@container (max-width: 440px) {
+  .replay { right: 0; }
+}
+@keyframes transfer {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  14%, 72% { opacity: 1; background: var(--panel); color: var(--icon); box-shadow: 0 0 0 5px var(--panel); }
+  82% { text-shadow: 2px 0 var(--accent), -2px 0 var(--icon); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes confirm {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stage:has(.batch) {
+  display: grid;
+  align-content: center;
+  padding-inline: 0;
+  min-height: clamp(240px, 71cqw, 440px);
+}
+
+.batch > svg { width: 100%; display: block; overflow: visible; }
+.beam { opacity: 0; filter: drop-shadow(0 0 6px var(--icon)); }
+.sheetLayer, .document, .nextSheet, .returning, .counter:not(:last-child) { opacity: 0; }
+.batch[data-fixed="true"] { --signal: var(--icon); }
+.batch[data-fixed="true"] .summary svg { color: var(--icon); }
+.batch > svg { font-size: 17px; }
+@container (max-width: 470px) {
+  .batch { padding-top: 14px; }
+}
+.flag { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 25%, transparent)); }
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1em;
+  font-size: clamp(12px, 2.45cqw, 15px);
+}
+.summary span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  color: var(--muted);
+}
+.summary span + span { border-left: 1px solid var(--line); }
+.summary b { font-size: 1.65em; color: var(--ink); }
+.summary svg { flex: none; color: var(--icon); }
+.batch:has(.flag) .summary span + span svg { color: var(--accent); }
+
+@container (max-width: 470px) {
+  .stage:has(.batch) { padding-top: 34px; }
+  .summary span { flex-direction: column; gap: .1em; text-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-play]) .batch :is(.firstRow, .entry, .flag, .summary) { opacity: 0; }
+  .stage:not([data-play]) .sheetLayer { opacity: 1; }
+  .stage[data-play="true"] .counter {
+    animation: tick 1ms calc(var(--beat) * var(--at)) both;
+  }
+  .stage[data-play="true"] .document { animation: consume calc(var(--beat) * 1.65) both; }
+  .stage[data-play="true"] .nextSheet { animation: remaining calc(var(--beat) * 2.15) calc(var(--beat) * 1.35) both; }
+  .stage[data-play="true"] .batch[data-fixed="true"] :is(.beam, .sheetLayer, .document, .nextSheet, .firstRow text, .entry) {
+    animation: none;
+  }
+  .stage[data-play="true"] .batch[data-fixed="true"] .summary {
+    animation-delay: calc(var(--beat) * 1.1);
+  }
+  .stage[data-play="true"] .returning {
+    transform-origin: 270px 260px;
+    animation: returnSheet calc(var(--beat) * 1.15) both;
+  }
+  .stage[data-play="true"] .lastEntry {
+    animation: confirm calc(var(--beat) * .28) calc(var(--beat) * 1.04) both;
+  }
+  .stage[data-play="true"] .batch[data-fixed="false"] .firstBar {
+    animation: confirm calc(var(--beat) * .3) calc(var(--beat) * 1.6) both;
+  }
+  .stage[data-play="true"] .salesNet { animation: confirm calc(var(--beat) * .3) calc(var(--beat) * 1.15) both; }
+  .stage[data-play="true"] .beam {
+    animation: sweep calc(var(--beat) * 1.1) ease-in-out both;
+  }
+  .stage[data-play="true"] .sheetLayer {
+    animation: feed calc(var(--beat) * .32) calc(var(--beat) * var(--at)) both;
+  }
+  .stage[data-play="true"] .firstRow text {
+    animation: transfer calc(var(--beat) * .95) calc(var(--beat) * .54) cubic-bezier(.35,0,.2,1) both;
+    --dx: var(--x);
+    --dy: var(--y);
+  }
+  .stage[data-play="true"] .firstRow text:nth-child(2) { animation-delay: calc(var(--beat) * .7); }
+  .stage[data-play="true"] .firstRow text:last-child { animation-delay: calc(var(--beat) * .9); }
+  .stage[data-play="true"] .entry {
+    animation: fileRow calc(var(--beat) * .77) calc(var(--beat) * var(--at)) cubic-bezier(.35,0,.2,1) both;
+  }
+  .stage[data-play="true"] .flag {
+    animation: divert calc(var(--beat) * 1.25) calc(var(--beat) * var(--at)) both;
+    transform-origin: 270px 260px;
+  }
+  .stage[data-play="true"] .summary {
+    animation: confirm calc(var(--beat) * .3) calc(var(--beat) * 3.95) both;
+  }
+}
+
+@keyframes sweep {
+  0% { opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(185px); }
+}
+@keyframes feed {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translate(7px, -7px); }
+}
+@keyframes tick { from { opacity: 0; } to { opacity: 1; } }
+@keyframes consume {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(14px); }
+}
+@keyframes remaining {
+  0%, 100% { opacity: 0; }
+  10%, 87% { opacity: 1; }
+  100% { transform: translateX(12px); }
+}
+@keyframes fileRow {
+  0% { opacity: 0; transform: translate(-255px, var(--y)) scaleX(.35); transform-origin: 369px 0; }
+  23% { opacity: 1; filter: drop-shadow(-8px 0 4px var(--icon)); }
+  80% { transform: translateX(3px); filter: none; }
+  100% { transform: none; transform-origin: 369px 0; }
+}
+@keyframes divert {
+  0% { opacity: 0; transform: translate(-151px, -118px); }
+  12%, 35% { opacity: 1; transform: translate(-151px, -118px); filter: drop-shadow(0 0 14px var(--accent)); }
+  64% { transform: translate(0, -114px) rotate(5deg) scale(.8); }
+  100% { transform: none; }
+}
+@keyframes returnSheet {
+  0%, 30% { opacity: 1; transform: none; }
+  85% { opacity: 1; transform: translate(200px, var(--land)) scale(1, .1); }
+  100% { opacity: 0; transform: translate(200px, var(--land)) scale(1, .04); }
+}

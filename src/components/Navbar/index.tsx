@@ -42,7 +42,7 @@ export default function Navbar({ children }: { children: ReactNode }) {
       </nav>
       <Suspense fallback={null}>
         <Dialog title={navigation[lang].contact}>
-          <Contact onSent={() => setHasSent(true)} />
+          <Contact pathname={pathname} onSent={() => setHasSent(true)} />
         </Dialog>
       </Suspense>
       {hasSent && <Toaster position="bottom-right" />}

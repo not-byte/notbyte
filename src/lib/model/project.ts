@@ -15,6 +15,9 @@ export interface Milestone {
 
 export interface ProjectData extends SmallProject {
   pageTitle: string;
+  heading?: string;
+  storyHeadings?: readonly (readonly [string, string])[];
+  estimate?: { label: string; href: string };
   sectionTitle: string;
   description: string;
   bannerUrl: string;

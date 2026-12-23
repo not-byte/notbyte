@@ -31,6 +31,9 @@ const messages = {
 export async function send(formData: FormData, locale: Locale = defaultLocale) {
   const lang = isLocale(locale) ? locale : defaultLocale;
   const text = messages[lang];
+  const source = formData.get("sourcePath");
+  const sourcePath = typeof source === "string" && source.length <= 120 &&
+    /^\/(pl|en|de)(?:\/[a-z0-9-]+){0,3}$/.test(source) ? source : "";
   const contact = validateContact(formData, lang);
   if (!contact.success) {
     return {
@@ -57,7 +60,7 @@ export async function send(formData: FormData, locale: Locale = defaultLocale) {
       from: team,
       to: team,
       replyTo: contact.data.email,
-      subject: text.subject,
+      subject: sourcePath ? `${text.subject} · ${sourcePath}` : text.subject,
       ...mailToSelfTemplate(contact.data),
     });
   } catch {

@@ -133,7 +133,7 @@ function inspect(url, response, entry, expected) {
         fail("Expected one H1 and one main");
     if (
         path.endsWith("/projects/tournament") ||
-        /^\/(pl|en|de)\/(poradniki|guides|ratgeber)\//.test(path)
+        $("main header picture, main header img").length
     ) {
         const primary = $("main header picture").first();
         const source = primary.find("source");
@@ -191,7 +191,11 @@ function inspect(url, response, entry, expected) {
     )
         fail("Missing or unresolved Organization / WebSite reference");
     const article = /^\/(pl|en|de)\/(poradniki|guides|ratgeber)\//.test(path);
-    const type = article
+    if (article && !$("main header svg, main header picture, main header #demo").length)
+        fail("Missing guide visualization");
+    const type = /\/(automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path)
+        ? "WebApplication"
+        : article
         ? "Article"
         : path.includes("/projects/")
           ? "CreativeWork"
@@ -288,13 +292,17 @@ function inspect(url, response, entry, expected) {
         for (const src of a?.image || [])
             assets.set(new URL(src).pathname, "image");
     }
+    const langSet = /^\/(en|pl)\/(ai-email-automation|agent-ai-do-obslugi-maili|invoice-processing-automation|automatyzacja-obiegu-faktur|crm-erp-integration|integracja-crm-z-erp|automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path)
+        ? ["pl", "en"] : /\/(excel-to-web-app|automatyzacja-raportow-excel|mvp-development-cost-poland|ile-kosztuje-agent-ai)$/.test(path)
+        ? [locale] : locales;
+    const fallback = langSet.includes("en") ? "en" : locale;
     const og = (k) => $('head meta[property="og:' + k + '"]').attr("content");
     if (
         og("url") !== url ||
         og("type") !== (article ? "article" : "website") ||
         !og("image:alt") ||
         !og("locale")?.startsWith(locale + "_") ||
-        $('meta[property="og:locale:alternate"]').length !== 2 ||
+        $('meta[property="og:locale:alternate"]').length !== langSet.length - 1 ||
         $('meta[name="twitter:card"]').attr("content") !==
             "summary_large_image" ||
         !$('meta[name="twitter:image:alt"]').attr("content")
@@ -317,7 +325,11 @@ function inspect(url, response, entry, expected) {
         const html = $("link" + selector);
         const xml = entry.find(selector);
         const href = html.attr("href");
-        const expected = lang === "x-default" ? "en" : lang;
+        if (lang !== "x-default" && !langSet.includes(lang)) {
+            if (html.length || xml.length) fail("Untranslated alternate " + lang);
+            continue;
+        }
+        const expected = lang === "x-default" ? fallback : lang;
         if (
             html.length !== 1 ||
             xml.length !== 1 ||
@@ -332,8 +344,8 @@ function inspect(url, response, entry, expected) {
         alternates[lang] = href;
     }
     if (alternates[locale] !== url) fail("Missing self-referencing hreflang");
-    if (alternates["x-default"] !== alternates.en)
-        fail("x-default must match English");
+    if (alternates["x-default"] !== alternates[fallback])
+        fail("Incorrect x-default");
     pages.set(url, alternates);
 
     $("a[href]").each((_, a) => {
@@ -382,6 +394,9 @@ async function checkLink(href) {
 async function audit() {
     if (!["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname))
         throw Error("BENCH_ORIGIN must be local");
+    const cacheIndex = await request("/_vinext/static-cache/index.json");
+    if (cacheIndex.status !== 404)
+        errors.push("Prerender cache artifacts must not be public");
     const sitemap = await request("/sitemap.xml");
     if (
         sitemap.status !== 200 ||
@@ -635,7 +650,7 @@ async function audit() {
     for (const [url, languages] of pages) {
         const locale = new URL(url).pathname.split("/")[1];
         for (const lang of locales) {
-            if (pages.get(languages[lang])?.[locale] !== url)
+            if (languages[lang] && pages.get(languages[lang])?.[locale] !== url)
                 errors.push(
                     `${url} — missing return link from ${languages[lang]}`,
                 );

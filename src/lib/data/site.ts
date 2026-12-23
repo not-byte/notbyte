@@ -22,8 +22,8 @@ export const company = {
 
 export const homepage = {
   path: "/",
-  title: "Oprogramowanie na zamówienie i automatyzacja",
-  description: "Projektujemy dedykowane aplikacje, strony internetowe i automatyzacje procesów biznesowych. Poznaj rozwiązania notByte i omów swój projekt.",
+  title: "Automatyzacja dla firm – software house na Śląsku",
+  description: "notByte z Zabrza łączy systemy, automatyzuje pracę zespołów i tworzy aplikacje. Zobacz przykłady procesów i wybierz, co chcesz usprawnić w firmie.",
 };
 
 export const processPage = {
@@ -49,8 +49,8 @@ const pages = {
   en: {
     homepage: {
       path: homepage.path,
-      title: "Custom software and business process automation",
-      description: "We build custom applications and websites and automate everyday work across your tools. Explore notByte projects and tell us what you need.",
+      title: "Automation and software development in Poland",
+      description: "Work with notByte in Zabrze, Poland. Explore automation, AI pilots and custom software for EU teams, see a delivered project and discuss your workflow.",
     },
     processPage: {
       path: processPage.path,
@@ -94,4 +94,21 @@ const pages = {
 
 export function getSite(lang: Locale) {
   return pages[lang];
+}
+
+export function getIntro(lang: Locale) {
+  return {
+    pl: {
+      heading: "Automatyzujemy codzienną pracę zespołów w całej Polsce",
+      lead: "Łączymy pocztę, CRM i księgowość, żeby zamówienia trafiały do systemu bez przepisywania. W Zabrzu tworzymy też aplikacje i strony dla firm.",
+    },
+    en: {
+      heading: "A software team in Poland for everyday automation",
+      lead: "Stop copying orders between your inbox, CRM and accounting tools. We automate the handoffs and build apps and websites for businesses across the EU.",
+    },
+    de: {
+      heading: "Wir entwickeln Software und automatisieren Prozesse",
+      lead: "Wir automatisieren wiederkehrende Aufgaben in den Tools, die Ihr Team bereits nutzt, entwickeln Apps und gestalten Websites.",
+    },
+  }[lang];
 }

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { tournamentPhoto } from "@/lib/data/projects/media";
 import { heroVariants } from "@/lib/heroImages";
@@ -13,19 +13,17 @@ type Props = {
 
 // Preload the same candidate as <picture>. Reuse the tournament variant in the gallery.
 export function ResponsiveImage({ src, alt, sizes, eager, diagram }: Props) {
-    const image = (
-        <Image
-            src={src}
-            alt={alt}
-            sizes={sizes}
-            {...(diagram
-                ? { width: 1200, height: 900 }
-                : { fill: true, className: "object-cover" })}
-            loading={eager ? "eager" : "lazy"}
-            decoding={eager ? "sync" : "async"}
-            fetchPriority={eager ? "high" : "auto"}
-        />
-    );
+    // Let the browser select the source without hydrating each static image.
+    const { props } = getImageProps({
+        src, alt, sizes,
+        ...(diagram
+            ? { width: 1200, height: 900 }
+            : { fill: true, className: "object-cover" }),
+        loading: eager ? "eager" : "lazy",
+        decoding: eager ? "sync" : "async",
+        fetchPriority: eager ? "high" : "auto",
+    });
+    const image = <img {...props} alt={alt} />;
     if (src !== tournamentPhoto && !diagram) return image;
     const variants = heroVariants(src);
     const srcSet = variants

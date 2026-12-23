@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Bot, Box, Cable, PanelsTopLeft, Play, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Layers, Box, Cable, PanelsTopLeft, Play, Users, type LucideIcon } from "lucide-react";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { navigation } from "./copy";
 import dynamic from "next/dynamic";
 import styles from "./menu.module.css";
 
 const ProjectPreview = dynamic(() => import("./ProjectPreview").then(m => m.ProjectPreview));
-const CodePreview = dynamic(() => import("./ServicePreview").then(m => m.CodePreview));
+const AgentPreview = dynamic(() => import("./ServicePreview").then(m => m.AgentPreview));
 const WorkflowPreview = dynamic(() => import("./ServicePreview").then(m => m.WorkflowPreview));
 
 export type Panel = "services" | "projects";
@@ -22,13 +22,13 @@ function getContent(panel: Panel, lang: Locale): Content {
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
   if (panel === "services") {
     return {
-      overview: { label: t("Pozostałe usługi", "More services", "Weitere Leistungen") },
+      overview: { href: "/#pricing", label: t("Ceny automatyzacji", "Automation pricing", "Preise für Automatisierung") },
       cards: [
         {
-          href: "/tworzenie-aplikacji",
-          label: t("Aplikacje dedykowane", "Custom applications", "Individuelle Software"),
-          description: t("Zlecenia i rezerwacje w jednym miejscu", "Orders and bookings in one place", "Aufträge und Buchungen zentral verwalten"),
-          visual: <CodePreview />,
+          href: "/agenci-ai",
+          label: t("Agenci AI dla firm", "AI agents for business", "KI-Agenten für Firmen"),
+          description: t("Analiza dokumentów i e-maili", "Process documents and emails", "Belege und E-Mails prüfen"),
+          visual: <AgentPreview lang={lang} />,
         },
         {
           href: "/automatyzacja-procesow",
@@ -57,10 +57,10 @@ function getContent(panel: Panel, lang: Locale): Content {
           icon: Box,
         },
         {
-          href: "/agenci-ai",
-          label: t("Agenci AI dla firm", "AI agents for business", "KI-Agenten für Firmen"),
-          description: t("Analiza dokumentów i e-maili", "Process documents and emails", "Belege und E-Mails prüfen"),
-          icon: Bot,
+          href: "/tworzenie-aplikacji",
+          label: t("Aplikacje dedykowane", "Custom applications", "Individuelle Software"),
+          description: t("Zlecenia i rezerwacje w jednym miejscu", "Orders and bookings in one place", "Aufträge und Buchungen zentral verwalten"),
+          icon: Layers,
         },
       ],
     };
@@ -83,9 +83,9 @@ function getContent(panel: Panel, lang: Locale): Content {
     ],
     links: [
       {
-        href: "/realizacje#demo",
+        href: "/#automation",
         label: navigation[lang].demo,
-        description: t("Od wyniku meczu do gotowego wpisu", "Turn a score into a social post", "Vom Endstand zum Beitrag"),
+        description: t("Automatyzacja codziennych zadań", "Automate everyday tasks", "Alltagsaufgaben automatisieren"),
         icon: Play,
       },
       {
@@ -98,23 +98,23 @@ function getContent(panel: Panel, lang: Locale): Content {
   };
 }
 
-export default function MenuPanel({ panel, lang, open, onSelect }: {
+export default function MenuPanel({ panel, lang, preview, onSelect }: {
   panel: Panel;
   lang: Locale;
-  open: boolean;
+  preview: boolean;
   onSelect: () => void;
 }) {
   const { overview, cards, links } = getContent(panel, lang);
   const target = (href: string) => ({ href: localize(lang, href), onClick: onSelect, prefetch: false as const });
 
   return (
-    <div id={`nav-${panel}`} hidden={!open} className={styles.panel}>
+    <div id={`nav-${panel}`} className={styles.panel}>
       <div className={styles.cards}>
         {cards.map(({ href, label, description, visual }) => (
           <Link key={href} {...target(href)} className={styles.card}>
             <span className={styles.title}>{label}</span>
             <span className={styles.description}>{description}</span>
-            {open && <span aria-hidden="true" className={styles.visual}>{visual}</span>}
+            {preview && <span aria-hidden="true" className={styles.visual}>{visual}</span>}
           </Link>
         ))}
       </div>

@@ -90,6 +90,25 @@
   }
 }
 
+/* Skip layout below the demo on a cold mobile visit. The browser replaces
+   each estimate with the measured size after the first scroll. Resolve all
+   sections immediately for fragment navigation so deep links land precisely. */
+@media screen and (max-width: 767px) {
+  html:not(:has(:target)) .hero ~ section:not(:global(#automation)),
+  html:not(:has(:target)) body:has(.hero) > footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--estimated-height, clamp(42rem, 64rem - 48vw, 56rem));
+  }
+
+  .hero ~ :global(#team) {
+    --estimated-height: clamp(52rem, 82rem - 65vw, 69rem);
+  }
+
+  .hero ~ :global(#o-nas) {
+    --estimated-height: clamp(30rem, 53rem - 56vw, 44rem);
+  }
+}
+
 @media (max-height: 540px) and (orientation: landscape) {
   .intro {
     min-height: calc(100svh - 72px);

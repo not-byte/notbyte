@@ -1,6 +1,7 @@
 import { palette, withAlpha } from "@/lib/constants/palette";
 
 export type Point = [number, number];
+export type DrawingContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 type Paint = string | CanvasGradient;
 export type Camera = {
   x: number;
@@ -28,7 +29,7 @@ export function rect(x: number, y: number, width: number, depth: number, cut = 0
   ];
 }
 
-export function path(ctx: CanvasRenderingContext2D, points: Point[], fill?: Paint, stroke?: Paint, width = 1) {
+export function path(ctx: DrawingContext, points: Point[], fill?: Paint, stroke?: Paint, width = 1) {
   ctx.beginPath();
   ctx.moveTo(...points[0]);
   for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
@@ -49,7 +50,7 @@ export function colorFade(color: string, opacity: number) {
   return { start: withAlpha(color, opacity), end: withAlpha(color, 0) };
 }
 
-export function glow(ctx: CanvasRenderingContext2D, [x, y]: Point, radius: number, color: ReturnType<typeof colorFade>) {
+export function glow(ctx: DrawingContext, [x, y]: Point, radius: number, color: ReturnType<typeof colorFade>) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
   g.addColorStop(0, color.start);
   g.addColorStop(1, color.end);
@@ -64,7 +65,7 @@ export type Finish = {
 };
 
 // Orthographic projection. XY is the board, Z is height above it.
-export function view(ctx: CanvasRenderingContext2D, camera: Camera) {
+export function view(ctx: DrawingContext, camera: Camera) {
   const { angle, scale, tilt } = camera;
   const c = Math.cos(angle) * scale, s = Math.sin(angle) * scale;
   const rise = Math.sqrt(1 - tilt * tilt) * scale;

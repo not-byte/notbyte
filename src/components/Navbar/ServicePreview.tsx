@@ -1,18 +1,22 @@
-import { ChevronDown, ChevronRight, Inbox, UserPlus } from "lucide-react";
+import { Bot, Reply, ChevronDown, ChevronRight, Inbox, UserPlus } from "lucide-react";
 import { textFor, type Locale } from "@/lib/i18n";
 import styles from "./menu.module.css";
 
-export function CodePreview() {
+export function AgentPreview({ lang }: { lang: Locale }) {
   return (
-    <code className={styles.code}>
-      <span><b>import</b> {"{ db }"} <b>from</b> <i>&quot;./db&quot;</i>;</span>
-      <span />
-      <span><b>const</b> orders = <b>await</b></span>
-      <span>{"  "}db.order.<em>findMany</em>({"{"}</span>
-      <span>{"    "}where: {"{ "}status: <i>&quot;OPEN&quot;</i>{" },"}</span>
-      <span>{"    "}orderBy: {"{ "}dueAt: <i>&quot;asc&quot;</i>{" },"}</span>
-      <span>{"  }"});</span>
-    </code>
+    <span className={styles.editor}>
+      <span className={styles.bar}>
+        <Bot size={15} /> {textFor(lang, "Agent obsługi klienta", "AI support agent", "KI-Kundenservice")}
+      </span>
+      {textFor(lang, "Wiadomość klienta", "Customer email", "Kundenanfrage")}
+      <span className={styles.field}>
+        <Inbox size={13} /> {textFor(lang, "Gdzie jest moja paczka?", "Where’s my order?", "Wo ist mein Paket?")}
+      </span>
+      {textFor(lang, "Szkic odpowiedzi", "Draft reply", "Antwortentwurf")}
+      <span className={styles.field}>
+        <Reply size={13} /> {textFor(lang, "Dostawa dziś, 14–16", "Delivery today, 2–4 pm", "Lieferung heute, 14–16 Uhr")}
+      </span>
+    </span>
   );
 }
 

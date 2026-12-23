@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext, useRef, useState } from "react";
+import { contactPrompt } from "@/lib/data/contactPrompts";
 import { send } from "@/server-actions/navbarContact";
 import { company } from "@/lib/data/site";
 import { useLocale } from "@/lib/providers";
@@ -51,7 +52,7 @@ const messages = {
   },
 };
 
-export const Contact = ({ onSent }: { onSent?: () => void }) => {
+export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathname?: string }) => {
   const lang = useLocale();
   const text = messages[lang];
   const formId = onSent ? "contactForm" : "projectForm";
@@ -89,6 +90,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
     setInvalid("");
     setError("");
     try {
+      formData.set("sourcePath", window.location.pathname);
       const result = await send(formData, lang);
       if (result.error) {
         setError(result.message);
@@ -165,7 +167,7 @@ export const Contact = ({ onSent }: { onSent?: () => void }) => {
           </span>
         </div>
         <p id={`${formId}-hint`} className={`mt-1 ${hintStyle}`}>
-          {text.hint}
+          {contactPrompt(pathname, lang) ?? text.hint}
         </p>
         <textarea
           id={`${formId}-message`}

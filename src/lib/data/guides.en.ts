@@ -1,6 +1,158 @@
 import type { GuideDictionary } from "./guides";
 
 const en: GuideDictionary = {
+  "/poradniki/ile-kosztuje-strona-internetowa": {
+    title: "How much does a website cost in Poland?",
+    topic: "Websites",
+    description: "Compare a one-page site, a bilingual service site and a CRM-connected enquiry form. Separate build costs in PLN from hosting, translation and updates.",
+    heading: "How much does a business website cost in Poland?",
+    cta: "Get an itemised quote",
+    lead: "Use two comparable quotes in PLN to separate the build from hosting, translations and updates. Enter the figures below to compare the first year with the cost of keeping the site running.",
+    sections: [
+      {
+        heading: "Which version are you pricing?",
+        subtitle: "One page, a service site or a second language",
+        paragraphs: [
+          "A kitchen studio in Zabrze could start with photos, a service area and a phone number on one page. A larger website could explain each service, show completed projects and let a customer request a site visit.",
+          "For a bilingual site, agree who supplies the original text and who approves the Polish and English versions. A Polish enquiry can go to the local team and an English one to an English-speaking adviser. Test both routes and check that each creates just one CRM record.",
+        ],
+      },
+      {
+        heading: "What changes the first-year cost?",
+        subtitle: "Content, hosting and translation review",
+        paragraphs: [
+          "Ask for the cost of each distinct layout, the number of projects the supplier will publish and the cost of translation review. List the CRM connection and testing separately from the form itself.",
+          "Check renewal prices for hosting, the domain and licences. Ask whether a change to both languages counts as one update or two. Include the annual cost of edits outside the support plan.",
+        ],
+      },
+      {
+        heading: "How can you compare quotes?",
+        subtitle: "An itemised brief in PLN",
+        paragraphs: [
+          "Give both suppliers the same example. A basic form sends an email. A connected form also creates a CRM record, assigns an owner and tells someone if the save fails.",
+          "Enter both quotes in PLN excluding VAT. Leave unknown amounts blank and use zero only for an item you can do without or a cost included elsewhere.",
+        ],
+      },
+    ],
+    comparison: {
+      caption: "Three website options",
+      columns: ["Option", "Buyer action", "Separate line items"],
+      rows: [
+        ["One page", "Checks the area and calls", "Copy and photos"],
+        ["Service site", "Selects a service and enquires", "Page layouts, form and content entry"],
+        ["PL and EN with CRM", "Requests a quote in either language", "Translation, routing and testing"],
+      ],
+    },
+    takeaway: "What should you send when asking for a quote?",
+    checklist: [
+      "A list of your services and the most important action a customer should be able to take on a phone.",
+      "The number of projects and languages, plus a list of the photos and text you already have.",
+      "Your current website address and the features you need to keep.",
+      "Your update schedule and a request for a breakdown of ongoing costs after launch.",
+    ],
+    example: "Compare a website on mobile and desktop",
+  },
+  "/poradniki/automatyzacja-w-malej-firmie": {
+    title: "Small business automation. Which task comes first?",
+    topic: "Automation",
+    description: "Compare emails, invoice checks and recurring reports. Use a short worksheet to see what your own tools can handle and when to bring in an integrator.",
+    heading: "Small business automation starts with one repeated task",
+    cta: "Discuss a recurring task",
+    lead: "Log one week of hands-on work. Compare email, invoices and reporting, then choose a task with a clear result and a safe way to handle mistakes.",
+    sections: [
+      {
+        heading: "Which tasks repeat every week?",
+        subtitle: "A short time log for your team",
+        paragraphs: [
+          "For email, time the order lookup and the reply. For invoices, include matching the purchase order. For reports, count the time spent combining files and fixing totals.",
+          "Imagine a team in Poland answering in English and Polish. Keep the two languages separate in your sample. A short Polish message with an order number might need less review than an English request with two attachments. Check both before expanding the trial.",
+        ],
+      },
+      {
+        heading: "What can you safely automate?",
+        subtitle: "Stable inputs, exceptions and review time",
+        paragraphs: [
+          "Set waiting time aside. If an invoice takes six minutes and the new check takes two, allow for exceptions. One in five invoices needing five extra minutes brings the average to three minutes per invoice.",
+          "Try a duplicate, a missing order and a currency mismatch on a copy of the data. Agree who has access to each system and who can approve a correction.",
+        ],
+      },
+      {
+        heading: "When is outside help worth it?",
+        subtitle: "A built-in rule or a custom integration",
+        paragraphs: [
+          "Try an inbox rule for predictable subjects or a shared spreadsheet template for consistent reports. Repeat the time log after a week. If these changes remove the work, keep them.",
+          "Consider an integration when people still check the same data across several tools. Compare ongoing review time, fees and setup with what you spend today. Revisit the decision when volumes or exception rates change.",
+        ],
+      },
+    ],
+    comparison: {
+      caption: "Example time log for one person",
+      columns: ["Task", "Cases × minutes", "Weekly time"],
+      rows: [
+        ["Emails", "40 × 4", "2 h 40 min"],
+        ["Invoices", "30 × 6", "3 h"],
+        ["Reports", "2 × 45", "1 h 30 min"],
+      ],
+    },
+    takeaway: "How will you assess the trial?",
+    checklist: [
+      "How much time does it take to prepare, check and correct the report?",
+      "Does the system distinguish zero sales from missing data?",
+      "Does running the task again create duplicates?",
+      "Who can pause delivery and restart it after a correction?",
+    ],
+    example: "See what happens when you disconnect one shop",
+  },
+  "/poradniki/proof-of-concept-a-mvp": {
+    title: "Proof of concept vs MVP. Which test do you need?",
+    topic: "Applications",
+    description: "See how a prototype, proof of concept and MVP answer different questions for a booking product. Choose one decision to make before you spend more.",
+    heading: "Proof of concept vs MVP for a new product",
+    cta: "Choose a product test",
+    lead: "A proof of concept tests feasibility. An MVP tests real use. Start with a clickable prototype when the biggest unknown is whether a customer can find their way through the product.",
+    sections: [
+      {
+        heading: "What could invalidate your idea?",
+        subtitle: "Feasibility, usability or demand",
+        paragraphs: [
+          "Consider an appointment service. Can people find a time on mobile? Can the calendar prevent two confirmations for the same slot? Will anyone actually book and pay?",
+          "Test the uncertainty that could change your next investment. You can try manual confirmation to test demand while the calendar integration remains unresolved.",
+        ],
+      },
+      {
+        heading: "Which test answers that question?",
+        subtitle: "A booking API test and a live booking",
+        paragraphs: [
+          "Use a prototype to observe where people get stuck. For a proof of concept, send two simultaneous booking requests to a test calendar. For the MVP, offer one real service and follow a customer through to the visit.",
+          "A proof-of-concept script may need rewriting. Before launch, account for permissions, retries, audit history, cancellations and ownership of failed bookings.",
+        ],
+      },
+      {
+        heading: "When should you stop?",
+        subtitle: "Evidence for a go or no-go decision",
+        paragraphs: [
+          "Set the decision rule before the test. The calendar should confirm one booking and explain the conflict to the second customer. Two confirmations mean the integration needs more work.",
+          "Check how many customers actually attended. If they abandoned the booking, ask where they stopped before commissioning more features.",
+        ],
+      },
+    ],
+    comparison: {
+      caption: "Example booking decisions",
+      columns: ["Test", "Risk and cost of a mistake", "Decision point"],
+      rows: [
+        ["Prototype", "An unclear screen means redesign work", "A customer finds a slot without help"],
+        ["PoC", "Double bookings require refunds", "Only one customer receives confirmation"],
+        ["MVP", "Low demand leaves you paying for idle software", "A second independent customer attends a paid visit"],
+      ],
+    },
+    takeaway: "How do you choose the next step?",
+    checklist: [
+      "Use a mockup if you’re unsure how someone will complete a task.",
+      "Plan a PoC with a measurable outcome if a technical mechanism is still unproven.",
+      "Choose a group to try an MVP if you want to see how the product fits into everyday work.",
+    ],
+    example: "See what we built for the tournament organisers",
+  },
     "/poradniki/zwrot-z-automatyzacji": {
         title: "How do you calculate automation ROI?",
         topic: "ROI",
@@ -190,7 +342,7 @@ const en: GuideDictionary = {
             "Confirmation that a matching 82–76 draft reaches the editor.",
             "A separate result for the case without a confirmed score.",
         ],
-        example: "Replay the failing test and run it again after the fix",
+        example: "See how the test catches an incorrect score",
     },
     "/poradniki/harness-testowy": {
         title: "What is a test harness?",
@@ -228,125 +380,6 @@ const en: GuideDictionary = {
             "Changing the order of the tests leaves the results unchanged.",
         ],
         example: "See how the third test catches the away score error",
-    },
-    "/poradniki/ile-kosztuje-strona-internetowa": {
-        title: "How to compare business website quotes",
-        topic: "Websites",
-        description:
-            "Compare website quotes by separating design, content, integrations and maintenance. Use our checklist to ask suppliers the right questions.",
-        lead: "Two suppliers can quote for the same number of pages and include very different work. Before comparing prices, describe what a customer should be able to do and who will keep the site up to date.",
-        sections: [
-            {
-                heading: "Which quote costs less after a year?",
-                paragraphs: [
-                    "Consider two hypothetical quotes in euros. These are sample figures only. A costs €6,000 upfront plus €350 per month. B costs €8,000 upfront plus €150 per month. Costs match after ten months. At twelve months A totals €10,200 and B totals €9,800. Before choosing B, check whether both quotes cover hosting, updates and the same number of support hours.",
-                ],
-            },
-            {
-                heading: "Start with one customer enquiry",
-                paragraphs: [
-                    "Imagine a joinery business that builds fitted kitchens. A customer wants to see a similar kitchen, check that the team works in Gliwice and book a visit to take measurements. A simple page with a gallery, a list of areas served and a phone number they can tap could cover all three.",
-                    "Now let the customer upload a floor plan and choose an appointment online. You’ll need to decide which files to accept, where to store them, how to check availability and what to do if two people pick the same slot. The page count could stay exactly the same.",
-                ],
-            },
-            {
-                heading: "Count layouts and content separately",
-                paragraphs: [
-                    "Twelve projects can share one template. The designer creates the layout once, but someone still has to select photos, describe the work and publish each project. Ask how many entries the quote covers and who prepares the content.",
-                    "If you add a new kitchen every week, an editor you can use yourself makes sense. If the site changes once a year, compare the cost of the editor with paying the supplier for a single update.",
-                ],
-            },
-            {
-                heading: "Compare the first year’s total cost",
-                paragraphs: [
-                    "Add content preparation, domain registration, hosting, paid extras and planned updates to the design and development fees. Multiply monthly charges by twelve. Check the domain renewal price once any introductory offer ends.",
-                    "Ask for separate prices for the basic site and each extra. On a limited budget, you might launch with a gallery and contact details, then add online bookings once you know how often people ask to arrange a visit that way.",
-                ],
-            },
-        ],
-        takeaway: "What should you send when asking for a quote?",
-        checklist: [
-            "A list of your services and the most important action a customer should be able to take on a phone.",
-            "The number of projects and languages, plus a list of the photos and text you already have.",
-            "Your current website address and the features you need to keep.",
-            "Your update schedule and a request for a breakdown of ongoing costs after launch.",
-        ],
-        example: "Try the message length check in a sample contact form",
-    },
-    "/poradniki/automatyzacja-w-malej-firmie": {
-        title: "Where should a small business start with automation?",
-        topic: "Automation",
-        description:
-            "Use a sales report to estimate the time a task takes, account for exceptions and plan a small automation trial with your existing systems.",
-        lead: "Choose a task with a clear starting point and a result you can verify. Combining sales figures from several shops is a good example. You know which files to expect and how to check the report.",
-        sections: [
-            {
-                heading: "Track corrections for a week",
-                paragraphs: [
-                    "An employee opens the files from each shop, standardises column names, deducts returns, checks the totals and sends the report. On Wednesday, one file is missing, so they pick the task back up that afternoon. Log the work involved both times. Record the time spent waiting for the file separately.",
-                    "Separate steps that follow a rule from decisions that need a conversation. Software can check whether all the files have arrived. A manager decides whether to make an exception and send an incomplete report.",
-                ],
-            },
-            {
-                heading: "Estimate the work that will remain",
-                paragraphs: [
-                    "Suppose the team prepares 20 reports a month. At 30 minutes per report, that’s 10 hours of work. After automation, allow five minutes to review each report and another 20 minutes a month for exceptions. That leaves two hours of work.",
-                    "In this example, the difference is eight hours a month. Multiply those hours by your own hourly labour cost and subtract the cost of tools and maintenance. If the benefit is small, try a shared file template first and measure again.",
-                ],
-            },
-            {
-                heading: "Test a situation the instructions leave out",
-                paragraphs: [
-                    "Run a trial on a copy of your data. Try an ordinary day, a missing file and a second submission of the same sales figures. For each case, write down the expected result and who should receive an alert.",
-                    "For the first few runs, compare the manual and automated reports before sending them. If the totals differ, find the entry that caused the discrepancy and refine the rule. Decide whether to send reports automatically once you can explain the differences.",
-                ],
-            },
-        ],
-        takeaway: "How will you assess the trial?",
-        checklist: [
-            "How much time does it take to prepare, check and correct the report?",
-            "Does the system distinguish zero sales from missing data?",
-            "Does running the task again create duplicates?",
-            "Who can pause delivery and restart it after a correction?",
-        ],
-        example: "See what happens when you disconnect one shop",
-    },
-    "/poradniki/proof-of-concept-a-mvp": {
-        title: "Proof of concept or MVP? What to build first",
-        topic: "Applications",
-        description:
-            "A mockup, a technical trial or a first release? Use a tournament app to see how the question you need to answer determines what you should build.",
-        lead: "A proof of concept (PoC) tests whether you can solve a particular technical problem. A minimum viable product (MVP) is the smallest version of a product that lets someone complete a real task. You may only need one of them.",
-        sections: [
-            {
-                heading: "A mockup tests whether the next step is clear",
-                paragraphs: [
-                    "Consider a basketball tournament. The scorekeeper has to record a result before the next game starts. If you want to know whether they’ll pick the right teams, a clickable screen with the names, the score and a confirm button is enough.",
-                    "Give the mockup to someone who didn’t design it. Ask them to enter a score and correct a mistake. Watch where they hesitate. You can run this test before setting up a server.",
-                ],
-            },
-            {
-                heading: "A PoC tests the riskiest assumption",
-                paragraphs: [
-                    "Suppose the venue sometimes loses its network connection. When it reconnects, will the result be saved exactly once? A small program that sends the same record twice is enough to test this. Success means one correct entry in the game log.",
-                    "If the test exposes a problem, you can change the way the data syncs before designing the rest of the interface. If the mechanism is already proven and the risk is low, you can skip a separate PoC.",
-                ],
-            },
-            {
-                heading: "An MVP lets staff run a real game",
-                paragraphs: [
-                    "A first version for one court might let staff select a game, record the score, correct it and check previous results. They should be able to finish the task safely even if they make a mistake. An automatic social media recap can wait.",
-                    "After the trial, ask staff when they had to go back to paper. That gives you a concrete starting point for the next release. This example illustrates how to plan the scope of a product. Our Tournament case study describes what we actually delivered.",
-                ],
-            },
-        ],
-        takeaway: "How do you choose the next step?",
-        checklist: [
-            "Use a mockup if you’re unsure how someone will complete a task.",
-            "Plan a PoC with a measurable outcome if a technical mechanism is still unproven.",
-            "Choose a group to try an MVP if you want to see how the product fits into everyday work.",
-        ],
-        example: "See what we built for the tournament organisers",
     },
 };
 

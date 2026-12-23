@@ -68,22 +68,11 @@
   text-wrap: pretty;
 }
 
-.art, .diagram {
+.art {
   width: 100%;
   margin-inline: auto;
   text-align: center;
-}
-
-.art {
   max-width: 480px;
-}
-
-.diagram {
-  padding-bottom: 12px;
-}
-
-.content .diagram span {
-  color: var(--ink);
 }
 
 .row {
@@ -99,7 +88,7 @@
   text-wrap: balance;
 }
 
-.prose, .list dd {
+.prose {
   max-width: 68ch;
   color: var(--muted);
   text-wrap: pretty;
@@ -107,19 +96,6 @@
 
 .prose > * + * {
   margin-top: 1em;
-}
-
-.list > div + div {
-  padding-top: 20px;
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.list dt {
-  font-weight: 500;
-  margin-bottom: 4px;
-  font-size: 1.1em;
-  letter-spacing: -.02em;
 }
 
 .topic,
@@ -176,6 +152,10 @@
   border-right: 1px solid var(--line);
 }
 
+.guide:nth-child(4):last-child {
+  grid-column: 1 / -1;
+}
+
 .guide:nth-child(n+3) {
   border-top: 1px solid var(--line);
 }
@@ -215,47 +195,6 @@
   max-width: 365px;
 }
 
-.examples {
-  padding-block: var(--section-pad);
-}
-
-.examples h2 {
-  padding-inline: var(--gutter);
-}
-
-.examples dl {
-  margin-top: clamp(28px, 3vw, 48px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.examples dl > div {
-  padding-inline: var(--gutter);
-}
-
-.examples dl > div + div {
-  border-left: 1px solid var(--line);
-}
-
-.examples dt {
-  font-size: clamp(20px, 1.7vw, 26px);
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -.035em;
-}
-
-.examples svg {
-  color: var(--icon);
-  margin-bottom: 20px;
-}
-
-.examples dd {
-  max-width: 44ch;
-  margin-top: 12px;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
 @media (max-width: 960px) {
   .covers {
     grid-template-columns: minmax(0, 1fr);
@@ -282,14 +221,7 @@
     font-size: clamp(26px, 7.6vw, 42px);
   }
   .art { max-width: 300px; }
-  .diagram { max-width: 440px; }
   .hero { padding-bottom: 30px; }
-  .examples dl { grid-template-columns: 1fr; gap: 25px; }
-  .examples dl > div { position: relative; }
-  .examples dl > div + div { border-left: 0; }
-  .examples dt, .examples dd { padding-left: 42px; }
-  .examples dd { max-width: 100%; margin-top: 6px; }
-  .examples svg { position: absolute; left: var(--gutter); }
 }
 
 @media (max-width: 540px) {

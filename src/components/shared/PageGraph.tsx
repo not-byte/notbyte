@@ -1,177 +1,154 @@
+import { figures } from "@/lib/publication";
+import { revision } from "@/lib/data/editorial";
+import { startingPrices } from "@/lib/data/servicePricing";
+import { getTopics, type Topic } from "@/lib/data/topics";
 import { getGuides } from "@/lib/data/guides";
-import { getProjects } from "@/lib/data/projects/projectsData";
+import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
 import { getServices } from "@/lib/data/services";
 import { company, getSite, origin } from "@/lib/data/site";
 import { localize, regionalLocale, textFor, type Locale } from "@/lib/i18n";
-import type { PageInfo } from "@/lib/metadata";
-import { assetsFor, figures, modified } from "@/lib/publication";
+import { ogUrl, type PageInfo } from "@/lib/metadata";
 
 const organization = { "@id": origin + "/#organization" };
 const website = { "@id": origin + "/#website" };
 
 export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
-    const { guidesPage, portfolioPage } = getSite(lang);
-    const url = origin + localize(lang, page.path);
-    const root = origin + localize(lang, "/");
-    const home = page.path === "/";
-    const article = page.path.startsWith("/poradniki/");
-    const parent = article
-        ? guidesPage
-        : page.path.startsWith("/projects/")
-          ? portfolioPage
-          : null;
-    const offers = getServices(lang).map(({ path, name, summary }) => ({
-        "@type": "Offer",
-        itemOffered: {
-            "@type": "Service",
-            "@id": origin + localize(lang, path) + "#service",
-            url: origin + localize(lang, path),
-            name,
-            description: summary,
-            provider: organization,
-        },
-    }));
-    const list =
-        page.path === guidesPage.path
-            ? getGuides(lang)
-            : page.path === portfolioPage.path
-              ? getProjects(lang).map((p) => ({
-                    title: p.title,
-                    path: "/projects/" + p.id,
-                }))
-              : undefined;
-    const mainEntity = list
-        ? {
-              "@type": "ItemList",
-              itemListElement: list.map((p, i) => ({
-                  "@type": "ListItem",
-                  position: i + 1,
-                  name: p.title,
-                  url: origin + localize(lang, p.path),
-              })),
-          }
-        : article
-          ? {
-                "@type": "Article",
-                "@id": url + "#article",
-                headline: page.title,
-                image: figures(localize(lang, page.path)).map(
-                    (path) => origin + path,
-                ),
-                dateModified: modified(page.path),
-                description: page.description,
-                author: organization,
-                publisher: organization,
-                mainEntityOfPage: { "@id": url + "#webpage" },
-                inLanguage: regionalLocale[lang],
-            }
-          : page.path.startsWith("/projects/")
-            ? {
-                  "@type": "CreativeWork",
-                  "@id": url + "#project",
-                  url,
-                  name: page.title,
-                  description: page.description,
-                  creator: organization,
-                  image: origin + assetsFor(lang, page.path).image,
-              }
-            : offers.find(({ itemOffered }) => itemOffered.url === url)
-                  ?.itemOffered;
-    const schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Organization",
-                ...organization,
-                name: company.name,
-                url: origin + "/",
-                logo: origin + "/dark/android-chrome-512x512.png",
-                email: company.email,
-                telephone: company.phone.replaceAll(" ", ""),
-                address: { "@type": "PostalAddress", ...company.address },
-                areaServed: [
-                    "Zabrze",
-                    "Gliwice",
-                    textFor(lang, "Śląsk", "Silesia", "Schlesien"),
-                    textFor(lang, "Polska", "Poland", "Polen"),
-                ],
-                sameAs: Object.values(company.socials),
-                hasOfferCatalog: home
-                    ? {
-                          "@type": "OfferCatalog",
-                          name: textFor(
-                              lang,
-                              "Usługi notByte",
-                              "notByte services",
-                              "Leistungen von notByte",
-                          ),
-                          itemListElement: offers,
-                      }
-                    : undefined,
-            },
-            {
-                "@type": "WebSite",
-                ...website,
-                name: company.name,
-                url: origin + "/",
-                inLanguage: Object.values(regionalLocale),
-                publisher: organization,
-            },
-            {
-                "@type": list ? "CollectionPage" : "WebPage",
-                "@id": url + "#webpage",
-                url,
-                name: page.title,
-                description: page.description,
-                inLanguage: regionalLocale[lang],
-                isPartOf: website,
-                publisher: organization,
-                mainEntity: home ? organization : mainEntity,
-                breadcrumb: home
-                    ? undefined
-                    : {
-                          "@type": "BreadcrumbList",
-                          itemListElement: [
-                              {
-                                  "@type": "ListItem",
-                                  position: 1,
-                                  name: textFor(
-                                      lang,
-                                      "Strona główna",
-                                      "Home",
-                                      "Startseite",
-                                  ),
-                                  item: root,
-                              },
-                              ...(parent
-                                  ? [
-                                        {
-                                            "@type": "ListItem",
-                                            position: 2,
-                                            name: parent.title,
-                                            item:
-                                                origin +
-                                                localize(lang, parent.path),
-                                        },
-                                    ]
-                                  : []),
-                              {
-                                  "@type": "ListItem",
-                                  position: parent ? 3 : 2,
-                                  name: page.title,
-                                  item: url,
-                              },
-                          ],
-                      },
-            },
-        ],
+  const { guidesPage, portfolioPage } = getSite(lang);
+  const url = origin + localize(lang, page.path);
+  const root = origin + localize(lang, "/");
+  const home = page.path === "/";
+  const article = page.path.startsWith("/poradniki/");
+  const collection = page.path === guidesPage.path ? [...getGuides(lang), ...getTopics(lang, true)]
+    : page.path === portfolioPage.path ? getSmallProjects(lang).map(project => ({
+      title: project.title, path: "/projects/" + project.id,
+    })) : undefined;
+  const parent = article ? guidesPage : page.path.startsWith("/projects/") ? portfolioPage : null;
+  const areaServed = [
+    "Zabrze", "Gliwice", "Katowice", textFor(lang, "Śląsk", "Silesia", "Schlesien"),
+    textFor(lang, "Polska", "Poland", "Polen"), textFor(lang, "Unia Europejska", "European Union", "Europäische Union"),
+  ];
+  const image = ogUrl(localize(lang, page.path));
+  const dates = revision(lang, page.path);
+  const offers = getServices(lang).map(({ path, name, summary }) => {
+    const serviceUrl = origin + localize(lang, path);
+    const price = startingPrices[path];
+    return {
+      "@type": "Offer",
+      url: serviceUrl + "#wycena",
+      priceSpecification: price ? {
+        "@type": "PriceSpecification", minPrice: price, priceCurrency: "PLN", valueAddedTaxIncluded: false,
+      } : undefined,
+      itemOffered: {
+        "@type": "Service",
+        "@id": serviceUrl + "#service",
+        url: serviceUrl, name, description: summary, provider: organization,
+      },
     };
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-            }}
-        />
-    );
+  });
+  const offer = offers.find(({ itemOffered }) => itemOffered.url === url);
+  const topic = "kind" in page ? page as Topic : undefined;
+  const tool = topic && ["roi", "agentCost", "mvpCost"].includes(topic.kind) ? {
+    "@type": "WebApplication",
+    "@id": url + "#calculator",
+    name: topic.heading, url: url + "#demo", applicationCategory: "BusinessApplication",
+    description: topic.lead, operatingSystem: "Web", inLanguage: regionalLocale[lang],
+    publisher: organization, isAccessibleForFree: true,
+    featureList: topic.sections.map(([, subtitle]) => subtitle),
+  } : undefined;
+  function mainEntity() {
+    if (home) return organization;
+    if (collection) return {
+      "@type": "ItemList",
+      itemListElement: collection.map(({ title, path }, index) => ({
+        "@type": "ListItem", position: index + 1, name: title, url: origin + localize(lang, path),
+      })),
+    };
+    if (article) return {
+      "@type": "Article",
+      "@id": url + "#article",
+      headline: "heading" in page && page.heading ? page.heading : page.title,
+      url, image: figures(localize(lang, page.path)).map(asset => origin + asset), description: page.description,
+      dateModified: dates?.modified, datePublished: dates?.published,
+      author: organization, publisher: organization,
+      mainEntityOfPage: { "@id": url + "#webpage" },
+      inLanguage: regionalLocale[lang],
+      hasPart: tool,
+    };
+    if (page.path.startsWith("/projects/")) return {
+      "@type": "CreativeWork", "@id": url + "#project",
+      name: page.title, url, image, description: page.description, creator: organization,
+    };
+    if (tool) return tool;
+    if (topic) return {
+      "@type": "Service", "@id": url + "#service", name: topic.heading,
+      url, areaServed, serviceType: topic.topic, provider: organization, description: topic.description,
+    };
+    if (offer) return {
+      ...offer.itemOffered,
+      areaServed,
+      serviceType: offer.itemOffered.name,
+      offers: {
+        "@type": "Offer", url: offer.url, seller: organization,
+        priceSpecification: offer.priceSpecification,
+      },
+    };
+  }
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        ...organization,
+        name: company.name,
+        url: origin + "/",
+        logo: origin + "/dark/android-chrome-512x512.png",
+        email: company.email,
+        telephone: company.phone.replaceAll(" ", ""),
+        address: { "@type": "PostalAddress", ...company.address },
+        areaServed,
+        sameAs: Object.values(company.socials),
+        hasOfferCatalog: home ? {
+          "@type": "OfferCatalog",
+          name: textFor(lang, "Usługi notByte", "notByte services", "Leistungen von notByte"),
+          itemListElement: offers,
+        } : undefined,
+      },
+      {
+        "@type": "WebSite",
+        ...website,
+        name: company.name,
+        url: origin + "/",
+        inLanguage: Object.values(regionalLocale),
+        publisher: organization,
+      },
+      {
+        "@type": collection ? "CollectionPage" : "WebPage",
+        "@id": url + "#webpage",
+        url,
+        name: page.title,
+        description: page.description,
+        inLanguage: regionalLocale[lang],
+        dateModified: dates?.modified,
+        image,
+        isPartOf: website,
+        publisher: organization,
+        mainEntity: mainEntity(),
+        breadcrumb: home ? undefined : {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: textFor(lang, "Strona główna", "Home", "Startseite"), item: root },
+            ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.title, item: origin + localize(lang, parent.path) }] : []),
+            { "@type": "ListItem", position: parent ? 3 : 2, name: page.title, item: url },
+          ],
+        },
+      },
+    ],
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+    />
+  );
 }
