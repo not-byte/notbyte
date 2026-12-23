@@ -1,5 +1,3 @@
-import { getServices as offers } from "@/lib/data/services";
-import { localize as urlFor } from "@/lib/i18n";
 import { getExamples } from "@/components/Content/Automation/examples";
 import { ArrowDown } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -8,6 +6,8 @@ import Automation from "@/components/Content/Automation";
 import HowWeBuild from "@/components/Content/HowWeBuild";
 import About from "@/components/Content/Plans";
 import FaqSection from "@/components/Content/FAQ";
+import { Pricing, Reading } from "@/components/Content/Directories";
+import { AiAdoption } from "@/components/Pages/Services/OfferSections";
 import ProjectSection from "@/components/Content/Projects";
 import ContactLink from "@/components/shared/ContactLink";
 import { Contact } from "@/components/shared/Contact";
@@ -61,13 +61,13 @@ export default async function Home(props: Props) {
         </div>
       </section>
       <Automation examples={getExamples(lang)} />
-      <div className="site-frame flex flex-wrap justify-center gap-x-6 gap-y-3 pb-12 text-sm">
-        {offers(lang).filter(s=>["/automatyzacja-procesow","/tworzenie-aplikacji","/agenci-ai"].includes(s.path)).map(s=><a key={s.path} href={urlFor(lang,s.path)} className="hover:underline">{s.name} ↗</a>)}
-      </div>
+      <Pricing lang={lang} />
+      <AiAdoption lang={lang} />
       <ProjectSection lang={lang} />
       <HowWeBuild lang={lang} />
-      <About lang={lang} />
+      <Reading lang={lang} />
       <FaqSection lang={lang} />
+      <About lang={lang} />
       <section
         id="kontakt"
         aria-labelledby="contact-title"

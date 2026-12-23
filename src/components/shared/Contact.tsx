@@ -1,7 +1,9 @@
 "use client";
 
 import { useContext, useRef, useState } from "react";
-import { contactPrompt } from "@/lib/data/contactPrompts";
+import { textFor } from "@/lib/i18n";
+import styles from "./contact.module.css";
+import { contactPrompt, enquiryOptions } from "@/lib/data/contactPrompts";
 import { send } from "@/server-actions/navbarContact";
 import { company } from "@/lib/data/site";
 import { useLocale } from "@/lib/providers";
@@ -55,6 +57,12 @@ const messages = {
 export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathname?: string }) => {
   const lang = useLocale();
   const text = messages[lang];
+  const t = textFor.bind(null, lang);
+  const scope = onSent ? enquiryOptions(pathname, lang) : null;
+  const [picked, pick] = useState("");
+  const [attach, setAttach] = useState(false);
+  const [estimate] = useState(() => onSent && typeof document !== "undefined"
+    ? document.querySelector<HTMLElement>("main [data-quote-summary]")?.dataset.quoteSummary : undefined);
   const formId = onSent ? "contactForm" : "projectForm";
   const form = useRef<HTMLFormElement>(null);
   const { closeDialog } = useContext(DialogContext);
@@ -63,6 +71,11 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
   const [confirmation, setConfirmation] = useState("");
   // React resets uncontrolled form fields when an action resolves, even on a validation error.
   const [values, setValues] = useState(emptyFields);
+  // Only the context explicitly selected in the open form becomes part of the message.
+  const context = [scope && picked && scope.legend + " · " + picked, attach && estimate].filter(Boolean).join("\n");
+  const extraLength = context ? context.length + 2 : 0;
+  const remaining = contactLimits.messageMax - extraLength;
+  const minimum = Math.max(1, contactLimits.messageMin - extraLength);
 
   const alert = error && (
     <p id={`${formId}-error`} role="alert" className="col-span-full mt-1 text-coral-red-700 dark:text-coral-red-300">
@@ -76,12 +89,16 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
       setError(text.failure);
       return;
     }
+    const message = String(formData.get("message") ?? "").trim();
+    if (message && context) formData.set("message", message + "\n\n" + context);
     const fields = validator.validateContact(formData, lang);
     if (!fields.success) {
       const { message, path } = fields.error.issues[0];
       const field = String(path[0]);
       setInvalid(field);
-      setError(message);
+      setError(field === "message" && values.message.trim().length > remaining
+        ? t("Skróć tekst lub odznacz dodatkowe informacje.", "Shorten your message or remove optional details.", "Kürzen Sie den Text oder entfernen Sie optionale Angaben.")
+        : message);
       const input = form.current?.elements.namedItem(field);
       if (input instanceof HTMLElement) input.focus();
       return;
@@ -97,6 +114,8 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
         return;
       }
       setValues(emptyFields);
+      pick("");
+      setAttach(false);
       if (onSent) {
         closeDialog();
         onSent();
@@ -117,14 +136,34 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
       ref={form}
       id={formId}
       noValidate
+      // The action resets native checkboxes even on a failed response. Clear fields only on success.
+      onReset={event => event.preventDefault()}
       onChange={() => {
         setConfirmation("");
         setError("");
         setInvalid("");
       }}
-      className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4"
+      className={`grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4 ${scope ? styles.modal : ""}`}
     >
-      <noscript><a href="mailto:info@notbyte.com">Email · info@notbyte.com</a></noscript>
+      <noscript><a href={`mailto:${company.email}`}>{company.email}</a></noscript>
+      {scope && (
+        <div className={styles.context}>
+          <h3>{scope.heading}</h3>
+          <p>{t("Podpowiemy, od czego zacząć i jaki budżet przewidzieć.", "We’ll suggest a first step and a budget range.", "Wir schlagen einen ersten Schritt und einen Kostenrahmen vor.")}</p>
+          <fieldset>
+            <legend>{scope.legend} · {t("opcjonalnie", "optional", "optional")}</legend>
+            <div className={styles.chips}>
+              {scope.options.map(option => (
+                <button key={option} type="button" aria-pressed={option === picked}
+                  onClick={() => {
+                    pick(picked === option ? "" : option);
+                    if (invalid === "message") { setInvalid(""); setError(""); }
+                  }}>{option}</button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      )}
       <div className="min-w-0">
         <label htmlFor={`${formId}-name`}>{text.name}</label>
         <input
@@ -163,7 +202,9 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
         <div className="flex flex-wrap justify-between gap-x-2">
           <label htmlFor={`${formId}-message`}>{text.message}</label>
           <span id={`${formId}-limit`} className={hintStyle}>
-            {contactLimits.messageMin}–{contactLimits.messageMax} {text.unit}
+            {scope
+              ? <span data-over={values.message.length > remaining}>{values.message.length} / {remaining} {text.unit}{minimum > 1 && " · min. " + minimum}</span>
+              : <>{contactLimits.messageMin}–{contactLimits.messageMax} {text.unit}</>}
           </span>
         </div>
         <p id={`${formId}-hint`} className={`mt-1 ${hintStyle}`}>
@@ -176,14 +217,23 @@ export const Contact = ({ onSent, pathname = "/" }: { onSent?: () => void; pathn
           onChange={(event) => setValues({ ...values, message: event.target.value })}
           aria-describedby={invalid === "message" ? `${formId}-error` : `${formId}-hint ${formId}-limit`}
           name="message"
-          minLength={contactLimits.messageMin}
+          minLength={minimum}
           maxLength={contactLimits.messageMax}
           rows={3}
           required
           className={fieldStyle}
         />
         {invalid === "message" && alert}
+        {scope && !invalid && values.message.length > remaining && (
+          <p role="alert">{t("Skróć tekst lub odznacz dodatkowe informacje.", "Shorten your message or remove optional details.", "Kürzen Sie den Text oder entfernen Sie optionale Angaben.")}</p>
+        )}
       </div>
+      {scope && estimate && (
+        <label className={styles.attach}>
+          <input type="checkbox" checked={attach} onChange={event => setAttach(event.target.checked)} />
+          <span>{t("Dołącz wyliczenie", "Include this estimate", "Berechnung mitsenden")}<small>{estimate}</small></span>
+        </label>
+      )}
       <p className={`col-span-full ${hintStyle}`}>
         {text.privacy}
       </p>

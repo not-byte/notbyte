@@ -108,6 +108,20 @@ async function checkAsset(src, kind) {
     }
 }
 
+const directories = { pl: "uslugi", en: "services", de: "leistungen" };
+function pageType(path) {
+    if (/\/(automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path))
+        return "WebApplication";
+    if (/^\/(pl|en|de)\/(poradniki|guides|ratgeber)\//.test(path))
+        return "Article";
+    if (path.includes("/projects/")) return "CreativeWork";
+    if (/\/(work|realizacje|referenzen|poradniki|guides|ratgeber|uslugi|services|leistungen)$/.test(path))
+        return "ItemList";
+    if (path.split("/").length === 3 && !/\/(jak-pracujemy|how-we-build|zusammenarbeit)$/.test(path))
+        return "Service";
+    return null;
+}
+
 function inspect(url, response, entry, expected) {
     const path = new URL(url).pathname;
     const locale = path.split("/")[1];
@@ -190,23 +204,11 @@ function inspect(url, response, entry, expected) {
         page?.isPartOf?.["@id"] !== site["@id"]
     )
         fail("Missing or unresolved Organization / WebSite reference");
-    const article = /^\/(pl|en|de)\/(poradniki|guides|ratgeber)\//.test(path);
+    const type = pageType(path);
+    const directory = production + "/" + locale + "/" + directories[locale];
+    const article = type === "Article";
     if (article && !$("main header svg, main header picture, main header #demo").length)
         fail("Missing guide visualization");
-    const type = /\/(automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path)
-        ? "WebApplication"
-        : article
-        ? "Article"
-        : path.includes("/projects/")
-          ? "CreativeWork"
-          : /\/(work|realizacje|referenzen|poradniki|guides|ratgeber)$/.test(
-                  path,
-              )
-            ? "ItemList"
-            : path.split("/").length === 3 &&
-                !/\/(jak-pracujemy|how-we-build|zusammenarbeit)$/.test(path)
-              ? "Service"
-              : null;
     if (
         !page ||
         page.url !== url ||
@@ -222,6 +224,18 @@ function inspect(url, response, entry, expected) {
             page?.mainEntity?.url !== url)
     )
         fail("Missing provider or service URL");
+    if (type === "Service") {
+        const offer = page?.mainEntity?.offers;
+        const price = offer?.priceSpecification;
+        const amount = new Intl.NumberFormat(locale, { useGrouping: true })
+            .format(price?.minPrice).replace(/\s/g, "");
+        if (
+            offer?.["@type"] !== "Offer" || offer.url !== url + "#wycena" ||
+            price?.priceCurrency !== "PLN" || price.valueAddedTaxIncluded !== false ||
+            !(price.minPrice > 0) || !$("main #wycena").length ||
+            !$("main").text().replace(/\s/g, "").includes(amount)
+        ) fail("Missing or inconsistent visible service price");
+    }
     if (
         type === "CreativeWork" &&
         (page?.mainEntity?.creator?.["@id"] !== company?.["@id"] ||
@@ -233,7 +247,11 @@ function inspect(url, response, entry, expected) {
         const prefix = /\/(work|realizacje|referenzen)$/.test(path)
             ? production + "/" + locale + "/projects/"
             : url + "/";
-        const targets = [...expected].filter((link) => link.startsWith(prefix));
+        const targets = [...expected].filter((link) => {
+            if (url !== directory) return link.startsWith(prefix);
+            const target = new URL(link).pathname;
+            return target.startsWith("/" + locale + "/") && pageType(target) === "Service";
+        });
         const visible = new Set(
             $("main a[href]")
                 .toArray()
@@ -258,7 +276,8 @@ function inspect(url, response, entry, expected) {
     if (path.split("/").length > 2) {
         const crumbs = page?.breadcrumb?.itemListElement || [];
         if (
-            crumbs.length !== path.split("/").length - 1 ||
+            crumbs.length !== path.split("/").length - 1 + Number(type === "Service") ||
+            (type === "Service" && crumbs[1]?.item !== directory) ||
             crumbs[0]?.item !== production + "/" + locale ||
             crumbs.at(-1)?.item !== url ||
             crumbs.some((c, i) => c.position !== i + 1 || !expected.has(c.item))

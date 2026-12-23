@@ -149,7 +149,7 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
           href={localize(lang, "/#team")}
           prefetch={false}
           className={styles.back}
-          aria-label={t("Wróć do sekcji o współpracy", "Back to how we work", "Zurück zur Zusammenarbeit")}
+          aria-label={t("Współpraca – wróć do sekcji", "Back to how we work", "Zurück zur Zusammenarbeit")}
         >
           <ArrowLeft size={16} aria-hidden="true" /><span>{t("Współpraca", "How we work", "Zusammenarbeit")}</span>
         </Link>

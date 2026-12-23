@@ -2,10 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, UserRound } from "lucide-react";
 import { logoPath } from "@/lib/constants/brand";
 import { delivery, getDeliveryRoles } from "@/lib/data/delivery";
-import { startingPrice } from "@/lib/data/servicePricing";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { profiles } from "@/lib/data/profile/profileData";
-import ContactLink from "@/components/shared/ContactLink";
 import TeamMember from "@/components/shared/TeamMember";
 import StagePreview from "./StagePreview";
 import styles from "./how-we-build.module.css";
@@ -13,26 +11,6 @@ import styles from "./how-we-build.module.css";
 export default function HowWeBuild({ lang }: { lang: Locale }) {
   const t = textFor.bind(null, lang);
   const roles = getDeliveryRoles(lang);
-  const offers = [
-    {
-      href: "/agenci-ai",
-      name: t("Pilotaż agenta AI", "AI agent pilot", "Pilotprojekt mit KI-Agent"),
-      detail: t(
-        "Agent czyta zapytania z jednej skrzynki i przygotowuje odpowiedzi na podstawie Twoich materiałów. Testujemy go na przykładach z zespołem. Ty zatwierdzasz wysyłkę.",
-        "An agent reads requests from one inbox and drafts replies using your reference materials. We test it with your team on sample emails. You approve each reply.",
-        "Ein KI-Agent liest Anfragen aus einem Postfach und erstellt Antwortentwürfe anhand Ihrer Unterlagen. Wir testen ihn gemeinsam an Beispielen. Ihr Team gibt die Antworten frei.",
-      ),
-    },
-    {
-      href: "/automatyzacja-procesow",
-      name: t("Automatyzacja procesu", "Workflow automation services", "Eine Aufgabe automatisieren"),
-      detail: t(
-        "Łączymy dwa narzędzia. Na przykład każde zgłoszenie z formularza trafia do arkusza, a gdy brakuje danych, zespół dostaje powiadomienie. Razem sprawdzamy oba przypadki.",
-        "We connect two tools. For example, each form submission goes into a spreadsheet. If details are missing, your team gets an alert. We test both cases together.",
-        "Wir verbinden zwei Tools. Zum Beispiel landet jede Formularanfrage in einer Tabelle. Fehlen Angaben, bekommt Ihr Team einen Hinweis. Wir testen beide Fälle gemeinsam.",
-      ),
-    },
-  ] as const;
   const responsibilities = [
     {
       id: "development",
@@ -200,37 +178,6 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
             {t("Wypróbuj sprawdzanie wyników", "Try the score check", "Ergebnisprüfung ausprobieren")} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <section id="pricing" className={styles.offer} aria-labelledby="pricing-heading">
-          <div className={styles.lead}>
-            <h2 id="pricing-heading">{t("Od czego zacząć współpracę?", "Which service fits?", "Was kostet der Einstieg?")}</h2>
-            <h3 className="mt-3 text-base">{t("Wdrożenie automatyzacji i pilotaż AI", "Automation, AI or a custom application", "Automatisierung oder KI-Pilot")}</h3>
-            <p>{t(
-              "Orientacyjne ceny jednorazowe netto. Przed startem potwierdzamy zakres, cenę i ewentualne koszty narzędzi.",
-              "Indicative one-time fees, excluding VAT. We confirm the scope, price and any ongoing tool costs before work begins.",
-              "Einmalige Richtpreise netto. Vor dem Start klären wir Umfang, Preis und mögliche laufende Kosten für die Tools.",
-            )}</p>
-            <ContactLink label={t("Poproś o wycenę", "Get an estimate", "Angebot anfragen")} className="h-11" />
-          </div>
-          {offers.map(({ href, name, detail }) => (
-            <div key={href}>
-              <h3><Link href={localize(lang, href)}>{name}<ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
-              <p className={styles.price}>{startingPrice(lang, href)}</p>
-              <p>{detail}</p>
-            </div>
-          ))}
-        </section>
-        <nav className={styles.other} aria-label={t("Pozostałe usługi", "Other services", "Weitere Leistungen")}>
-          {[
-            ["/integracje-systemow", t("Integracja systemów i API", "API integration services", "Systemintegration")],
-            ["/tworzenie-aplikacji", t("Oprogramowanie na zamówienie", "Custom software development", "Individuelle Software")],
-            ["/mvp-prototypy", t("Wycena MVP", "MVP development in Poland", "MVP-Entwicklung")],
-            ["/tworzenie-stron", t("Strony internetowe w Zabrzu", "Web design in Poland", "Webdesign in Polen")],
-          ].map(([href, label]) => (
-            <Link href={localize(lang, href)} prefetch={false} key={href}>
-              {label}<ArrowUpRight size={16} aria-hidden />
-            </Link>
-          ))}
-        </nav>
       </div>
     </section>
   );

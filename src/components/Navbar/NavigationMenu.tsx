@@ -1,49 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, type PointerEvent } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { localize } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers";
 import { navigation } from "./copy";
-import MenuPanel, { type Panel } from "./MenuPanel";
+import type { MenuPanels } from "./MenuPanel";
 import styles from "./menu.module.css";
 
-const panels = ["services", "projects"] as const;
+const order = ["services", "projects", "process", "guides", "contact"] as const;
+const links = { projects: "/realizacje", process: "/how-we-build", contact: "/#kontakt" };
 
-export default function NavigationMenu() {
+export default function NavigationMenu({ panels }: { panels: MenuPanels }) {
   const lang = useLocale();
   const text = navigation[lang];
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLDetailsElement>(null);
   const timer = useRef<number | undefined>(undefined);
   // Native disclosures own their state, including clicks before hydration.
-  // React only needs to know when to load the decorative desktop previews.
-  const [preview, setPreview] = useState<Panel | null>(null);
 
-  function cancelHover() {
+  const cancelHover = useCallback(() => {
     window.clearTimeout(timer.current);
-  }
+  }, []);
 
   function activePanel() {
     return menu.current?.querySelector<HTMLDetailsElement>("details[data-panel][open]");
   }
 
-  function closePanel() {
+  const closePanel = useCallback(() => {
     cancelHover();
     const active = activePanel();
     if (active) active.open = false;
-  }
+  }, [cancelHover]);
 
-  function dismiss() {
+  const dismiss = useCallback(() => {
     closePanel();
     if (toggle.current) toggle.current.open = false;
-  }
-
-  function syncPreview() {
-    const active = activePanel();
-    setPreview(active && !toggle.current?.offsetWidth ? active.dataset.panel as Panel : null);
-  }
+  }, [closePanel]);
 
   function hover(event: PointerEvent, panel: HTMLDetailsElement | null) {
     if (event.pointerType !== "mouse" || toggle.current?.offsetWidth) return;
@@ -58,7 +52,6 @@ export default function NavigationMenu() {
   }
 
   useEffect(() => {
-    syncPreview();
     const outside = (event: Event) => {
       if (!menu.current?.contains(event.target as Node)) dismiss();
     };
@@ -85,7 +78,7 @@ export default function NavigationMenu() {
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, []);
+  }, [cancelHover, closePanel, dismiss]);
 
   return (
     <div
@@ -102,14 +95,13 @@ export default function NavigationMenu() {
         </summary>
       </details>
       <div id="primary-links" className={styles.links}>
-        {panels.map(panel => (
+        {order.map(panel => panel === "services" || panel === "guides" ? (
           <details
             key={panel}
             className={styles.group}
             name="nav-panels"
             data-panel={panel}
             suppressHydrationWarning
-            onToggle={syncPreview}
           >
             <summary
               className={styles.label}
@@ -136,24 +128,23 @@ export default function NavigationMenu() {
             >
               {text[panel]} <ChevronDown size={15} strokeWidth={1.8} aria-hidden="true" />
             </summary>
-            <MenuPanel panel={panel} lang={lang} preview={preview === panel} onSelect={dismiss} />
+            <div className={styles.panel} id={`nav-${panel}`} onClick={event => {
+              if ((event.target as Element).closest("a")) dismiss();
+            }}>
+              {panels[panel]}
+            </div>
           </details>
-        ))}
-        {[
-          ["/how-we-build", text.process],
-          ["/poradniki", text.guides],
-          ["/#faq", "FAQ"],
-        ].map(([href, label]) => (
+        ) : (
           <Link
-            key={href}
-            href={localize(lang, href)}
+            key={panel}
+            href={localize(lang, links[panel])}
             prefetch={false}
             className={styles.label}
             onPointerEnter={event => hover(event, null)}
             onFocus={() => { if (!toggle.current?.open) closePanel(); }}
             onClick={dismiss}
           >
-            {label}
+            {text[panel]}
           </Link>
         ))}
       </div>

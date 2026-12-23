@@ -12,7 +12,7 @@ import { BriefBuilder } from "./Services/BriefBuilder";
 import ContactLink from "@/components/shared/ContactLink";
 import { company } from "@/lib/data/site";
 import { getGuides } from "@/lib/data/guides";
-import { startingPrice } from "@/lib/data/servicePricing";
+import { AiAdoption, Impact, PriceLink, Scope, WorkflowLinks } from "./Services/OfferSections";
 import { getServices, type LocalizedService } from "@/lib/data/services";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { Byline } from "./Byline";
@@ -54,7 +54,6 @@ function quoteResource(lang: Locale, path: LocalizedService["path"]) {
 export default function ServicePage({ service, lang }: { service: LocalizedService; lang: Locale }) {
   const t = textFor.bind(null, lang);
   const related = getServices(lang).find(item => item.path === service.related);
-  const price = startingPrice(lang, service.path);
   const resource = quoteResource(lang, service.path);
   const example = service.path === "/tworzenie-aplikacji"
     ? { href: "/projects/tournament", name: t("Zobacz aplikację Tournament", "Explore Tournament", "Die Tournament-App entdecken") }
@@ -66,16 +65,12 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
         <Header ambient />
         <div className={`site-frame ${styles.hero}`}>
           <div className={styles.intro}>
-            <Breadcrumbs lang={lang} current={service.name} className={styles.trail} />
+            <Breadcrumbs parent="services" lang={lang} current={service.name} className={styles.trail} />
             <h1>{service.heading}</h1>
             <p className={styles.lead}>{service.lead}</p>
             <div className={styles.actions}>
               <ContactLink className="min-h-12 px-6 text-sm" label={service.cta} />
-              {price && (
-                <a href="#wycena" className={styles.rate}>
-                  {price} {t("netto", "excl. VAT", "netto")}
-                </a>
-              )}
+              <PriceLink lang={lang} path={service.path} />
             </div>
           </div>
           <div className={styles.column}>
@@ -86,6 +81,8 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
           </div>
         </div>
       </header>
+
+      <Impact lang={lang} path={service.path} />
 
       <div className={`site-frame ${styles.scope}`}>
         {lang === "de" && <h2>{service.scope}</h2>}
@@ -102,33 +99,36 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
             );
           })}
         </div>
+        <WorkflowLinks lang={lang} path={service.path} />
       </div>
 
       <section id="wycena" className={`site-frame ${styles.estimate}`}>
         <div className={styles.quote}>
-          <h2>{price ?? t("Wycena indywidualna", "A quote for your project", "Individuelles Angebot")}</h2>
-          {price && <p className={styles.terms}>{t("Orientacyjna cena jednorazowa netto", "Estimated one-time fee, excluding VAT", "Einmaliger Richtpreis, netto")}</p>}
-          <p>{service.estimate}</p>
-          {resource && (
-            <Link className="mt-4 block text-sm underline underline-offset-4" href={localize(lang, resource.path)}>
-              {resource.title}
-            </Link>
-          )}
+          <Scope lang={lang} path={service.path} />
           <ContactLink className="mt-6 px-5 text-sm" label={service.cta} />
-          {service.path === "/mvp-prototypy" && lang !== "de" && <Byline path={service.path} lang={lang} />}
-          {service.path === "/tworzenie-stron" && (
-            <address className="mt-5 text-sm not-italic leading-6 text-[color:var(--muted)]">
-              <strong className="font-medium text-[color:var(--ink)]">{company.name}</strong> · ul. {company.address.streetAddress},
-              {" "}{company.address.postalCode} {company.address.addressLocality}, {company.address.addressCountry}
-              <div className="flex flex-wrap gap-x-4">
-                <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
-                <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`mailto:${company.email}`}>{company.email}</a>
-              </div>
-            </address>
-          )}
-          <BriefBuilder lang={lang} path={service.path} name={service.name} />
         </div>
         <div className={styles.details}>
+          <div className={styles.prep}>
+            <h2>{t("Jak ustalimy cenę?", "How we price your project", "So kalkulieren wir Ihr Projekt")}</h2>
+            <p>{service.estimate}</p>
+            {resource && (
+              <Link className="mt-4 block text-sm underline underline-offset-4" href={localize(lang, resource.path)}>
+                {resource.title}
+              </Link>
+            )}
+            {service.path === "/mvp-prototypy" && lang !== "de" && <Byline path={service.path} lang={lang} />}
+            {service.path === "/tworzenie-stron" && (
+              <address className="mt-5 text-sm not-italic leading-6 text-[color:var(--muted)]">
+                <strong className="font-medium text-[color:var(--ink)]">{company.name}</strong> · ul. {company.address.streetAddress},
+                {" "}{company.address.postalCode} {company.address.addressLocality}, {company.address.addressCountry}
+                <div className="flex flex-wrap gap-x-4">
+                  <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
+                  <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`mailto:${company.email}`}>{company.email}</a>
+                </div>
+              </address>
+            )}
+            <BriefBuilder lang={lang} path={service.path} name={service.name} />
+          </div>
           {service.questions.map(([question, answer], i) => (
             <FAQItem lang={lang} key={question} faq={{ id: "pytanie-" + i, question, answer }} />
           ))}
@@ -148,6 +148,7 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
         </div>
       </section>
 
+      {service.path === "/agenci-ai" && <AiAdoption lang={lang} />}
       {lang !== "de" ? <RelatedContent lang={lang} path={service.path} /> : <nav className={`site-frame ${styles.links}`} aria-label={t("Powiązane tematy", "Related pages", "Weitere Themen")}>
         {resource && <Link href={localize(lang, resource.path)}>{resource.title}<ArrowUpRight size={17} aria-hidden /></Link>}
         <Link href={localize(lang, example.href)}>{example.name}<ArrowUpRight size={17} aria-hidden /></Link>

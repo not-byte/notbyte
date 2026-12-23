@@ -1,7 +1,8 @@
 import "@testing-library/jest-dom";
 import { describe, expect, it } from "@jest/globals";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
+import { menuPanels } from "./MenuPanel";
+import { solutionList } from "@/lib/data/servicePricing";
 import { getServices } from "@/lib/data/services";
 import { locales, localize } from "@/lib/i18n";
 import Providers from "@/lib/providers";
@@ -18,28 +19,29 @@ function openPanel(trigger: HTMLElement) {
 
 describe("Navigation dropdowns", () => {
   it.each(locales)("links to all services and projects in %s and opens one panel at a time", (lang) => {
-    render(<Providers lang={lang}><NavigationMenu /></Providers>);
+    render(<Providers lang={lang}><NavigationMenu panels={menuPanels(lang)} /></Providers>);
     const services = screen.getByText(navigation[lang].services, { selector: "summary" });
-    const projects = screen.getByText(navigation[lang].projects, { selector: "summary" });
+    const guides = screen.getByText(navigation[lang].guides, { selector: "summary" });
     const servicePaths = getServices(lang).map(({ path }) => localize(lang, path));
-    servicePaths.splice(2, 0, localize(lang, "/#pricing"));
-    const projectPaths = ["/realizacje", ...getSmallProjects(lang).map(({ id }) => `/projects/${id}`)];
-
-    expect(openPanel(services).map(link => link.getAttribute("href"))).toEqual(servicePaths);
-    expect(openPanel(projects).map(link => link.getAttribute("href"))).toEqual(
-      expect.arrayContaining(projectPaths.map(path => localize(lang, path)))
-    );
+    const links = openPanel(services).map(link => link.getAttribute("href"));
+    expect(links).toEqual(expect.arrayContaining([
+      ...servicePaths,
+      ...solutionList(lang).map(item => localize(item.locale, item.path)),
+      localize(lang, "/uslugi"), localize(lang, "/#pricing"),
+    ]));
+    expect(screen.getByText(navigation[lang].projects).getAttribute("href")).toBe(localize(lang, "/realizacje"));
+    expect(openPanel(guides).map(link => link.getAttribute("href"))).toContain(localize(lang, "/poradniki"));
     expect(services.closest("details")?.open).toBe(false);
-    fireEvent.click(projects);
-    expect(projects.closest("details")?.open).toBe(false);
+    fireEvent.click(guides);
+    expect(guides.closest("details")?.open).toBe(false);
   });
 
   it("opens on the first press and keeps a mobile disclosure open across renders", () => {
-    const { rerender } = render(<NavigationMenu />);
+    const { rerender } = render(<NavigationMenu panels={menuPanels("pl")} />);
     const toggle = screen.getByText(navigation.pl.open).closest("summary")!;
     expect(toggle.getAttribute("aria-controls")).toBe("primary-links");
     fireEvent.click(toggle);
-    rerender(<NavigationMenu />);
+    rerender(<NavigationMenu panels={menuPanels("pl")} />);
     expect(toggle.closest("details")?.open).toBe(true);
     const trigger = screen.getByText(navigation.pl.services, { selector: "summary" });
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
@@ -53,7 +55,7 @@ describe("Navigation dropdowns", () => {
   });
 
   it("returns focus to the trigger on Escape", () => {
-    render(<NavigationMenu />);
+    render(<NavigationMenu panels={menuPanels("pl")} />);
     const trigger = screen.getByText("Usługi", { selector: "summary" });
     const [link] = openPanel(trigger);
     link.focus();
@@ -63,8 +65,8 @@ describe("Navigation dropdowns", () => {
   });
 
   it("dismisses the panel on an outside press or a link selection", () => {
-    render(<NavigationMenu />);
-    const trigger = screen.getByText("Realizacje", { selector: "summary" });
+    render(<NavigationMenu panels={menuPanels("pl")} />);
+    const trigger = screen.getByText("Poradniki", { selector: "summary" });
     openPanel(trigger);
     fireEvent.pointerDown(document.body);
     expect(trigger.closest("details")?.open).toBe(false);

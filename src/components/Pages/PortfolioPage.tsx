@@ -2,7 +2,7 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
-import { Banner } from "@/components/Pages/Project/components/Banner";
+import { ProjectCover, ProjectFigures } from "./Project/ProjectCover";
 import styles from "@/components/Pages/Project/project.module.css";
 import ContactLink from "@/components/shared/ContactLink";
 import { getProjects } from "@/lib/data/projects/projectsData";
@@ -10,6 +10,7 @@ import { localize, textFor, type Locale } from "@/lib/i18n";
 
 export default function PortfolioPage({ lang }: { lang: Locale }) {
   const projects = getProjects(lang);
+  const t = textFor.bind(null, lang);
   const factoryLinks = [
     { href: "/#match-recap", label: textFor(lang, "Jak wykryć pomyłkę w relacji", "Spot an error in a game report", "Fehler im Spielbericht erkennen") },
     { href: "/how-we-build", label: textFor(lang, "Od pomysłu do wdrożenia", "From idea to launch", "Von der Idee bis zum Einsatz") },
@@ -24,16 +25,18 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
           <Breadcrumbs lang={lang} current={textFor(lang, "Realizacje", "Projects", "Projekte")} className={styles.back} />
           <h1>
             {textFor(lang, "Nasze aplikacje", "Software we’ve built", "Unsere Softwareprojekte")}
-            <span aria-hidden="true" className="text-coral">_</span>
           </h1>
           <div>
             <p className={styles.description}>
               {textFor(lang,
-                "Zapisz wynik meczu w aplikacji Tournament, a potem przygotuj wpis na Facebooka i LinkedIn w edytorze Post Manager. Oba przykłady korzystają z danych testowych.",
-                "Record a game score in Tournament, then draft a post for Facebook and LinkedIn in Post Manager. Both demos use sample data.",
-                "Erfassen Sie ein Spielergebnis in Tournament und entwerfen Sie anschließend mit Post Manager einen Beitrag für Facebook und LinkedIn. Beide Demos verwenden Beispieldaten."
+                "Od boiska w Knurowie po pracę redakcji. Zobacz, co wdrożyliśmy dla organizatorów turnieju i co testujemy we własnym edytorze.",
+                "One app went courtside in Knurów. The other is a publishing tool we’re testing in-house. Try each example with sample data.",
+                "Eine App kommt in Knurów am Spielfeld zum Einsatz. Das zweite Projekt ist unser eigener Beitragseditor im Test. Probieren Sie beide mit Beispieldaten aus."
               )}
             </p>
+            <div className={styles.links}>
+              {projects.map(project => <a key={project.id} href={`#${project.id}`}>{project.title} ↓</a>)}
+            </div>
           </div>
         </div>
       </header>
@@ -43,20 +46,22 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
           key={project.id}
           id={project.id}
           aria-labelledby={`name-${project.id}`}
-          className={`site-frame ${styles.intro} ${styles.portfolioItem}`}
+          className={`site-frame ${styles.portfolioItem}`}
         >
-          <div>
-            <p className={styles.label}>{project.kind} · {project.status}</p>
-            <h2 id={`name-${project.id}`} className={`${styles.heading} my-4`}>{project.title}</h2>
-            <p className={styles.description}>{project.demoHint}</p>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">{project.technologies}</p>
-            <div className={styles.links}>
-              <Link prefetch={false} href={localize(lang, `/projects/${project.id}`)}>
+          <Link className={styles.intro} href={localize(lang, `/projects/${project.id}`)} prefetch={false}>
+            <div className={styles.coverLink}><ProjectCover project={project} lang={lang} /></div>
+            <div>
+              <p className={styles.label}>{project.kind} · {project.status}</p>
+              <h2 id={`name-${project.id}`} className={`${styles.heading} my-4`}>{project.title}</h2>
+              <p className={styles.description}>{project.id === "tournament"
+                ? t("Dwa mecze mogą skończyć się jednocześnie. Obsługa wpisuje wyniki przy boisku, a organizatorzy widzą je w jednej historii.", "Two games can finish at the same time. Staff enter the scores courtside and organisers find both results in a single log.", "Zwei Spiele können gleichzeitig enden. Die Helfer tragen die Ergebnisse am Spielfeld ein und die Veranstalter sehen beide in einer Liste.")
+                : t("Godzina wydarzenia się zmieniła? Popraw ją raz i sprawdź oba wpisy obok siebie przed publikacją.", "Start time changed? Edit it once and check how the update looks on Facebook and LinkedIn side by side.", "Die Veranstaltung beginnt später? Ändern Sie die Uhrzeit einmal und prüfen Sie die Vorschau für Facebook und LinkedIn.")}</p>
+              <ProjectFigures project={project} lang={lang} />
+              <span className={styles.projectLink}>
                 {project.linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+              </span>
             </div>
-          </div>
-          <Banner id={project.id} />
+          </Link>
         </section>
       ))}
 

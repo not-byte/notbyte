@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PageGraph } from "@/components/shared/PageGraph";
 import { getTopics } from "@/lib/data/topics";
 import TopicPage from "@/components/Pages/TopicPage";
+import ServicesPage from "@/components/Pages/ServicesPage";
 import ServicePage from "@/components/Pages/ServicePage";
 import PortfolioPage from "@/components/Pages/PortfolioPage";
 import GuidesPage from "@/components/Pages/GuidesPage";
@@ -14,8 +15,9 @@ import ProcessPage from "@/components/Pages/ProcessPage";
 type Props = { params: Promise<{ lang: Locale; section: string }> };
 
 function sections(lang: Locale) {
-  const { guidesPage, processPage, portfolioPage } = getSite(lang);
+  const { guidesPage, processPage, portfolioPage, servicesPage } = getSite(lang);
   return [
+    { page: servicesPage, render: () => <ServicesPage lang={lang} /> },
     { page: guidesPage, render: () => <GuidesPage lang={lang} /> },
     { page: processPage, render: () => <ProcessPage lang={lang} /> },
     { page: portfolioPage, render: () => <PortfolioPage lang={lang} /> },

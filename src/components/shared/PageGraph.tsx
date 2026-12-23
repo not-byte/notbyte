@@ -1,6 +1,6 @@
 import { figures } from "@/lib/publication";
 import { revision } from "@/lib/data/editorial";
-import { startingPrices } from "@/lib/data/servicePricing";
+import { isSolution, startingPrices, type OfferKey } from "@/lib/data/servicePricing";
 import { getTopics, type Topic } from "@/lib/data/topics";
 import { getGuides } from "@/lib/data/guides";
 import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
@@ -12,17 +12,26 @@ import { ogUrl, type PageInfo } from "@/lib/metadata";
 const organization = { "@id": origin + "/#organization" };
 const website = { "@id": origin + "/#website" };
 
+function priceSpecification(path: OfferKey) {
+  return {
+    "@type": "PriceSpecification", minPrice: startingPrices[path], priceCurrency: "PLN", valueAddedTaxIncluded: false,
+  };
+}
+
 export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
-  const { guidesPage, portfolioPage } = getSite(lang);
+  const { guidesPage, portfolioPage, servicesPage } = getSite(lang);
   const url = origin + localize(lang, page.path);
   const root = origin + localize(lang, "/");
   const home = page.path === "/";
   const article = page.path.startsWith("/poradniki/");
-  const collection = page.path === guidesPage.path ? [...getGuides(lang), ...getTopics(lang, true)]
+  const serviceItems = [...getServices(lang), ...getTopics(lang).filter(topic => topic.kind !== "roi")];
+  const collection = page.path === servicesPage.path ? serviceItems
+    : page.path === guidesPage.path ? [...getGuides(lang), ...getTopics(lang, true)]
     : page.path === portfolioPage.path ? getSmallProjects(lang).map(project => ({
       title: project.title, path: "/projects/" + project.id,
     })) : undefined;
-  const parent = article ? guidesPage : page.path.startsWith("/projects/") ? portfolioPage : null;
+  const parent = article ? guidesPage : page.path.startsWith("/projects/") ? portfolioPage
+    : serviceItems.some(item => item.path === page.path) ? servicesPage : null;
   const areaServed = [
     "Zabrze", "Gliwice", "Katowice", textFor(lang, "Śląsk", "Silesia", "Schlesien"),
     textFor(lang, "Polska", "Poland", "Polen"), textFor(lang, "Unia Europejska", "European Union", "Europäische Union"),
@@ -31,13 +40,10 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
   const dates = revision(lang, page.path);
   const offers = getServices(lang).map(({ path, name, summary }) => {
     const serviceUrl = origin + localize(lang, path);
-    const price = startingPrices[path];
     return {
       "@type": "Offer",
       url: serviceUrl + "#wycena",
-      priceSpecification: price ? {
-        "@type": "PriceSpecification", minPrice: price, priceCurrency: "PLN", valueAddedTaxIncluded: false,
-      } : undefined,
+      priceSpecification: priceSpecification(path),
       itemOffered: {
         "@type": "Service",
         "@id": serviceUrl + "#service",
@@ -82,6 +88,10 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
     if (topic) return {
       "@type": "Service", "@id": url + "#service", name: topic.heading,
       url, areaServed, serviceType: topic.topic, provider: organization, description: topic.description,
+      offers: isSolution(topic.path) ? {
+        "@type": "Offer", url: url + "#wycena", seller: organization,
+        priceSpecification: priceSpecification(topic.path),
+      } : undefined,
     };
     if (offer) return {
       ...offer.itemOffered,

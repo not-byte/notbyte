@@ -73,7 +73,9 @@ export default function AutomationCalculator({ lang }: { lang: Locale }) {
     ? [kept, report(saved.values, previous), "", now, report(values, current)].join("\n")
     : report(values, current);
   return (
-    <div className={styles.board}>
+    <div className={styles.board} data-quote-summary={result
+      ? [fields.cases + " " + values.cases, ...[current[0], current[1]].map(row => row.join(" "))].join(" · ")
+      : undefined}>
       <div className={styles.top}><Calculator aria-hidden />{money}
         <select className="ml-auto bg-[var(--panel)] p-2" aria-label={money} value={currency}
           onChange={event => { setCurrency(event.target.value); save(null); }}>

@@ -8,6 +8,7 @@ import { useLocale } from "@/lib/providers";
 import { navigation } from "./copy";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
+import type { MenuPanels } from "./MenuPanel";
 import NavigationMenu from "./NavigationMenu";
 import styles from "./menu.module.css";
 
@@ -23,7 +24,7 @@ const Toaster = dynamic(() => import("react-hot-toast").then((module) => module.
   loading: () => null,
 });
 
-export default function Navbar({ children }: { children: ReactNode }) {
+export default function Navbar({ children, menus }: { children: ReactNode; menus: MenuPanels }) {
   const lang = useLocale();
   const pathname = usePathname();
   const [hasSent, setHasSent] = useState(false);
@@ -34,7 +35,7 @@ export default function Navbar({ children }: { children: ReactNode }) {
         className={`site-frame relative grid h-[72px] items-center gap-2 px-[var(--gutter)] sm:gap-3 ${styles.navbar}`}
       >
         <Logo lang={lang} />
-        <NavigationMenu key={pathname} />
+        <NavigationMenu key={pathname} panels={menus} />
         <div className="flex items-center justify-self-end gap-2 sm:gap-4">
           <LanguageSwitcher key={pathname} pathname={pathname} />
           {children}

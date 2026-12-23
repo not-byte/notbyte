@@ -48,6 +48,7 @@ const paths: Record<string, Partial<Record<Locale, string>>> = {
         en: "/guides/test-harness",
         de: "/ratgeber/test-harness",
     },
+  "/uslugi": { pl: "/uslugi", en: "/services", de: "/leistungen" },
   "/how-we-build": { pl: "/jak-pracujemy", en: "/how-we-build", de: "/zusammenarbeit" },
   "/realizacje": { pl: "/realizacje", en: "/work", de: "/referenzen" },
   "/tworzenie-aplikacji": { pl: "/tworzenie-aplikacji", en: "/custom-applications", de: "/individuelle-software" },

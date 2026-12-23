@@ -6,7 +6,9 @@ import Header from "@/components/Header";
 import ContactLink from "@/components/shared/ContactLink";
 import type { Topic } from "@/lib/data/topics";
 import { localize } from "@/lib/i18n";
-import content from "@/app/content.module.css";
+import { isSolution } from "@/lib/data/servicePricing";
+import { Impact, PriceLink, Scope } from "./Services/OfferSections";
+import { BriefBuilder } from "./Services/BriefBuilder";
 import RelatedContent from "./RelatedContent";
 import AutomationCalculator from "./AutomationCalculator";
 import CostComparison from "./Services/CostComparison";
@@ -25,11 +27,15 @@ export default function TopicPage({ page }: { page: Topic }) {
         <Header ambient />
         <div className={`site-frame ${styles.hero}`}>
           <div className={styles.intro}>
-            <Breadcrumbs lang={lang} parent={article ? "guides" : undefined} current={page.topic} className={styles.trail} />
+            <Breadcrumbs lang={lang} parent={article ? "guides" : isSolution(page.path) ? "services" : undefined} current={page.topic} className={styles.trail} />
             <h1>{page.heading}</h1>
             {article && <Byline lang={lang} path={page.path} />}
             <p className={styles.lead}>{page.lead}</p>
-            <div className={styles.actions}>{action}{kind === "roi" && <Workbook lang={lang} />}</div>
+            <div className={styles.actions}>
+              {action}
+              {isSolution(page.path) && <PriceLink lang={lang} path={page.path} />}
+              {kind === "roi" && <Workbook lang={lang} />}
+            </div>
           </div>
           <div className={styles.column}>
             <section id="demo" className={styles.preview} aria-label={pl ? "Interaktywny przykład" : "Interactive example"}>
@@ -41,23 +47,38 @@ export default function TopicPage({ page }: { page: Topic }) {
           </div>
         </div>
       </header>
-      <div className={content.content}>
-        {page.sections.map(([title, subtitle, copy]) => (
-          <section key={title} className={`site-frame ${content.row}`}>
-            <h2>{title}</h2>
-            <div className={content.prose}>
-              <h3 className="font-medium text-[var(--ink)]">{subtitle}</h3>
+      {isSolution(page.path) && <Impact lang={lang} path={page.path} />}
+      <div className={`site-frame ${styles.scope}`}>
+        <div className={`${styles.outcomes} ${styles.steps}`}>
+          {page.sections.map(([title, subtitle, copy]) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              <h3>{subtitle}</h3>
               <p>{copy}</p>
-            </div>
-          </section>
-        ))}
-        <section className="site-glow">
-          <div className={`site-frame ${content.row}`}>
+            </section>
+          ))}
+        </div>
+      </div>
+      {isSolution(page.path) ? (
+        <section id="wycena" className={`site-frame ${styles.estimate}`}>
+          <div className={styles.quote}><Scope lang={lang} path={page.path} /></div>
+          <div className={styles.question}>
             <h2>{page.question}</h2>
-            <div>{action}</div>
+            <p>{pl
+              ? "Wystarczy przybliżona skala i nazwy narzędzi. Odpowiemy z propozycją zakresu, kosztów i sposobu sprawdzenia wyniku."
+              : "Start with a rough volume and the tools you use. We’ll suggest a scope, an estimate and a way to check the result."}</p>
+            <div className={styles.actions}>{action}</div>
+            <BriefBuilder lang={lang} name={page.heading} path={page.path} />
           </div>
         </section>
-      </div>
+      ) : (
+        <section className="site-glow">
+          <div className={`site-frame ${styles.estimate}`}>
+            <h2>{page.question}</h2>
+            <div className="self-center">{action}</div>
+          </div>
+        </section>
+      )}
       <RelatedContent lang={lang} path={page.path} />
     </main>
   );

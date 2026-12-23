@@ -5,6 +5,7 @@ import { origin } from "@/lib/data/site";
 import { isLocale, locales, textFor } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
+import { menuPanels } from "@/components/Navbar/MenuPanel";
 import Navbar from "@/components/Navbar";
 import { TopBanner } from "@/components/Header/TopBanner";
 import ContactLink from "@/components/shared/ContactLink";
@@ -105,8 +106,8 @@ export default async function RootLayout({
             {textFor(lang, "Przejdź do treści", "Skip to content", "Zum Inhalt")}
           </a>
           <TopBanner lang={lang} />
-          <Navbar>
-            <ContactLink variant="nav" label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
+          <Navbar menus={menuPanels(lang)}>
+            <ContactLink variant="nav" label={{ en: "Let’s talk", pl: "Porozmawiajmy", de: "Anfragen" }[lang]} className="justify-self-end" />
           </Navbar>
           {/* not yet used, will be used for some external api calls */}
           <div id="progress_bar"></div>

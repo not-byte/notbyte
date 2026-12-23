@@ -41,17 +41,14 @@ export default function Dialog({ title, children }: Props) {
           ref={dialogRef}
           aria-labelledby="dialog-title"
           onCancel={closeDialog}
-          className={`${styles.dialog} w-[calc(100%-32px)] max-w-lg border border-[var(--line)] bg-[var(--page-bg)] p-4 text-[color:var(--ink)] shadow-xl backdrop:bg-night-900/60 backdrop:backdrop-blur-sm sm:p-8`}
+          className={styles.dialog}
         >
-          <div className="mb-2 flex items-center justify-between sm:mb-5">
-            <h2 id="dialog-title" className="text-3xl font-medium tracking-tight">
-              {title}<span aria-hidden="true" className="text-coral">_</span>
-            </h2>
+          <div className={styles.top}>
+            <h2 id="dialog-title">{title} · notByte</h2>
             <button
               type="button"
               onClick={closeDialog}
               aria-label={{ pl: "Zamknij okno", de: "Dialog schließen", en: "Close dialog" }[lang]}
-              className="-mr-2 grid size-10 place-items-center transition-colors hover:text-royal dark:hover:text-coral"
             >
               <X size={21} />
             </button>

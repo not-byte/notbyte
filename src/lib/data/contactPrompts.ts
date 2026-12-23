@@ -37,20 +37,91 @@ export function contactPrompt(pathname: string, lang: Locale) {
       "Who enters the data, who checks it and where does your current tool get in the way?",
       "Wer erfasst und prüft die Daten? Wo stößt Ihr aktuelles Werkzeug an Grenzen?");
   case "/automatyzacja-obiegu-faktur":
-    return t("Ile faktur miesięcznie sprawdzacie, w jakim programie i kto zatwierdza wyjątki?",
-      "How many invoices do you check each month, in which system and who reviews exceptions?",
+    return t("Skąd trafiają faktury, w jakim programie je sprawdzacie i kto zatwierdza wyjątki?",
+      "Where do invoices come from, which tool do you use and who reviews exceptions?",
       "Wie viele Rechnungen prüfen Sie monatlich, in welchem System und wer klärt Ausnahmen?");
   case "/automatyzacja-raportow-excel":
     return "Jakie pliki łączycie, jak często i jaka niezgodność powinna zatrzymać raport?";
   case "/kalkulator-roi-automatyzacji":
-    return t("Które założenie mamy sprawdzić? Opisz zadanie i skalę. Wynik kalkulatora pozostaje u Ciebie, dopóki sam go tu nie wkleisz.",
-      "Which assumption should we review? Describe the task and volume. Results stay on your device unless you paste them here.",
-      "Welche Annahme sollen wir prüfen? Nennen Sie Aufgabe und Umfang. Ergebnisse werden nur übermittelt, wenn Sie sie hier einfügen.");
+    return t("Które założenie mamy sprawdzić? Opisz zadanie i skalę. Możesz dołączyć wynik poniżej.",
+      "Which assumption should we review? Describe the task and volume. You can include your result below.",
+      "Welche Annahme sollen wir prüfen? Nennen Sie Aufgabe und Umfang. Sie können Ihr Ergebnis unten anfügen.");
   case "/":
   case "/automatyzacja-procesow":
   case "/poradniki/automatyzacja-w-malej-firmie":
     return t("Podaj jedno zadanie, narzędzia i liczbę spraw w tygodniu. Wystarczy przykład bez danych klientów.",
       "Describe one task, the tools involved and how often it happens. Please leave out customer data.",
       "Nennen Sie eine Aufgabe, die beteiligten Tools und die Häufigkeit. Bitte ohne Kundendaten.");
+  }
+}
+
+export function enquiryOptions(pathname: string, lang: Locale) {
+  const t = textFor.bind(null, lang);
+  const monthly = t("Faktury w miesiącu", "Monthly invoices", "Rechnungen im Monat");
+  const area = t("Obszar", "Area", "Bereich");
+  switch (logicalPath(pathname)) {
+  case "/automatyzacja-obiegu-faktur":
+    return {
+      heading: t("Usprawnij obieg faktur", "Simplify invoice processing", "Rechnungen schneller bearbeiten"),
+      legend: monthly,
+      options: ["1–100", "101–500", "501–2 000", "2 001+"],
+    };
+  case "/agent-ai-do-obslugi-maili":
+  case "/agenci-ai":
+  case "/poradniki/ile-kosztuje-agent-ai":
+  case "/poradniki/ocena-agenta-ai":
+    return {
+      heading: t("Jakie zadanie ma przejąć AI?", "What should AI help with?", "Wobei soll KI helfen?"),
+      legend: t("Zadanie", "Task", "Aufgabe"),
+      options: [t("Odpowiedzi", "Draft replies", "Antworten"), t("Analiza plików", "Read files", "Dateien lesen"), t("Wpis do CRM", "Update the CRM", "CRM aktualisieren")],
+    };
+  case "/integracje-systemow":
+  case "/integracja-crm-z-erp":
+  case "/poradniki/synchronizacja-erp-crm":
+    return {
+      heading: t("Jakie systemy chcesz połączyć?", "Which tools need to talk?", "Welche Systeme sollen wir verbinden?"),
+      legend: t("Dane do synchronizacji", "Data to sync", "Daten für den Abgleich"),
+      options: [t("Zamówienia", "Orders", "Aufträge"), t("Kontakty", "Contacts", "Kontakte"), t("Stany magazynowe", "Stock levels", "Bestände")],
+    };
+  case "/mvp-prototypy":
+  case "/poradniki/proof-of-concept-a-mvp":
+  case "/poradniki/mvp-development-cost-poland":
+    return {
+      heading: t("Co chcesz przetestować?", "What would you like to test?", "Was möchten Sie testen?"),
+      legend: t("Etap", "Stage", "Phase"),
+      options: [t("Prototyp", "Prototype", "Prototyp"), "Proof of concept", "MVP"],
+    };
+  case "/tworzenie-stron":
+  case "/poradniki/ile-kosztuje-strona-internetowa":
+    return {
+      heading: t("Jakiej strony potrzebujesz?", "What kind of site do you need?", "Welche Website benötigen Sie?"),
+      legend: t("Zakres", "Scope", "Umfang"),
+      options: [t("Firmowa", "Business website", "Firmenwebsite"), t("Wielojęzyczna", "Multilingual", "Mehrsprachig"), t("Z CRM", "With CRM", "Mit CRM")],
+    };
+  case "/tworzenie-aplikacji":
+  case "/excel-to-web-app":
+  case "/projects/tournament":
+  case "/projects/post_manager":
+    return {
+      heading: t("Kto będzie używać aplikacji?", "Who will use the app?", "Wer wird die App nutzen?"),
+      legend: t("Użytkownicy", "Users", "Nutzer"),
+      options: [t("Zespół", "Our team", "Unser Team"), t("Klienci", "Customers", "Kunden"), t("Obie grupy", "Both", "Beide Gruppen")],
+    };
+  case "/automatyzacja-procesow":
+  case "/kalkulator-roi-automatyzacji":
+  case "/automatyzacja-raportow-excel":
+  case "/poradniki/automatyzacja-w-malej-firmie":
+  case "/poradniki/zwrot-z-automatyzacji":
+    return {
+      heading: t("Co zajmuje zbyt dużo czasu?", "What takes too much time?", "Was kostet zu viel Zeit?"),
+      legend: area,
+      options: [t("Raporty", "Reports", "Berichte"), t("Faktury", "Invoices", "Rechnungen"), t("Poczta", "Emails", "E-Mails"), t("Dane", "Data entry", "Datenpflege")],
+    };
+  default:
+    return {
+      heading: t("Co możemy dla Ciebie zrobić?", "How can we help?", "Wie können wir Ihnen helfen?"),
+      legend: area,
+      options: [t("Automatyzacja", "Automation", "Automatisierung"), t("Agent AI", "AI agent", "KI-Agent"), t("Aplikacja", "App", "App"), t("Strona", "Website", "Website")],
+    };
   }
 }

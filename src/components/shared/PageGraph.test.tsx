@@ -7,7 +7,7 @@ import { getSite, origin } from "@/lib/data/site";
 import { getTopics } from "@/lib/data/topics";
 import { getGuides } from "@/lib/data/guides";
 import { getServices } from "@/lib/data/services";
-import { startingPrices } from "@/lib/data/servicePricing";
+import { isSolution, startingPrices } from "@/lib/data/servicePricing";
 import { revision } from "@/lib/data/editorial";
 import { locales, localize, logicalPath, regionalLocale, translations } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -29,7 +29,7 @@ describe("Public page metadata", () => {
   it("publishes every translation exactly once with reciprocal language links", () => {
     const entries = sitemap();
     const urls = new Set(entries.map(entry => entry.url));
-    expect(urls.size).toBe(75);
+    expect(urls.size).toBe(78);
     expect(entries).toHaveLength(urls.size);
     for (const { url, alternates } of entries) {
       const languages = alternates?.languages;
@@ -88,7 +88,13 @@ describe("Public page metadata", () => {
       }
       for (const topic of getTopics(lang)) {
         const { container } = render(<PageGraph lang={lang} page={topic} />);
-        expect(graphNode(container, "WebPage").mainEntity["@type"]).toBe(topic.kind === "roi" ? "WebApplication" : "Service");
+        const graph = graphNode(container, "WebPage");
+        expect(graph.mainEntity["@type"]).toBe(topic.kind === "roi" ? "WebApplication" : "Service");
+        if (isSolution(topic.path)) {
+          expect(graph.breadcrumb.itemListElement[1].item).toBe(origin + localize(lang, "/uslugi"));
+          expect(graph.mainEntity.offers.priceSpecification.minPrice).toBe(startingPrices[topic.path]);
+          expect(graph.mainEntity.offers.url).toBe(graph.url + "#wycena");
+        }
       }
     });
 
