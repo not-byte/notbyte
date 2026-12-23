@@ -10,7 +10,11 @@ export default defineConfig({
         assets: {
             htmlHandling: "none",
             notFoundHandling: "none",
-            runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+            // Keep the private Vinext page cache behind the Worker.
+            runWorkerFirst: [
+                "/*", "!/_next/static/*", "!/*/_next/static/*",
+                "!/cards/*", "!/markdown/*", "!/dark/*", "!/light/*",
+            ],
         },
         env: {
             ASSETS: bindings.assets(),

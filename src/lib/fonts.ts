@@ -2,8 +2,8 @@ import localFont from "next/font/local";
 
 // Polish copy uses both subsets. Keep the extended face ahead of system fallbacks.
 const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  weight: "100 900",
+  src: "../../public/inter-latin.woff2",
+  weight: "400 700",
   display: "swap",
   adjustFontFallback: false,
 });
@@ -11,7 +11,7 @@ const inter = localFont({
 const interExtended = localFont({
   src: "../../public/inter-pl.woff2",
   preload: false,
-  weight: "100 900",
+  weight: "400 700",
   display: "swap",
 });
 

@@ -14,6 +14,15 @@
   display: none;
 }
 
+.menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
 .links {
   height: 100%;
   display: flex;
@@ -30,11 +39,12 @@
   outline-offset: -2px;
 }
 
-.label:is(:hover, :focus-visible, [aria-expanded="true"]) {
+.label:is(:hover, :focus-visible),
+.group[open] > .label {
   color: var(--ink);
 }
 
-.label[aria-expanded="true"] svg {
+.group[open] > .label svg {
   transform: rotate(180deg);
 }
 
@@ -50,15 +60,12 @@
   max-height: calc(100dvh - 84px);
   overflow: auto;
   overscroll-behavior: contain;
+  display: grid;
   grid-template-columns: 2fr 1fr;
   background: var(--page-bg);
   border: 1px solid var(--line);
   box-shadow: 0 16px 42px -10px theme("colors.night.900 / 38%");
   color: var(--ink);
-}
-
-.panel:not([hidden]) {
-  display: grid;
 }
 
 :global(.dark) .panel {
@@ -243,7 +250,7 @@ a.overview:is(:hover, :focus-visible) {
     transition: color 150ms, background-color 150ms, border-color 150ms, transform 150ms;
   }
 
-  .panel:not([hidden]) {
+  .group[open] > .panel {
     animation: unfold 145ms ease-out;
   }
 
@@ -262,6 +269,10 @@ a.overview:is(:hover, :focus-visible) {
   }
 
   .toggle {
+    display: block;
+  }
+
+  .toggle > summary {
     display: grid;
     place-items: center;
     width: 44px;
@@ -269,7 +280,9 @@ a.overview:is(:hover, :focus-visible) {
     margin-right: -8px;
   }
 
-  .toggle[aria-expanded="false"] + .links {
+  .toggle[open] > summary > :first-child,
+  .toggle:not([open]) > summary > :last-child,
+  .toggle:not([open]) + .links {
     display: none;
   }
 

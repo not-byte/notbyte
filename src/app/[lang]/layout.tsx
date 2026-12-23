@@ -104,7 +104,7 @@ export default async function RootLayout({
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-[6vw] focus:top-3 focus:z-[70] focus:bg-[var(--ink)] focus:px-4 focus:py-3 focus:text-[color:var(--page-bg)]">
             {textFor(lang, "Przejdź do treści", "Skip to content", "Zum Inhalt")}
           </a>
-          <TopBanner />
+          <TopBanner lang={lang} />
           <Navbar>
             <ContactLink variant="nav" label={lang === "en" ? "Contact" : "Kontakt"} className="justify-self-end" />
           </Navbar>

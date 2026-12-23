@@ -382,6 +382,9 @@ async function checkLink(href) {
 async function audit() {
     if (!["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname))
         throw Error("BENCH_ORIGIN must be local");
+    const cacheIndex = await request("/_vinext/static-cache/index.json");
+    if (cacheIndex.status !== 404)
+        errors.push("Prerender cache artifacts must not be public");
     const sitemap = await request("/sitemap.xml");
     if (
         sitemap.status !== 200 ||

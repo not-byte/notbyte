@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { FaLinkedinIn } from "react-icons/fa";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
 import type { Profile } from "@/lib/model/profile";
@@ -14,13 +14,14 @@ export default function TeamMember({ person, role, lang }: Props) {
   const { name, image, socials } = person;
   const linkedin = socials.find(({ icon }) => icon === "LinkedIn");
   const surnameStart = name.lastIndexOf(" ") + 1;
+  const { props } = getImageProps({ src: image, alt: "", sizes: "48px", fill: true, className: "object-cover" });
   return (
     <a
       href={linkedin?.url}
       className="group inline-flex w-fit max-w-full items-center gap-3 text-left outline-offset-4"
     >
       <span className="relative size-12 shrink-0 overflow-hidden rounded-full grayscale transition-[filter] group-hover:grayscale-0 group-focus-visible:grayscale-0 motion-reduce:transition-none">
-        <Image src={image} alt="" sizes="48px" fill className="object-cover" />
+        <img {...props} alt="" />
         {linkedin && <GlitchSweep surface="portrait" />}
       </span>
       <span>

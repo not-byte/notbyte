@@ -1,4 +1,4 @@
-import { colorFade, ease, glow, path, rect, view, type Point } from "@/components/Pages/HowWeBuild/geometry";
+import { colorFade, ease, glow, path, rect, view, type DrawingContext as Context, type Point } from "@/components/Pages/HowWeBuild/geometry";
 import { drawModule } from "@/components/Pages/HowWeBuild/module";
 import { drawUser } from "@/components/Pages/HowWeBuild/users";
 import { palette, withAlpha } from "@/lib/constants/palette";
@@ -10,7 +10,11 @@ const signalGlow = colorFade(coral[400], 0.81);
 const moduleGlow = colorFade(violet[400], 0.26);
 const warningGlow = colorFade(coral[400], 0.6);
 
-type Context = CanvasRenderingContext2D;
+export type DiagramFrame = Pick<Example, "start" | "end"> & {
+  width: number;
+  blocked: boolean;
+  progress: number;
+};
 type Screen = Example["start"] | Example["end"];
 
 const input: Point = [91, 150];
@@ -90,7 +94,12 @@ function screen(ctx: Context, [x, y]: Point, icon: Screen, lift: number) {
   ctx.restore();
 }
 
-export function drawWorkflow(ctx: Context, example: Example, blocked: boolean, progress: number) {
+export function drawWorkflow(ctx: Context, frame: DiagramFrame) {
+  const { width, blocked, progress, start, end } = frame;
+  if (ctx.canvas.width !== width) {
+    ctx.canvas.width = width;
+    ctx.canvas.height = Math.round(width * 365 / 680);
+  }
   ctx.setTransform(ctx.canvas.width / 680, 0, 0, ctx.canvas.height / 365, 0, 0);
   ctx.clearRect(0, 0, 680, 365);
   ctx.lineJoin = "round";
@@ -101,14 +110,14 @@ export function drawWorkflow(ctx: Context, example: Example, blocked: boolean, p
   connector(ctx, [chip, [413, 253], [493, 253], review], blocked, second);
 
   platform(ctx, input, true);
-  screen(ctx, input, example.start, 6 * Math.sin(first * Math.PI));
+  screen(ctx, input, start, 6 * Math.sin(first * Math.PI));
   glow(ctx, [302, 166], 150, moduleGlow);
   drawModule(view(ctx, { ...camera, x: chip[0], y: chip[1], scale: 0.44 }), 0.7 + 0.3 * first);
 
   ctx.save();
   ctx.globalAlpha = blocked ? 0.58 : 1;
   platform(ctx, output, !blocked);
-  screen(ctx, output, example.end, blocked ? 0 : 6 * Math.sin(second * Math.PI));
+  screen(ctx, output, end, blocked ? 0 : 6 * Math.sin(second * Math.PI));
   ctx.restore();
 
   ctx.save();
