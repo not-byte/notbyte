@@ -6,12 +6,13 @@ import { navigation } from "@/components/Navbar/copy";
 type Props = {
   lang: Locale;
   current: string;
-  parent?: "guides" | "work";
+  parent?: "guides" | "work" | "services";
   className?: string;
 };
 
 export function Breadcrumbs({ lang, current, parent, className }: Props) {
   const links = [{ href: "/", name: navigation[lang].home }];
+  if (parent === "services") links.push({ href: "/uslugi", name: navigation[lang].services });
   if (parent === "guides") links.push({ href: "/poradniki", name: textFor(lang, "Poradniki", "Guides", "Ratgeber") });
   if (parent === "work") links.push({ href: "/realizacje", name: textFor(lang, "Realizacje", "Projects", "Projekte") });
   return (

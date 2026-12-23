@@ -4,6 +4,7 @@ import { localize } from "@/lib/i18n";
 import { useState } from "react";
 import { ArrowRight, Check, CircleAlert, FileText, Inbox, Sheet, Table2 } from "lucide-react";
 import type { Topic } from "@/lib/data/topics";
+import InvoiceDecision from "./InvoiceDecision";
 import FieldMap from "./FieldMap";
 import { ComparisonTable } from "../ComparisonTable";
 import styles from "./topic.module.css";
@@ -11,7 +12,7 @@ import styles from "./topic.module.css";
 type Workflow = Exclude<Topic["kind"], "roi" | "agentCost" | "mvpCost">;
 type Step = { option: string; fields: string[][]; note: string; hold?: boolean };
 
-function examples(kind: Exclude<Workflow, "sync">, pl: boolean): Step[] {
+function examples(kind: Exclude<Workflow, "sync" | "invoice">, pl: boolean): Step[] {
   const t = (polish: string, english: string) => pl ? polish : english;
   switch (kind) {
   case "mail":
@@ -38,18 +39,6 @@ function examples(kind: Exclude<Workflow, "sync">, pl: boolean): Step[] {
           "New reference. Ask for the quantity on Z-042. The 24 units belong only to Z-041."), hold: true,
       },
     ];
-  case "invoice": {
-    const invoice = (option: string, ref: string, total: string, note: string, hold = true) => ({
-      option, fields: [[t("Faktura", "Invoice"), "INV-041 · " + total], [t("Zamówienie", "Order"), ref], [t("W rejestrze", "Already on file"), option === duplicate ? t("Tak", "Yes") : t("Nie", "No")]], note, hold,
-    });
-    const duplicate = t("Duplikat", "Duplicate");
-    return [
-      invoice(t("Zgodna", "Match"), "PO-14 · 820 PLN", "820 PLN", t("Przekaż do zatwierdzenia. Księgowanie wymaga odrębnej decyzji.", "Ready for review. Posting still requires a separate decision."), false),
-      invoice(duplicate, "PO-14 · 820 PLN", "820 PLN", t("Numer i dostawca już istnieją. Sprawdź oryginał przed ponownym zapisem.", "Supplier and invoice number already exist. Check the original before recording another invoice.")),
-      invoice(t("Brak numeru", "No PO"), "—", "820 PLN", t("Poproś kupca o numer zamówienia.", "Ask the purchaser for an order reference.")),
-      invoice(t("Inna waluta", "Currency"), "PO-14 · 820 PLN", "820 EUR", t("Waluty się różnią. Księgowość sprawdza dokument przed zatwierdzeniem.", "Currencies differ. Finance reviews the document before approval.")),
-    ];
-  }
   case "report":
     return [
       { option: "Eksporty", fields: [["sprzedaz.csv", "A-10 · 500 zł"], ["sprzedaz.csv", "A-11 · 300 zł"], ["CRM · zwroty.csv", "A-12 · 50 zł"]], note: "Dwa zamówienia, jeden zwrot. Sprawdź numery przed połączeniem." },
@@ -65,14 +54,15 @@ function examples(kind: Exclude<Workflow, "sync">, pl: boolean): Step[] {
   }
 }
 
-const icons = { mail: Inbox, invoice: FileText, report: Sheet, migration: Table2 };
+const icons = { mail: Inbox, report: Sheet, migration: Table2 };
 
 export default function Scenario({ kind, lang }: { kind: Workflow; lang: Topic["lang"] }) {
+  if (kind === "invoice") return <InvoiceDecision lang={lang} />;
   if (kind === "sync") return <FieldMap lang={lang} />;
   return <Steps kind={kind} lang={lang} />;
 }
 
-function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync">; lang: Topic["lang"] }) {
+function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync" | "invoice">; lang: Topic["lang"] }) {
   const [selected, select] = useState(0);
   const [approved, approve] = useState(false);
   const pl = lang === "pl";
@@ -91,7 +81,6 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync">; lang: Topic["l
     "For request Z-041 we need 24 units of K-27.",
     "Please quote separately for K-27 under Z-042.",
   ];
-  const mismatch = kind === "invoice" ? [null, 2, 1, 0][selected] : null;
   function show(index: number) {
     select(index);
     if (index === 0) approve(false);
@@ -110,10 +99,6 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync">; lang: Topic["l
           <strong>{pl ? "Dział zakupów" : "Purchasing team"} · {selected === 3 ? "Z-042" : "Z-041"}</strong>
           <p>{emails[selected]}</p>
         </div>}
-        {kind === "invoice" && <div className={styles.document}>
-          <strong>Forma · INV-041</strong>
-          <p>K-27 · 20 × 41 {selected === 3 ? "EUR" : "PLN"}</p>
-        </div>}
         {kind === "migration" ? (
           <ComparisonTable caption="Job #041 · sample migration" columns={["Record", "Excel", step.option === "Workbook" ? "Web app" : step.option]}
             rows={[
@@ -124,8 +109,8 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync">; lang: Topic["l
             ]} />
         ) : (
           <dl className={styles.rows}>{step.fields.map(([label, value], i) => (
-            <div key={i} data-flagged={mismatch === i}>
-              <dt>{mismatch === i && <CircleAlert aria-hidden size={15} className="mr-2 inline" />}{label}</dt>
+            <div key={i}>
+              <dt>{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}</dl>

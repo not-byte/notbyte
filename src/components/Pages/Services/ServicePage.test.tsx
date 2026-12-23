@@ -1,5 +1,6 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { startingPrice } from "@/lib/data/servicePricing";
 import { getServices } from "@/lib/data/services";
 import { locales, localize } from "@/lib/i18n";
 import ServiceProof from "../ServiceProof";
@@ -19,8 +20,7 @@ describe("Service pages", () => {
         expect(container.querySelector("#wycena")?.textContent).toContain(service.estimate);
         expect(container.querySelector("details[open]")).toBeNull();
         expect(container.querySelector(`a[href="${localize(lang, service.related)}"]`)).toBeTruthy();
-        const priced = ["/agenci-ai", "/automatyzacja-procesow"].includes(service.path);
-        expect(!!container.querySelector('a[href="#wycena"]')).toBe(priced);
+        expect(container.querySelector('a[href="#wycena"]')?.textContent).toContain(startingPrice(lang, service.path));
         unmount();
       }
     });

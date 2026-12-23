@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import type { ProjectData } from "@/lib/model/project";
-import { ProjectArt } from "@/components/shared/ProjectArt";
+import { ProjectFigures } from "./ProjectCover";
 import { DetailHero, ProjectFooter } from "../DetailLayout";
 import { ArchiveLink, Gallery } from "./components/Gallery";
 import { Collaborators } from "./components/Collaborators";
@@ -13,6 +13,12 @@ import styles from "./project.module.css";
 
 export default function ProjectDetails({ lang, project }: { lang: Locale; project: ProjectData }) {
   const projects = getSmallProjects(lang);
+  const t = textFor.bind(null, lang);
+  const fallbackHeadings = [
+    project.sectionTitle,
+    t("Jedna zmiana, dwa podglądy", "One edit, two previews", project.id === "tournament" ? "Eingabe am Spielfeld" : "Eine Änderung, zwei Vorschauen"),
+    t("Co można już przetestować?", "What can I try today?", project.id === "tournament" ? "Ergebnis für das Team" : "Was lässt sich schon testen?"),
+  ];
   const index = projects.findIndex(({ id }) => id === project.id);
   const next = projects[(index + 1) % projects.length];
 
@@ -23,35 +29,22 @@ export default function ProjectDetails({ lang, project }: { lang: Locale; projec
       </DetailHero>
       <div className={`site-frame ${styles.content}`}>
         <section className={styles.story} id="project-story" aria-labelledby="story-title">
-          <div className={styles.art}><ProjectArt id={project.id} /></div>
-          <div>
-            {project.storyHeadings ? project.storyHeadings.map(([heading, subheading], index) => (
-              <section key={heading} className={index === 0 ? "" : "mt-8"}>
-                <h2 className={styles.heading} id={index === 0 ? "story-title" : undefined}>{heading}</h2>
-                <h3 className="mt-3 font-medium">{subheading}</h3>
-                <p>{[project.challenge, project.solution, project.outcome][index]}</p>
-              </section>
-            )) : (
-              <>
-                <h2 className={styles.heading} id="story-title">{project.sectionTitle}</h2>
-                <p>{project.challenge}</p>
-                <p>{project.solution}</p>
-                <p>{project.outcome}</p>
-              </>
-            )}
-            <dl className="mt-5 border-t border-[var(--line)] pt-4 text-sm leading-relaxed">
-              <dt className="font-medium">{textFor(lang, "Technologie", "Technologies", "Technologien")}</dt>
-              <dd className="text-[color:var(--muted)]">{project.technologies}</dd>
-            </dl>
-            <div className={styles.links}>
-              {project.archiveLabel && (
-                <ArchiveLink label={project.archiveLabel} src={project.bannerUrl} alt={project.bannerAlt} />
-              )}
-              {project.related.map(({ href, label }) => (
-                <Link key={href} href={localize(lang, href)}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
-              ))}
-            </div>
+          <div className={styles.overview}>
+            <ProjectFigures project={project} lang={lang} />
             {project.milestones && <Milestones lang={lang} milestones={project.milestones} />}
+          </div>
+          <div className={styles.phases}>
+            {[project.challenge, project.solution, project.outcome].map((body, i) => {
+              const pair = project.storyHeadings?.[i];
+              return (
+                <section key={body}>
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <h2 className={styles.heading} id={i === 0 ? "story-title" : undefined}>{pair?.[0] ?? fallbackHeadings[i]}</h2>
+                  {pair && <h3>{pair[1]}</h3>}
+                  <p>{body}</p>
+                </section>
+              );
+            })}
           </div>
         </section>
 
@@ -74,6 +67,20 @@ export default function ProjectDetails({ lang, project }: { lang: Locale; projec
             </figure>
           </section>
         )}
+        <div className={styles.more}>
+          <dl className="text-sm leading-relaxed">
+            <dt className="font-medium">{textFor(lang, "Technologie", "Technologies", "Technologien")}</dt>
+            <dd className="text-[color:var(--muted)]">{project.technologies}</dd>
+          </dl>
+          <div className={styles.links}>
+            {project.archiveLabel && (
+              <ArchiveLink label={project.archiveLabel} src={project.bannerUrl} alt={project.bannerAlt} />
+            )}
+            {project.related.map(({ href, label }) => (
+              <Link key={href} href={localize(lang, href)}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            ))}
+          </div>
+        </div>
         <Collaborators lang={lang} collaborators={project.collaborators} />
       </div>
       <ProjectFooter lang={lang} next={next} question={project.question} estimate={project.estimate} />

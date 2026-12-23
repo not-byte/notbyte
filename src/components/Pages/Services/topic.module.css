@@ -99,8 +99,7 @@
   border-left: 2px solid var(--signal);
 }
 .document p { margin-top: 6px; color: var(--muted); }
-.rows [data-flagged=true] { border-color: var(--accent); }
-.rows [data-flagged=true] dt, .rows [data-flagged=true] dd, .flag {
+.flag {
   color: var(--accent);
   font-weight: 500;
 }

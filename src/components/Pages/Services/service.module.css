@@ -80,13 +80,7 @@
   margin-top: clamp(24px, 2.45vw, 40px);
 }
 
-.rate {
-  padding-block: 12px;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.trail a:hover, .links a:hover, .rate:hover {
+.trail a:hover, .links a:hover {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: .3em;
@@ -159,7 +153,7 @@
   flex-shrink: 0;
 }
 
-.outcomes p, .quote p, .details dd {
+.outcomes p, .prep > p, .details dd {
   color: var(--muted);
   font-size: clamp(15px, 1.1vw, 17px);
   line-height: 1.65;
@@ -171,15 +165,19 @@
   max-width: 44ch;
 }
 
-.quote .terms {
-  font-size: 14px;
-  margin-top: 6px;
+.prep { margin-bottom: 18px; }
+.prep > h2 { font-size: clamp(24px, 2vw, 32px); }
+.steps { counter-reset: step; }
+.steps section::before {
+  counter-increment: step;
+  content: "0" counter(step);
+  font-size: 15px;
   color: var(--icon);
+  font-variant-numeric: tabular-nums;
 }
-
-.quote p:last-of-type {
-  margin-top: 22px;
-}
+.question { align-self: center; }
+.question h2 { max-width: 22ch; }
+.question p { color: var(--muted); line-height: 1.65; margin-top: 16px; max-width: 48ch; }
 
 .details {
   min-width: 0;
@@ -312,10 +310,6 @@
 
   .actions > a:first-child {
     padding-inline: 16px;
-  }
-
-  .rate {
-    font-size: 13px;
   }
 
   .outcomes, .estimate {

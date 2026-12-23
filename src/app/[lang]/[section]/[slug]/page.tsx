@@ -8,6 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import TopicPage from "@/components/Pages/TopicPage";
 import { getTopics } from "@/lib/data/topics";
+import GuideChoice from "@/components/Pages/GuideChoice";
 import GuideChecklist from "@/components/Pages/GuideChecklist";
 import { relatedContent } from "@/lib/data/relatedContent";
 import AutomationCalculator from "@/components/Pages/AutomationCalculator";
@@ -16,6 +17,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import { PageGraph } from "@/components/shared/PageGraph";
 import ContactLink from "@/components/shared/ContactLink";
+import { relatedGuides } from "@/lib/data/guideTopics";
 import { getGuides } from "@/lib/data/guides";
 import { getServices } from "@/lib/data/services";
 import { pageMetadata } from "@/lib/metadata";
@@ -51,6 +53,10 @@ export async function generateMetadata(props: Props) {
 export default async function GuidePage(props: Props) {
   const { guide, lang } = await currentGuide(props);
   if ("kind" in guide) return <><TopicPage page={guide} /><PageGraph page={guide} lang={lang} /></>;
+  const t = textFor.bind(null, lang);
+  const choice = guide.path === "/poradniki/proof-of-concept-a-mvp";
+  const words = [guide.lead, ...guide.sections.flatMap(section => section.paragraphs), ...guide.checklist].join(" ").trim().split(/\s+/).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
   const planned = relatedContent(lang, guide.path);
   const related = getServices(lang).filter(item => guide.services.includes(item.path));
   const website = guide.path === "/poradniki/ile-kosztuje-strona-internetowa";
@@ -63,9 +69,10 @@ export default async function GuidePage(props: Props) {
           <div className={`site-frame ${styles.hero}`}>
             <Breadcrumbs lang={lang} parent="guides" current={guide.topic} className={styles.back} />
             <div>
+              <div className={styles.topic}>{guide.topic} · {minutes} {t("min czytania", "min read", "Min. Lesezeit")}</div>
               <h1>{guide.heading ?? guide.title}</h1>
               <Byline lang={lang} path={guide.path} />
-              <p className={styles.lead}>{guide.lead}</p>
+              <p className={`${styles.lead} ${styles.answer}`}>{guide.lead}</p>
               <a className={`${styles.link} mt-4`} href="#checklist">
                 {textFor(lang, "Przejdź do listy kontrolnej", "Jump to the checklist", "Zur Checkliste")}
                 <ArrowDown size={16} aria-hidden="true" />
@@ -74,22 +81,38 @@ export default async function GuidePage(props: Props) {
             <div className={styles.art}><GuideArt path={guide.path} /></div>
           </div>
         </header>
-        {guide.sections.map(({ heading, subtitle, paragraphs }, index) => (
-          <section key={heading} className={`site-frame border-t border-[var(--line)] ${styles.row}`}>
-            <div>
-              <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <h2>{heading}</h2>
-            </div>
-            <div className={styles.prose}>
-              {subtitle && <h3 className="font-medium text-[color:var(--ink)]">{subtitle}</h3>}
-              {paragraphs.map(text => <p key={text}>{text}</p>)}
-              {guide.comparison && index === (website || automation ? 0 : 1) && <ComparisonTable {...guide.comparison} />}
-              {lang !== "de" && (website || automation) && index === (website ? 2 : 1) && (
-                <GuideWorksheet website={website} lang={lang} />
-              )}
-            </div>
-          </section>
-        ))}
+        {choice && <GuideChoice lang={lang} />}
+        <div className={`site-frame ${styles.reading}`}>
+          <nav aria-label={t("Spis treści", "Table of contents", "Inhaltsverzeichnis")} className={styles.contents}>
+            <strong>{t("W tym poradniku", "In this guide", "In diesem Ratgeber")}</strong>
+            <ol>
+              {guide.sections.map(({ heading }, i) => <li key={heading}>
+                <a href={`#part-${i + 1}`}><span aria-hidden>0{i + 1}</span>{heading}</a>
+              </li>)}
+              {guide.comparison && <li><a href="#comparison">{guide.comparison.caption}</a></li>}
+              {automation && <li><a href="#roi">{t("Kalkulator ROI", "ROI calculator", "ROI-Rechner")}</a></li>}
+              <li><a href="#checklist">{t("Lista kontrolna", "Checklist", "Checkliste")}</a></li>
+            </ol>
+          </nav>
+          <div className={styles.chapters}>
+            {guide.sections.map(({ heading, subtitle, paragraphs }, index) => (
+              <section key={heading} id={`part-${index + 1}`}>
+                <span className={styles.number} aria-hidden="true">0{index + 1}</span>
+                <h2>{heading}</h2>
+                <div className={styles.prose}>
+                  {subtitle && <h3>{subtitle}</h3>}
+                  {paragraphs.map(text => <p key={text}>{text}</p>)}
+                </div>
+                {lang !== "de" && (website || automation) && index === (website ? 2 : 1) && (
+                  <div className={styles.worksheet}><GuideWorksheet website={website} lang={lang} /></div>
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
+        {guide.comparison && <div className={`site-frame ${styles.comparison}`} id="comparison">
+          <ComparisonTable {...guide.comparison} />
+        </div>}
         {automation && (
           <section id="roi" className={`site-frame border-t border-[var(--line)] ${styles.row}`}>
             <div>
@@ -121,7 +144,11 @@ export default async function GuidePage(props: Props) {
         </section>
       </article>
       <section className={`site-frame ${styles.row}`}>
-        <h2>{textFor(lang, "Jak możemy pomóc?", "How can we help?", "Wie können wir Ihnen helfen?")}</h2>
+        <div>
+          <h2>{t("Kolejny krok", "Next steps", "Nächste Schritte")}</h2>
+          <ContactLink className="mt-6 max-w-full px-5 text-sm" label={guide.cta ?? t("Zobacz ofertę", "View the service", "Angebot ansehen")}
+            href={localize(lang, guide.services[0] + "#wycena")} />
+        </div>
         <div className="grid justify-items-start">
           {related.map(service => (
             <Link className={styles.link} key={service.path} href={localize(lang, service.path)}>
@@ -133,8 +160,11 @@ export default async function GuidePage(props: Props) {
               {item.label} <ArrowUpRight size={16} aria-hidden />
             </Link>
           ))}
-          <ContactLink className="mt-4 max-w-full px-5 text-sm" label={guide.cta}
-            href={localize(lang, guide.services[0] + "#wycena")} />
+          {relatedGuides(guide.path, getGuides(lang)).filter(sibling => !planned.some(link => link.path === sibling.path)).map(sibling => (
+            <Link key={sibling.path} className={styles.link} href={localize(lang, sibling.path)}>
+              {sibling.title} <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          ))}
         </div>
       </section>
       <PageGraph lang={lang} page={guide} />

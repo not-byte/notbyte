@@ -82,13 +82,14 @@ export default function Footer({ lang }: { lang: Locale }) {
   const text = navigation[lang];
   const data = copy[lang];
   const groups = [
-    { title: text.services, links: getServices(lang) },
+    { title: text.services, links: [{ path: "/uslugi", name: { en: "All services", pl: "Wszystkie usługi", de: "Alle Leistungen" }[lang] }, ...getServices(lang)] },
     {
       title: data.resources,
       links: [
         { path: "/realizacje", name: text.projects },
         { path: "/#automation", name: text.demo },
         { path: "/poradniki", name: text.guides },
+        { path: lang === "de" ? "/poradniki/automatyzacja-w-malej-firmie#roi" : "/kalkulator-roi-automatyzacji", name: { en: "ROI calculator", pl: "Kalkulator ROI", de: "ROI-Rechner" }[lang] },
         { path: "/#faq", name: "FAQ" },
       ],
     },

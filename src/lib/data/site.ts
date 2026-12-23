@@ -45,8 +45,17 @@ export const guidesPage = {
 };
 
 const pages = {
-  pl: { homepage, processPage, portfolioPage, guidesPage },
+  pl: { homepage, processPage, portfolioPage, guidesPage, servicesPage: {
+    path: "/uslugi",
+    title: "Usługi IT dla firm – automatyzacja, AI i aplikacje",
+    description: "Porównaj zakres i ceny automatyzacji procesów, agentów AI, integracji, aplikacji, MVP i stron internetowych. Sprawdź przykłady oraz koszt pierwszego wdrożenia.",
+  } },
   en: {
+    servicesPage: {
+      path: "/uslugi",
+      title: "Automation, AI and software development services",
+      description: "Compare workflow automation, AI agents, integrations, custom apps, MVPs and websites. Explore examples and indicative prices in PLN for teams in Poland and the EU.",
+    },
     homepage: {
       path: homepage.path,
       title: "Automation and software development in Poland",
@@ -69,6 +78,11 @@ const pages = {
     },
   },
   de: {
+    servicesPage: {
+      path: "/uslugi",
+      title: "IT-Leistungen für Firmen – Automatisierung, KI und Apps",
+      description: "Vergleichen Sie Beispiele, Umfang und Richtpreise für Prozessautomatisierung, KI-Agenten, Schnittstellen, individuelle Software, MVPs und Websites.",
+    },
     homepage: {
       path: homepage.path,
       title: "Individuelle Software und Prozessautomatisierung",

@@ -34,7 +34,7 @@ it("keeps all public formats in sync without inventing regional translations", (
 it("resolves every generated asset while keeping project-specific image routes", () => {
   for (const ext of [".md", ".png"] as const) {
     const params = assetParams(ext);
-    expect(params).toHaveLength(ext === ".md" ? 57 : 51);
+    expect(params).toHaveLength(ext === ".md" ? 78 : 72);
     for (const { slug } of params) {
       expect(assetPage(slug, ext)?.pathname + ext).toBe("/" + slug.join("/"));
     }

@@ -1,0 +1,51 @@
+.context, .attach { grid-column: 1 / -1; min-width: 0; }
+.modal { row-gap: 14px; }
+.context h3 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -.045em;
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.context p { margin-block: 8px 17px; color: var(--muted); line-height: 1.45; }
+.context legend { color: var(--muted); font-size: 13px; }
+.context fieldset { min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 7px; }
+.chips button {
+  min-height: 42px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.chips button:is([aria-pressed=true], :hover) { border-color: var(--icon); }
+.chips button[aria-pressed=true] {
+  background: color-mix(in srgb, var(--icon) 18%, var(--panel));
+  box-shadow: inset 0 -2px var(--icon);
+}
+.modal :is(input:not([type=checkbox]), textarea) {
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line));
+  border-radius: 0;
+  background: var(--page-bg);
+  padding: 9px 11px;
+}
+.modal textarea { resize: vertical; }
+.modal [data-over=true], .modal [role=alert] { color: var(--color-coral-red-800); }
+:global(.dark) .modal [data-over=true], :global(.dark) .modal [role=alert] { color: var(--color-coral-red-200); }
+.attach {
+  padding: 12px;
+  background: var(--panel);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.attach small { color: var(--muted); font-size: 13px; display: block; margin-top: 3px; }
+.attach input { margin-top: 2px; width: 18px; height: 18px; flex: none; accent-color: var(--color-violet-600); }
+@media (max-width: 600px), (max-height: 760px) {
+  .context p { margin-bottom: 12px; }
+  .chips button { font-size: 13px; padding: 7px 10px; }
+  .modal { row-gap: 11px; }
+  .modal textarea { height: 74px; }
+}

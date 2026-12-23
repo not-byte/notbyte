@@ -18,6 +18,37 @@ const paths: Record<string, Partial<Record<Locale, string>>> = {
   "/excel-to-web-app": { en: "/excel-to-web-app" },
   "/poradniki/ile-kosztuje-agent-ai": { pl: "/poradniki/ile-kosztuje-agent-ai" },
   "/poradniki/mvp-development-cost-poland": { en: "/guides/mvp-development-cost-poland" },
+    "/poradniki/zwrot-z-automatyzacji": {
+        pl: "/poradniki/zwrot-z-automatyzacji",
+        en: "/guides/automation-roi",
+        de: "/ratgeber/automatisierung-rentabilitaet",
+    },
+    "/poradniki/ocena-agenta-ai": {
+        pl: "/poradniki/ocena-agenta-ai",
+        en: "/guides/ai-agent-evaluation",
+        de: "/ratgeber/ki-agenten-testen",
+    },
+    "/poradniki/synchronizacja-erp-crm": {
+        pl: "/poradniki/synchronizacja-erp-crm",
+        en: "/guides/erp-crm-sync",
+        de: "/ratgeber/erp-crm-abgleich",
+    },
+    "/poradniki/api-czy-robot": {
+        pl: "/poradniki/api-czy-robot",
+        en: "/guides/api-vs-browser-automation",
+        de: "/ratgeber/api-oder-browser",
+    },
+    "/poradniki/kontrola-kodu-ai": {
+        pl: "/poradniki/kontrola-kodu-ai",
+        en: "/guides/ai-code-review",
+        de: "/ratgeber/ki-code-pruefung",
+    },
+    "/poradniki/harness-testowy": {
+        pl: "/poradniki/harness-testowy",
+        en: "/guides/test-harness",
+        de: "/ratgeber/test-harness",
+    },
+  "/uslugi": { pl: "/uslugi", en: "/services", de: "/leistungen" },
   "/how-we-build": { pl: "/jak-pracujemy", en: "/how-we-build", de: "/zusammenarbeit" },
   "/realizacje": { pl: "/realizacje", en: "/work", de: "/referenzen" },
   "/tworzenie-aplikacji": { pl: "/tworzenie-aplikacji", en: "/custom-applications", de: "/individuelle-software" },
@@ -76,6 +107,15 @@ export function localize(lang: Locale, href: string): string {
   if (paths[key] && !paths[key][lang]) return localize(lang, parents[key] ?? "/poradniki");
   const target = paths[key]?.[lang] ?? key;
   return "/" + lang + (target === "/" ? "" : target) + href.slice(path.length);
+}
+
+export function hasTranslation(pathname: string) {
+    const key = logicalPath(pathname);
+    return (
+        key === "/" ||
+        Object.hasOwn(paths, key) ||
+        /^\/projects\/(post_manager|tournament)$/.test(key)
+    );
 }
 
 export function preferredLocale(saved: unknown, country: string | null): Locale {

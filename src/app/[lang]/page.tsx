@@ -6,6 +6,8 @@ import Automation from "@/components/Content/Automation";
 import HowWeBuild from "@/components/Content/HowWeBuild";
 import About from "@/components/Content/Plans";
 import FaqSection from "@/components/Content/FAQ";
+import { Pricing, Reading } from "@/components/Content/Directories";
+import { AiAdoption } from "@/components/Pages/Services/OfferSections";
 import ProjectSection from "@/components/Content/Projects";
 import ContactLink from "@/components/shared/ContactLink";
 import { Contact } from "@/components/shared/Contact";
@@ -59,10 +61,13 @@ export default async function Home(props: Props) {
         </div>
       </section>
       <Automation examples={getExamples(lang)} />
+      <Pricing lang={lang} />
+      <AiAdoption lang={lang} />
       <ProjectSection lang={lang} />
       <HowWeBuild lang={lang} />
-      <About lang={lang} />
+      <Reading lang={lang} />
       <FaqSection lang={lang} />
+      <About lang={lang} />
       <section
         id="kontakt"
         aria-labelledby="contact-title"

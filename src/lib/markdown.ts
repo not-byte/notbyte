@@ -6,7 +6,8 @@ import { getFaqs } from "./data/FAQ";
 import { relatedContent } from "./data/relatedContent";
 import { orderMap } from "./data/orderMap";
 import { roiMethod } from "./data/roiMethod";
-import { startingPrice } from "./data/servicePricing";
+import { isSolution, money, offerScope, projectOptions, roiPath, startingPrice, type OfferKey } from "./data/servicePricing";
+import { sampleChange } from "./data/offerExamples";
 import { company, getIntro, origin } from "./data/site";
 import { localize, textFor } from "./i18n";
 import { markdownUrl } from "./metadata";
@@ -22,8 +23,24 @@ export function asMarkdown(entry: PublicPage) {
   const t = textFor.bind(null, lang);
   const canonical = origin + pathname;
   const link = (label: string, href: string) => `[${label}](${origin}${localize(lang, href)})`;
-  const priceLabel = (price: string) => price + " " + t("netto, jednorazowo", "excluding VAT, one-off", "netto, einmalig");
+  const priceLabel = (key: OfferKey) => (key === "/mvp-prototypy" ? t("Prototyp ", "Prototype ", "Prototyp ") : "") +
+    startingPrice(lang, key) + " " + t("netto, jednorazowo", "excluding VAT, one-off", "netto, einmalig");
   const sections: string[] = [];
+  function addPricing(key: OfferKey) {
+    const { scope, extra, weeks } = offerScope(lang, key);
+    sections.push("## " + t("Orientacyjna wycena", "Indicative pricing", "Richtpreis"),
+      priceLabel(key) + " · " + weeks + " " + t("tyg.", "weeks", "Wochen"), scope,
+      t("Osobno wyceniamy", "Priced separately", "Separat kalkuliert") + " · " + extra);
+    if (key === "/mvp-prototypy" || key === "/tworzenie-stron") {
+      for (const [label, amount, description] of projectOptions(lang, key)) {
+        sections.push("### " + label + " · " + money(lang, amount), description);
+      }
+    } else {
+      const sample = sampleChange(lang, key);
+      sections.push("## " + t("Przykładowa zmiana", "Example workflow", "Beispielablauf"),
+        sample.before, sample.after, link(t("Policz ROI", "Calculate ROI", "ROI berechnen"), roiPath(lang)));
+    }
+  }
   const heading = entry.kind === "homepage" ? getIntro(lang).heading
     : entry.kind === "project" ? entry.project.heading ?? entry.project.title
     : "heading" in entry.page ? entry.page.heading ?? title : title;
@@ -39,7 +56,6 @@ export function asMarkdown(entry: PublicPage) {
   switch (entry.kind) {
   case "service": {
     const service = entry.page;
-    const price = startingPrice(lang, service.path);
     if (path === "/integracje-systemow") {
       const fields = orderMap(lang);
       sections.push("## " + fields.caption, table(fields.columns, fields.rows),
@@ -50,8 +66,7 @@ export function asMarkdown(entry: PublicPage) {
       if (prompt) sections.push("## " + prompt);
       sections.push("### " + label, body);
     }
-    sections.push("## " + t("Wycena", "Pricing", "Kosten"));
-    if (price) sections.push(priceLabel(price));
+    addPricing(service.path);
     sections.push(service.estimate, link(service.cta, path + "#wycena"));
     for (const [question, answer] of service.questions) sections.push("### " + question, answer);
     sections.push("## " + service.usesTitle);
@@ -73,6 +88,7 @@ export function asMarkdown(entry: PublicPage) {
     if (topic.kind === "mail") {
       sections.push(`[Z-041 · PDF](${origin}/Z-041-${lang.toUpperCase()}.pdf)`);
     }
+    if (isSolution(topic.path)) addPricing(topic.path);
     const target = topic.kind === "agentCost" ? "/agenci-ai#wycena" :
       topic.kind === "mvpCost" ? "/mvp-prototypy#wycena" : "/#kontakt";
     sections.push("## " + topic.question, link(topic.cta, target));
@@ -111,20 +127,20 @@ export function asMarkdown(entry: PublicPage) {
     }
     break;
   case "homepage":
+  case "servicesPage":
   case "guidesPage":
   case "portfolioPage": {
     const children = publicPages.filter(item => {
       if (item.lang !== lang || item.pathname === pathname) return false;
+      if (entry.kind === "servicesPage") return item.kind === "service" || (item.kind === "topic" && !item.page.path.startsWith("/poradniki/"));
       if (entry.kind === "guidesPage") return item.page.path.startsWith("/poradniki/");
       if (entry.kind === "portfolioPage") return item.kind === "project";
-      return item.kind === "service" || item.kind === "project" || item.kind === "guidesPage" || item.kind === "processPage";
+      return item.kind === "servicesPage" || item.kind === "service" || item.kind === "project" || item.kind === "guidesPage" || item.kind === "processPage";
     });
     for (const child of children) {
       sections.push("## " + link(child.page.title, child.page.path), child.page.description);
-      if (child.kind === "service") {
-        const price = startingPrice(lang, child.page.path);
-        if (price) sections.push(priceLabel(price));
-      }
+      if (child.kind === "service") sections.push(priceLabel(child.page.path));
+      if (child.kind === "topic" && isSolution(child.page.path)) sections.push(priceLabel(child.page.path));
       if (child.kind === "project") sections.push(child.project.kind + " · " + child.project.status);
     }
     if (entry.kind === "homepage") {

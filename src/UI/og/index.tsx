@@ -16,6 +16,7 @@ export function pageOgImage(entry: PublicPage) {
   const t = textFor.bind(null, lang);
   const section = {
     homepage: "notbyte.com",
+    servicesPage: t("Usługi", "Services", "Leistungen"),
     service: t("Usługi", "Services", "Leistungen"),
     guide: t("Poradniki", "Guides", "Ratgeber"),
     guidesPage: t("Poradniki", "Guides", "Ratgeber"),

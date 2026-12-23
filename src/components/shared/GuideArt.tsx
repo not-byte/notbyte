@@ -1,3 +1,4 @@
+import { Bot, CalendarDays, Check, CodeXml, Coins, GitPullRequest, Mail, PlugZap, Settings2, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { GuideDictionary } from "@/lib/data/guides";
 import { Illustration, type Artwork } from "./Illustration";
 import { palette } from "@/lib/constants/palette";
@@ -76,12 +77,109 @@ function Prototype({ glass, face, orange }: Artwork) {
   );
 }
 
+function Seal({ fill, icon: Icon, x, y }: { fill: string; icon: LucideIcon; x: number; y: number }) {
+  return (
+    <g className={styles.lift}>
+      <g transform={`translate(${x} ${y}) skewY(-12)`}>
+        <circle cx="7" cy="8" r="44" fill={palette["coral-red"][800]} stroke={palette.coral[100]} strokeWidth="2" />
+        <circle r="44" fill={fill} stroke={palette.coral[100]} strokeWidth="2" />
+        <Icon x="-26" y="-26" width="52" height="52" stroke={palette.night[900]} strokeWidth="1.85" />
+      </g>
+    </g>
+  );
+}
+
+function Savings({ face, orange, glass }: Artwork) {
+  return (
+    <>
+      {[0, 1, 2].map(n => (
+        <g key={n} transform={`translate(${110 + 70 * n} ${169 - 26 * n})`}>
+          {Array.from({ length: n * 2 + 2 }, (_, i) => <g key={i} transform={`translate(0 ${-i * 13})`}>
+            <path d="M-41 0v11a41 19 0 0 0 82 0V0Z" fill={n === 2 ? orange : face} stroke={palette.violet[100]} strokeWidth="1.5" />
+            <ellipse rx="41" ry="19" fill={n === 2 ? orange : glass} stroke={palette.violet[50]} strokeWidth="1.6" />
+          </g>)}
+        </g>
+      ))}
+      <path d="M55 124l66-55 39 5 19-38m-19 5 23-11 6 24" fill="none" stroke={palette.coral[300]} strokeWidth="6" strokeLinecap="round" />
+    </>
+  );
+}
+
+function Agent({ face, orange, glass }: Artwork) {
+  return (
+    <>
+      <g transform="matrix(.96 .23 0 1 98 18)">
+        <rect x="11" y="-7" width="188" height="138" rx="8" stroke={palette.violet[100]} fill={glass} strokeWidth="2"/>
+        <rect width="188" height="138" rx="8" stroke={palette.violet[100]} fill={face} strokeWidth="2"/>
+        <Bot width="112" height="112" x="38" y="12" stroke={palette.violet[50]} strokeWidth="1.35" />
+      </g>
+      <Seal fill={orange} icon={ShieldCheck} x={258} y={146} />
+    </>
+  );
+}
+
+function Sync({ face, glass, orange }: Artwork) {
+  return (
+    <>
+      {[0, 1].map(n => (
+        <g key={n} transform={`translate(${114 + n * 157} ${168 - n * 51})`} stroke={palette.violet[100]} strokeWidth="2">
+          {[0, 1, 2].map(row => (
+            <g key={row} transform={`translate(0 ${-row * 34})`}>
+              <path d="M-49-25V0a49 19 0 0 0 98 0v-25Z" fill={face} />
+              <ellipse ry="19" rx="49" cy="-25" fill={glass} />
+              <circle r="4" cx="-29" cy="0" fill={orange} stroke="none" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M120 43q22-42 90-20m-16-16 19 17-22 8M280 157q-25 43-91 35m15-14-20 14 18 14"
+        stroke={palette.coral[300]} strokeWidth="7" fill="none" strokeLinecap="round" />
+    </>
+  );
+}
+
+function Screen({ face, glass, orange, type }: Artwork & { type: "api" | "review" | "harness" | "agent" | "mvp" }) {
+  const icon = { api: PlugZap, review: GitPullRequest, harness: Settings2, agent: Mail, mvp: CalendarDays }[type];
+  const budget = type === "mvp" || type === "agent";
+  return (
+    <>
+      <g transform="matrix(.96 -.22 0 1 80 74)">
+        <rect x="-10" y="-6" width="228" height="143" rx="8" fill={glass} stroke={palette.violet[100]} strokeWidth="2"/>
+        <rect width="228" height="143" rx="8" fill={face} stroke={palette.violet[100]} strokeWidth="2"/>
+        <path d="M0 22h228" stroke={palette.violet[100]} strokeWidth="2"/>
+        {[0,1,2].map(n => <circle key={n} cx={14+n*10} cy="11" r="3" fill={n === 0 ? palette.coral[300] : palette.violet[100]} />)}
+        {budget ? <>
+          <Coins x="45" y="44" width="76" height="76" stroke={palette.violet[50]} strokeWidth="1.4" />
+          <path d="M144 56h54m-54 21h29m-29 21h44" fill="none" stroke={palette.violet[100]} strokeWidth="6" />
+        </> : type === "api" ? <>
+          <CodeXml x="61" y="35" width="100" height="100" stroke={palette.violet[50]} strokeWidth="1.4" />
+        </> : type === "review" ? <>
+          {[0,1,2,3,4].map(n => <path key={n} d={`M${n * 8 + 22} ${43+n*19}h26m9 0h${n%2 ? 80 : 49}m10 0h20`}
+            stroke={n === 1 ? palette.coral[300] : palette.violet[100]} strokeWidth="7" />)}
+        </> : [0,1,2].map(n => <g key={n} transform={`translate(20 ${37 + n * 31})`}>
+          <Check width="22" height="22" stroke={palette.coral[200]} strokeWidth="3" />
+          <path d="M35 10h100" stroke={palette.violet[100]} strokeWidth="6" />
+        </g>)}
+      </g>
+      <Seal fill={orange} icon={icon} x={278} y={139} />
+    </>
+  );
+}
+
 const covers = {
+  "/poradniki/zwrot-z-automatyzacji": Savings,
+  "/poradniki/ocena-agenta-ai": Agent,
+  "/poradniki/synchronizacja-erp-crm": Sync,
+  "/poradniki/api-czy-robot": (props: Artwork) => <Screen {...props} type="api" />,
+  "/poradniki/kontrola-kodu-ai": (props: Artwork) => <Screen {...props} type="review" />,
+  "/poradniki/harness-testowy": (props: Artwork) => <Screen {...props} type="harness" />,
   "/poradniki/ile-kosztuje-strona-internetowa": Website,
   "/poradniki/automatyzacja-w-malej-firmie": Report,
   "/poradniki/proof-of-concept-a-mvp": Prototype,
-} satisfies Record<keyof GuideDictionary, unknown>;
+  "/poradniki/ile-kosztuje-agent-ai": (props: Artwork) => <Screen {...props} type="agent" />,
+  "/poradniki/mvp-development-cost-poland": (props: Artwork) => <Screen {...props} type="mvp" />,
+} satisfies Record<keyof GuideDictionary | "/poradniki/ile-kosztuje-agent-ai" | "/poradniki/mvp-development-cost-poland", unknown>;
 
-export function GuideArt({ path }: { path: keyof GuideDictionary }) {
+export function GuideArt({ path }: { path: keyof typeof covers }) {
   return <Illustration id={path.slice("/poradniki/".length)} Art={covers[path]} />;
 }

@@ -89,7 +89,7 @@ def verify_pages():
     xml = ET.parse(BUILD / "sitemap.xml.body")
     urls = [elem.text for elem in xml.findall(".//{*}loc")]
     pages = {urlsplit(url).path: Page(urlsplit(url).path) for url in urls}
-    check(len(pages) == len(urls) == 57, "Duplicate or missing sitemap entries")
+    check(len(pages) == len(urls) == 78, "Duplicate or missing sitemap entries")
     index = (BUILD / "llms.txt.body").read_text("utf8")
     for key in ("title", "description", "og:image"):
         check(len({page.meta.get(key) for page in pages.values()}) == len(pages), "Duplicate", key)
@@ -121,7 +121,7 @@ def verify_pages():
             other = pages.get(urlsplit(sibling).path)
             check(other and other.languages == page.languages, path, "language mismatch", sibling)
         graph = [node for schema in page.schemas for node in schema.get("@graph", [])]
-        website = next((node for node in graph if node["@type"] == "WebPage"), {})
+        website = next((node for node in graph if node["@type"] in ("WebPage", "CollectionPage")), {})
         check(website.get("url") == url and website.get("image") == meta.get("og:image"), path, "JSON-LD")
         if path.startswith(("/pl/poradniki/", "/en/guides/")):
             article = website.get("mainEntity", {})
@@ -183,4 +183,4 @@ if __name__ == "__main__":
     check((ROOT / "public/notByte-ROI.xlsx").read_bytes() == (PLAN / "notByte-ROI.xlsx").read_bytes(), "ROI workbook")
     if ERRORS:
         raise SystemExit("\n".join(ERRORS))
-    print("OK | 57 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")
+    print("OK | 78 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")

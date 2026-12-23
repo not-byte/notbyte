@@ -1,142 +1,69 @@
 import Link from "next/link";
-import { ArrowUpRight, Layers, Box, Cable, PanelsTopLeft, Play, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Bot, Box, Cable, FileCheck2, Inbox, Layers, PanelsTopLeft, Workflow, type LucideIcon } from "lucide-react";
+import { getServices } from "@/lib/data/services";
+import { serviceOrder, solutionList, roiPath, type ServiceKey } from "@/lib/data/servicePricing";
 import { localize, textFor, type Locale } from "@/lib/i18n";
-import { navigation } from "./copy";
-import dynamic from "next/dynamic";
 import styles from "./menu.module.css";
 
-const ProjectPreview = dynamic(() => import("./ProjectPreview").then(m => m.ProjectPreview));
-const AgentPreview = dynamic(() => import("./ServicePreview").then(m => m.AgentPreview));
-const WorkflowPreview = dynamic(() => import("./ServicePreview").then(m => m.WorkflowPreview));
-
-export type Panel = "services" | "projects";
-
-type Item = { href: string; label: string; description: string };
-type Content = {
-  overview: { href?: string; label: string };
-  cards: (Item & { visual: React.ReactNode })[];
-  links: (Item & { icon: LucideIcon })[];
+const icons: Record<ServiceKey, LucideIcon> = {
+  "/agenci-ai": Bot, "/automatyzacja-procesow": Workflow, "/integracje-systemow": Cable,
+  "/tworzenie-aplikacji": Layers, "/mvp-prototypy": Box, "/tworzenie-stron": PanelsTopLeft,
 };
 
-function getContent(panel: Panel, lang: Locale): Content {
-  const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
-  if (panel === "services") {
-    return {
-      overview: { href: "/#pricing", label: t("Ceny automatyzacji", "Automation pricing", "Preise für Automatisierung") },
-      cards: [
-        {
-          href: "/agenci-ai",
-          label: t("Agenci AI dla firm", "AI agents for business", "KI-Agenten für Firmen"),
-          description: t("Analiza dokumentów i e-maili", "Process documents and emails", "Belege und E-Mails prüfen"),
-          visual: <AgentPreview lang={lang} />,
-        },
-        {
-          href: "/automatyzacja-procesow",
-          label: t("Automatyzacja procesów", "Process automation", "Prozessautomatisierung"),
-          description: t("Z e-maila prosto do CRM", "From your inbox straight to your CRM", "Vom Posteingang direkt ins CRM"),
-          visual: <WorkflowPreview lang={lang} />,
-        },
-      ],
-      links: [
-        {
-          href: "/tworzenie-stron",
-          label: t("Strony internetowe", "Business websites", "Websites für Firmen"),
-          description: t("Oferta, formularze i rezerwacje", "Services, forms and bookings", "Angebote und Buchungen"),
-          icon: PanelsTopLeft,
-        },
-        {
-          href: "/integracje-systemow",
-          label: t("Integracje systemów", "System integrations", "Systemintegration"),
-          description: t("Synchronizacja danych", "Keep data in sync across tools", "Daten synchronisieren"),
-          icon: Cable,
-        },
-        {
-          href: "/mvp-prototypy",
-          label: t("MVP i prototypy", "MVPs and prototypes", "MVPs und Prototypen"),
-          description: t("Pierwsza wersja do testów", "Test an idea with real users", "Ideen früh testen"),
-          icon: Box,
-        },
-        {
-          href: "/tworzenie-aplikacji",
-          label: t("Aplikacje dedykowane", "Custom applications", "Individuelle Software"),
-          description: t("Zlecenia i rezerwacje w jednym miejscu", "Orders and bookings in one place", "Aufträge und Buchungen zentral verwalten"),
-          icon: Layers,
-        },
-      ],
-    };
-  }
+// Build links on the server. Keep service and guide dictionaries out of the navigation bundle.
+export function menuPanels(lang: Locale) {
+  const t = textFor.bind(null, lang);
+  const services = getServices(lang);
+  const link = (path: string, label: string, Icon?: LucideIcon, locale: Locale = lang) => (
+    <Link key={path} className={styles.item} href={localize(locale, path)} prefetch={false} hrefLang={locale === lang ? undefined : locale}>
+      {Icon && <Icon aria-hidden size={18} strokeWidth={1.6} />}
+      <span lang={locale === lang ? undefined : locale}>{label}</span>
+      {locale !== lang && <small>{locale.toUpperCase()}</small>}
+    </Link>
+  );
+  const directory = (path: string, label: string) => (
+    <Link href={localize(lang, path)} prefetch={false} className={styles.overview}>{label}<ArrowUpRight aria-hidden size={17} /></Link>
+  );
+  const tools = (
+    <div className={styles.groupLinks}>
+      <strong>{t("Zaplanuj budżet", "Plan your budget", "Budget planen")}</strong>
+      {link("/#pricing", t("Ceny wdrożeń", "Starting prices", "Einstiegspreise"))}
+      {link(roiPath(lang), t("Kalkulator ROI", "ROI calculator", "ROI-Rechner"))}
+      {link("/poradniki/ile-kosztuje-strona-internetowa", t("Koszt strony", "Website costs", "Website-Kosten"))}
+      {lang === "pl" && link("/poradniki/ile-kosztuje-agent-ai", "Koszt agenta AI")}
+      {lang === "en" && link("/poradniki/mvp-development-cost-poland", "MVP costs in Poland")}
+    </div>
+  );
   return {
-    overview: { href: "/realizacje", label: t("Wszystkie realizacje", "All projects", "Alle Projekte") },
-    cards: [
-      {
-        href: "/projects/tournament",
-        label: "Tournament",
-        description: t("Wyniki z dwóch boisk w Knurowie", "Scores from two courts in Knurów", "Ergebnisse von zwei Feldern in Knurów"),
-        visual: <ProjectPreview project="tournament" lang={lang} />,
-      },
-      {
-        href: "/projects/post_manager",
-        label: "Post Manager",
-        description: t("Jeden szkic na Facebooka i LinkedIn", "One draft for Facebook and LinkedIn", "Ein Entwurf für Facebook und LinkedIn"),
-        visual: <ProjectPreview project="post_manager" lang={lang} />,
-      },
-    ],
-    links: [
-      {
-        href: "/#automation",
-        label: navigation[lang].demo,
-        description: t("Automatyzacja codziennych zadań", "Automate everyday tasks", "Alltagsaufgaben automatisieren"),
-        icon: Play,
-      },
-      {
-        href: "/#team",
-        label: t("Nasz zespół", "Our team", "Unser Team"),
-        description: t("Kto odpowiada za kolejne etapy", "Meet the people behind the work", "Wer die Projekte umsetzt"),
-        icon: Users,
-      },
-    ],
+    services: <>
+      <div className={styles.groupLinks}>
+        {directory("/uslugi", t("Wszystkie usługi", "All services", "Alle Leistungen"))}
+        {serviceOrder.map(path => link(path, services.find(service => service.path === path)!.name, icons[path]))}
+      </div>
+      <div className={styles.groupLinks}>
+        <strong>{t("Rozwiązania", "Solutions", "Lösungen")}</strong>
+        {solutionList(lang).map(({ path, name, locale }) => link(path, name, undefined, locale))}
+      </div>
+      {tools}
+    </>,
+    guides: <>
+      <div className={styles.groupLinks}>
+        {directory("/poradniki", t("Wszystkie poradniki", "All guides", "Alle Ratgeber"))}
+        {link("/poradniki/automatyzacja-w-malej-firmie", t("Co automatyzować?", "What to automate first", "Was zuerst automatisieren?"), Workflow)}
+        {link("/poradniki/proof-of-concept-a-mvp", t("PoC, prototyp czy MVP?", "PoC, prototype or MVP?", "PoC, Prototyp oder MVP?"), Box)}
+        {link("/poradniki/zwrot-z-automatyzacji", t("Zwrot z automatyzacji", "Return on automation", "Rentabilität berechnen"), FileCheck2)}
+      </div>
+      <div className={styles.groupLinks}>
+        <strong>{t("Od strony technicznej", "Implementation", "Technische Umsetzung")}</strong>
+        {link("/poradniki/ocena-agenta-ai", t("Ocena agenta AI", "Evaluate an AI agent", "KI-Agenten testen"), Inbox)}
+        {link("/poradniki/synchronizacja-erp-crm", t("Synchronizacja ERP i CRM", "ERP and CRM sync", "ERP und CRM abgleichen"))}
+        {link("/poradniki/api-czy-robot", t("API czy robot?", "API or browser automation?", "API oder Browser?"))}
+        {link("/poradniki/kontrola-kodu-ai", t("Weryfikacja kodu AI", "AI code review", "KI-Code prüfen"))}
+        {link("/poradniki/harness-testowy", t("Harness testowy", "Test harness", "Test-Harness"))}
+      </div>
+      {tools}
+    </>,
   };
 }
 
-export default function MenuPanel({ panel, lang, open, onSelect }: {
-  panel: Panel;
-  lang: Locale;
-  open: boolean;
-  onSelect: () => void;
-}) {
-  const { overview, cards, links } = getContent(panel, lang);
-  const target = (href: string) => ({ href: localize(lang, href), onClick: onSelect, prefetch: false as const });
-
-  return (
-    <div id={`nav-${panel}`} hidden={!open} className={styles.panel}>
-      <div className={styles.cards}>
-        {cards.map(({ href, label, description, visual }) => (
-          <Link key={href} {...target(href)} className={styles.card}>
-            <span className={styles.title}>{label}</span>
-            <span className={styles.description}>{description}</span>
-            {open && <span aria-hidden="true" className={styles.visual}>{visual}</span>}
-          </Link>
-        ))}
-      </div>
-      <div className={styles.more}>
-        {overview.href ? (
-          <Link {...target(overview.href)} className={styles.overview}>
-            {overview.label}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        ) : (
-          <span className={styles.overview}>{overview.label}</span>
-        )}
-        {links.map(({ href, label, description, icon: Icon }) => (
-          <Link key={href} {...target(href)} className={styles.item}>
-            <span className={styles.icon}><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
-            <span>
-              <span className={styles.title}>{label}</span>
-              <span className={styles.description}>{description}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
+export type MenuPanels = ReturnType<typeof menuPanels>;

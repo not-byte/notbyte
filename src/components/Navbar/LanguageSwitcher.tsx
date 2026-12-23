@@ -25,17 +25,18 @@ export default function LanguageSwitcher({ pathname, variant }: Props) {
   const lang = useLocale();
   const currentPath = usePathname();
   const footer = variant === "footer";
+  const currentLabel = footer ? names[lang] : lang.toUpperCase();
 
   return (
     <DropdownDetails className="group relative">
       <summary
-        aria-label={`${navigation[lang].language} (${names[lang]})`}
+        aria-label={`${currentLabel} · ${navigation[lang].language}`}
         className={`flex min-w-11 cursor-pointer list-none items-center justify-center font-medium [&::-webkit-details-marker]:hidden ${footer
           ? "h-9 gap-2.5 bg-periwinkle-100 px-4 text-xs text-gray-500 hover:bg-periwinkle-200"
           : "h-11 gap-1 text-[13px] hover:text-royal dark:hover:text-coral"}`}
       >
         {footer && <Globe size={17} aria-hidden="true" />}
-        {footer ? names[lang] : lang.toUpperCase()}
+        {currentLabel}
         <ChevronDown size={footer ? 18 : 14} className="group-open:rotate-180" aria-hidden="true" />
       </summary>
       <ul className={`absolute z-10 w-36 border border-[var(--line)] bg-[var(--page-bg)] p-1 text-sm text-[color:var(--ink)] shadow-lg ${footer
