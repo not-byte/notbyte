@@ -1,9 +1,10 @@
 import { expect, it } from "@jest/globals";
-import { automationRoi } from "./automationRoi";
+import { estimateHref, presetFromName, scenarios, workload, type WorkflowKey } from "./data/roiScenarios";
+import { automationRoi, stressTest } from "./automationRoi";
 
 const batch = {
   cases: 600, before: 12, after: 1, rate: 80, setup: 5000,
-  fees: 300, exceptions: 20, minutes: 5, oversight: 5, cashShare: 50,
+  fees: 300, exceptions: 20, minutes: 5, oversight: 5, cashShare: 50, unitCost: 0,
 };
 
 it("separates released capacity from cash after exceptions and oversight", () => {
@@ -35,4 +36,53 @@ it("matches the spreadsheet's year-one cash balance and ROI, including a zero ca
     monthlyCash: -1500, breakEvenCases: null,
   });
   expect(automationRoi({ ...batch, setup: 0, fees: 0 })?.cashRoi).toBeNull();
+});
+
+it("subtracts usage fees from each case and limits the setup price to one year of cash flow", () => {
+  const input = { ...batch, unitCost: 1 };
+  const result = automationRoi(input)!;
+  expect(result).toMatchObject({ recurring: 900, monthlyCash: 2900, cashBalance: 29800, maxSetup: 34800 });
+  expect(automationRoi({ ...input, setup: result.maxSetup! })!.cashBalance).toBe(0);
+  expect(automationRoi({ ...input, unitCost: 7 })).toMatchObject({ maxSetup: null, breakEvenCases: null });
+  expect(automationRoi({ ...input, unitCost: -0.5 })).toBeNull();
+  expect(automationRoi({ ...input, unitCost: Infinity })).toBeNull();
+});
+
+it("keeps a smaller sample valid, caps exceptions and does not change the original", () => {
+  expect(stressTest(batch)).toMatchObject({ cases: 480, exceptions: 30, setup: batch.setup });
+  expect(stressTest({ ...batch, cases: 1, exceptions: 95 })).toMatchObject({ cases: 1, exceptions: 100 });
+  expect(batch).toMatchObject({ cases: 600, exceptions: 20 });
+});
+
+it("keeps all scenario links and year-one break-even points consistent with the service figures", () => {
+  expect(presetFromName("__proto__", "en")).toBeUndefined();
+  expect(presetFromName("invoice-unknown", "en")).toBeUndefined();
+  for (const path of Object.keys(scenarios) as WorkflowKey[]) {
+    for (const cautious of [true, false]) {
+      const input = workload(path, cautious);
+      const url = new URL(estimateHref("de", path, cautious), "https://notbyte.com");
+      expect(url.hash).toBe("#roi");
+      expect(presetFromName(url.searchParams.get("example"), "de")?.input).toEqual(input);
+      const threshold = automationRoi(input)!.breakEvenCases!;
+      expect(threshold).toBeGreaterThan(1);
+      expect(automationRoi({ ...input, cases: threshold })!.cashBalance).toBeGreaterThanOrEqual(-1e-8);
+      expect(automationRoi({ ...input, cases: threshold - 1 })!.cashBalance).toBeLessThan(0);
+    }
+  }
+});
+
+it("finds how much paid work must be removed each month and handles an unpaid team", () => {
+  const invoices = workload("/automatyzacja-obiegu-faktur");
+  const { requiredHours, hours } = automationRoi(invoices)!;
+  expect(requiredHours).toBeCloseTo(8.20833);
+  expect(automationRoi({ ...invoices, cashShare: requiredHours! * 100 / hours })!.cashBalance).toBeCloseTo(0);
+  expect(automationRoi({ ...batch, rate: 0 })).toMatchObject({ requiredHours: null, breakEvenCases: null });
+});
+
+it("finds the first non-loss-making volume even when released hours have zero cash value", () => {
+  const free = { ...batch, fees: 0, setup: 0, cashShare: 0 };
+  expect(automationRoi(free)).toMatchObject({ requiredHours: 0, breakEvenCases: 30, cashBalance: 0 });
+  expect(automationRoi({ ...free, cases: 29 })!.cashBalance).toBeLessThan(0);
+  expect(automationRoi({ ...free, rate: 0 })!.breakEvenCases).toBe(1);
+  expect(automationRoi({ ...free, unitCost: 0.01 })!.breakEvenCases).toBeNull();
 });

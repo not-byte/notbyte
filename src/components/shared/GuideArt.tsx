@@ -166,7 +166,28 @@ function Screen({ face, glass, orange, type }: Artwork & { type: "api" | "review
   );
 }
 
+function Invoice({ orange, glass, face }: Artwork) {
+  return (
+    <>
+      {[0, 1, 2].map(n => (
+        <g key={n} transform={`matrix(.96 -.23 0 1 ${76 + n * 27} ${48 + n * 8})`}>
+          <path d="M0 0h110l36 36v145H0z" fill={n === 2 ? face : glass} stroke={palette.violet[100]} strokeWidth="2" />
+          <path d="M110 0v36h36" fill={glass} stroke={palette.violet[100]} strokeWidth="2" />
+          {n === 2 && <>
+            <path d="M17 23h41m-41 12h72" stroke={palette.violet[100]} strokeWidth="5" />
+            <path d="M17 61h111M17 123h111" stroke={palette.violet[100]} />
+            {[78, 94, 110].map(y => <path key={y} d={`M17 ${y}h48m28 0h35`} stroke={palette.violet[100]} strokeWidth="4" />)}
+            <path d="M17 144h31m20 0h60" stroke={orange} strokeWidth="8" />
+          </>}
+        </g>
+      ))}
+      <Seal fill={orange} icon={Check} x={271} y={142} />
+    </>
+  );
+}
+
 const covers = {
+  "/poradniki/koszt-obslugi-faktury": Invoice,
   "/poradniki/zwrot-z-automatyzacji": Savings,
   "/poradniki/ocena-agenta-ai": Agent,
   "/poradniki/synchronizacja-erp-crm": Sync,

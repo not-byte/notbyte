@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, CircleAlert, Files, RotateCcw, UserRound } from "lucide-react";
 import type { Topic } from "@/lib/data/topics";
+import TimeExample from "./TimeExample";
 import styles from "./invoice.module.css";
 
 export default function InvoiceDecision({ lang }: { lang: Topic["lang"] }) {
@@ -68,6 +69,13 @@ export default function InvoiceDecision({ lang }: { lang: Topic["lang"] }) {
         {handled ? t("Powtórz próbę", "Try again") : actions[selected]}
         {handled ? <RotateCcw aria-hidden size={16} /> : <ArrowRight aria-hidden size={16} />}
       </button>
+      <TimeExample lang={lang} basis="/automatyzacja-obiegu-faktur" exception={step.hold}
+        alternative={selected === 1 ? 1 : undefined}
+        note={selected === 1
+          ? t("Porównujesz tylko oryginał. Drugi zapis nie trafia do płatności.", "Check the original once. The second copy stays out of the payment queue.")
+          : step.hold
+            ? t("Doliczamy sprawdzenie rozbieżności. Pomijamy czas czekania na odpowiedź.", "Includes time spent investigating the mismatch. Waiting for a reply is excluded.")
+            : t("System łączy fakturę z zamówieniem. Człowiek sprawdza kwotę i zatwierdza dokument.", "The system matches the purchase order. A person reviews the amount and approves the invoice.")} />
     </div>
   );
 }

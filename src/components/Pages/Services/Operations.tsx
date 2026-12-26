@@ -6,6 +6,7 @@ import {
   Sparkles, Truck,
 } from "lucide-react";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
+import TimeExample from "./TimeExample";
 import styles from "./operations.module.css";
 
 function InboxDemo({ lang }: { lang: Locale }) {
@@ -81,6 +82,9 @@ function InboxDemo({ lang }: { lang: Locale }) {
           {action}
         </button>}
       </div>
+      <TimeExample lang={lang} basis="/agenci-ai" alternative={rule ? 3 : undefined} note={rule
+        ? t("Reguła znajduje przesyłkę. Konsultant nadal pisze odpowiedź.", "The rule finds the parcel. The support rep still writes the reply.", "Die Regel findet die Sendung. Der Support schreibt noch selbst.")
+        : t("Agent wyszukuje termin i pisze szkic. Wliczamy czas na sprawdzenie danych i wysłanie odpowiedzi.", "The agent looks up the date and drafts the reply. The time includes checking the source and sending it.", "Der Agent findet den Termin und schreibt den Entwurf. Prüfung und Versand sind eingerechnet.")} />
     </>
   );
 }
@@ -172,6 +176,11 @@ function ReportDemo({ lang }: { lang: Locale }) {
           </ol>
         </div>
       )}
+      <TimeExample lang={lang} basis="/automatyzacja-procesow" manual={!automatic} exception={missing} note={!automatic
+        ? t("Cały raport przygotowujesz ręcznie.", "You assemble the entire report yourself.", "Sie erstellen den ganzen Bericht von Hand.")
+        : missing
+          ? t("Doliczamy czas na odzyskanie brakującego pliku i ponowną kontrolę.", "This includes chasing the missing file and checking the totals again.", "Fehlende Datei anfordern und Summen erneut prüfen ist eingerechnet.")
+          : t("Zespół sprawdza tylko sumy i nietypowe pozycje.", "Staff check the totals and unusual entries.", "Das Team prüft die Summen und auffällige Einträge.")} />
     </>
   );
 }
@@ -228,12 +237,17 @@ function OrderDemo({ lang }: { lang: Locale }) {
           t("Gotowe do zapisu", "Ready to save", "Bereit zum Speichern")}</span>
         <button type="button" onClick={() => setState(next[state])}>{actions[state]}</button>
       </div>
+      <TimeExample lang={lang} basis={{ before: 6, after: missing ? 5 : state === "repeat" ? 0 : 1 }} note={missing
+        ? t("Doliczamy wyjaśnienie brakującego numeru.", "The missing reference still needs a follow-up.", "Die fehlende Nummer erfordert eine Rückfrage.")
+        : state === "repeat"
+          ? t("To samo ID blokuje drugi zapis bez kolejnej kontroli.", "The same ID blocks a second entry without another manual check.", "Die gleiche ID verhindert einen zweiten Eintrag ohne erneute Kontrolle.")
+          : t("Odpada przepisywanie danych. Zostaje sprawdzenie zlecenia.", "The fields are filled in. You only check the order.", "Die Angaben sind ausgefüllt. Sie prüfen nur den Auftrag.")} />
     </>
   );
 }
 
 export function Operations({ lang, ai }: { lang: Locale; ai: boolean }) {
-  const [report, setReport] = useState(lang === "de");
+  const [report, setReport] = useState(true);
   const t = textFor.bind(null, lang);
   return (
     <div className={styles.panel}>

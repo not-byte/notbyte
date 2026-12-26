@@ -11,6 +11,7 @@ const status = () => screen.getByRole("status").textContent;
 
 it("registers an order once, with and without a missing reference", () => {
   render(<ServiceProof lang="en" path="/automatyzacja-procesow" />);
+  click("Order");
   expect(status()).toBe("Sent for human review");
   click("Add reference");
   click("Add to register");
@@ -134,4 +135,15 @@ it("shows role-specific application data next to the original spreadsheet", () =
   expect(screen.getByText("Restricted")).toBeTruthy();
   click("Finance");
   expect(screen.getByText("3 h × 80 PLN = 240 PLN")).toBeTruthy();
+});
+
+it("makes the difference between routine email and exception handling visible", () => {
+  render(<Scenario kind="mail" lang="en" />);
+  expect(screen.getByText("10 min · unchanged")).toBeTruthy();
+  click("2. Reply");
+  expect(screen.getByText("2 min", { exact: false })).toBeTruthy();
+  click("3. Duplicate");
+  expect(screen.getByText("No extra work")).toBeTruthy();
+  click("4. New thread");
+  expect(screen.getByText("10 min · unchanged")).toBeTruthy();
 });

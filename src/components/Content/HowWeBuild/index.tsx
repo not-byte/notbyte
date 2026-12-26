@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, UserRound } from "lucide-react";
 import { logoPath } from "@/lib/constants/brand";
-import { delivery, getDeliveryRoles } from "@/lib/data/delivery";
+import { getDeliveryRoles } from "@/lib/data/delivery";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 import { profiles } from "@/lib/data/profile/profileData";
 import TeamMember from "@/components/shared/TeamMember";
@@ -30,15 +30,15 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "We suggest what to automate and where to keep a human check. You get a scope, price and timeline to approve.",
         "Wir schlagen vor, was die Software übernimmt und wo Ihr Team entscheidet. Sie erhalten ein Angebot mit Umfang, Preis und Zeitplan.",
       ),
-      exampleClient: t(
-        "„Przepisujemy wyniki do relacji. Czasem mylą nam się drużyny.”",
-        "“We copy scores into match reports. Sometimes we mix up the teams.”",
-        "„Wir übertragen Spielergebnisse in Berichte. Manchmal verwechseln wir die Teams.“",
+      question: t(
+        "Co przygotować na pierwszą rozmowę?",
+        "What do you need for the first call?",
+        "Was brauchen Sie für das erste Gespräch?",
       ),
-      exampleStudio: t(
-        "Proponujemy porównać obie liczby z protokołem. O publikacji nadal decyduje redaktor.",
-        "We suggest checking both scores against the official record. The editor still decides when to publish.",
-        "Wir schlagen vor, beide Punktzahlen mit dem Spielbericht abzugleichen. Die Freigabe bleibt bei der Redaktion.",
+      answer: t(
+        "Wystarczy przykład z ostatniego tygodnia, bez danych klientów. Pokaż, gdzie praca się zatrzymuje i jak często to się zdarza.",
+        "Bring one example from last week with customer details removed. Show us where work gets stuck and how often that happens.",
+        "Ein Fall aus der letzten Woche ohne Kundendaten genügt. Zeigen Sie uns, wo es hakt und wie oft das vorkommt.",
       ),
     },
     {
@@ -59,15 +59,15 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "We build the automation and connect it to your tools. After each change, we test it again with your team.",
         "Wir entwickeln die Automatisierung und binden Ihre Tools an. Nach jeder Anpassung testen wir gemeinsam mit Ihrem Team.",
       ),
-      exampleClient: t(
-        "„Zmieniłem wynik gości, a aplikacja nadal pozwala zatwierdzić wpis.”",
-        "“I changed the away score and the app still lets me approve the post.”",
-        "„Ich habe die Gastpunkte geändert und kann den Beitrag trotzdem freigeben.“",
+      question: t(
+        "Co, jeśli po pierwszej próbie chcemy coś zmienić?",
+        "What if we want changes after trying it?",
+        "Was passiert mit Änderungswünschen nach dem Test?",
       ),
-      exampleStudio: t(
-        "Dodajemy brakującą kontrolę. Redaktor sprawdza ponownie błędny wpis i poprawną relację.",
-        "We add the missing check. The editor tries both the incorrect post and a correct one again.",
-        "Wir ergänzen die fehlende Prüfung. Die Redaktion testet einen fehlerhaften und einen korrekten Beitrag erneut.",
+      answer: t(
+        "Sprawdzamy ten sam przypadek po poprawce. Jeśli trzeba rozszerzyć zakres, podajemy koszt i nowy termin przed rozpoczęciem dodatkowych prac.",
+        "We retest the same case with you. If the change falls outside the agreed scope, we check the extra cost and date with you first.",
+        "Wir prüfen denselben Fall gemeinsam noch einmal. Geht die Änderung über das Angebot hinaus, klären wir vorab Aufpreis und Termin.",
       ),
     },
     {
@@ -88,15 +88,15 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "We roll out the automation and measure time saved with your team. We fix issues and update the rules as your business changes.",
         "Wir führen die Lösung ein und messen gemeinsam die Zeitersparnis. Danach beheben wir Fehler und passen die Regeln an neue Abläufe an.",
       ),
-      exampleClient: t(
-        "„Oficjalny wynik przyszedł później. Aplikacja zablokowała poprawną relację.”",
-        "“The official score arrived late. The app blocked a correct post.”",
-        "„Das offizielle Ergebnis kam später. Die App hat einen korrekten Beitrag blockiert.“",
+      question: t(
+        "Kto pomoże nam po wdrożeniu?",
+        "Who can we turn to after launch?",
+        "Wer hilft uns nach dem Start?",
       ),
-      exampleStudio: t(
-        "Zmieniamy regułę, by aplikacja czekała na wynik. Po kolejnej próbie redaktor daje zielone światło całemu zespołowi.",
-        "We make the app wait for the score. After another trial, the editor approves the rollout to the team.",
-        "Die App wartet jetzt auf das Ergebnis. Nach einem weiteren Test gibt die Redaktion die Funktion für das Team frei.",
+      answer: t(
+        "Dostajesz kontakt do osoby, która zna projekt. Przed startem uzgadniamy, kto zajmie się zgłoszeniami i ile kosztuje stała opieka.",
+        "We give you a contact who knows the project. Before launch, we agree who will handle issues and what ongoing support would cost.",
+        "Sie bekommen eine Ansprechperson, die das Projekt kennt. Vor dem Start klären wir, wer sich um Störungen kümmert und was die laufende Betreuung kostet.",
       ),
     },
   ] as const;
@@ -130,7 +130,7 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
           </label>
           <label>
             <input type="radio" name="build-view" value="example" className="sr-only" />
-            <span>{t("Przykład z turnieju", "Tournament example", "Turnierbeispiel")}</span>
+            <span>{t("Wasze pytania", "Your questions", "Ihre Fragen")}</span>
           </label>
         </fieldset>
         <p className={styles.intro}>
@@ -141,7 +141,7 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
           )}
         </p>
         <ul className={styles.steps}>
-          {responsibilities.map(({ id, slug, title, client, studio, exampleClient, exampleStudio }) => {
+          {responsibilities.map(({ id, slug, title, client, studio, question, answer }) => {
             const person = profiles.find(({ stage }) => stage === id);
             return (
               <li key={id} id={`team-${id}`}>
@@ -156,7 +156,7 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
                   </h3>
                   <div className={styles.copy}>
                     {exchange(client, studio, styles.process)}
-                    {exchange(exampleClient, exampleStudio, styles.example)}
+                    {exchange(question, answer, styles.example)}
                   </div>
                 </Link>
                 {person && <TeamMember lang={lang} person={person} role={roles[id]} />}
@@ -167,15 +167,11 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         <div className={styles.action}>
           <div className={`flex flex-wrap items-center justify-center gap-x-7 gap-y-2 ${styles.process}`}>
             <Link href={localize(lang, "/how-we-build")} className={styles.explore}>
-              {t(
-                `Zobacz ${delivery.length} etapów pracy nad funkcją`,
-                `See all ${delivery.length} steps of feature development`,
-                `In ${delivery.length} Schritten zur neuen Funktion`,
-              )} <ArrowUpRight size={16} aria-hidden="true" />
+              {t("Zobacz, jak pracujemy", "See how we work", "So arbeiten wir")} <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <Link className={`${styles.explore} ${styles.example}`} href={localize(lang, "/#match-recap")}>
-            {t("Wypróbuj sprawdzanie wyników", "Try the score check", "Ergebnisprüfung ausprobieren")} <ArrowUpRight size={16} aria-hidden="true" />
+          <Link className={`${styles.explore} ${styles.example}`} href={localize(lang, "/uslugi")}>
+            {t("Sprawdź zakres i ceny usług", "See what’s included and what it costs", "Leistungen und Preise ansehen")} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

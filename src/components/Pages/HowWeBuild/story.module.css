@@ -28,7 +28,6 @@
 .nav a,
 .eyebrow,
 .hint,
-.score,
 .links,
 .links a,
 .summary {
@@ -89,8 +88,7 @@
 }
 
 .nav ol span,
-.eyebrow,
-.score span {
+.eyebrow {
   font: 11px/1.5 ui-monospace, monospace;
   letter-spacing: 0.075em;
 }
@@ -156,20 +154,13 @@
 
 .chapter {
   scroll-margin-top: calc(var(--navigation) + var(--above-copy));
-}
-
-.beat {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: max(300px, var(--reading-area) * 0.62);
+  min-height: max(340px, var(--reading-area) * 0.85);
   padding-block: clamp(32px, 5svh, 76px);
   text-wrap: pretty;
-}
-
-.beat:first-child {
-  min-height: max(340px, var(--reading-area) * 0.85);
 }
 
 .eyebrow {
@@ -186,9 +177,9 @@
   height: 7px;
 }
 
-.beat h1,
-.beat h2,
-.beat h3,
+.chapter h1,
+.chapter h2,
+.chapter h3,
 .summary h2 {
   font-weight: 450;
   letter-spacing: -0.052em;
@@ -197,16 +188,11 @@
   text-wrap: balance;
 }
 
-.beat h3,
+.chapter h3,
 .summary h2 {
   font-size: clamp(1.7rem, 2.45vw, 2.6rem);
   letter-spacing: -0.038em;
   line-height: 1.14;
-}
-
-.beat h1 span,
-.beat h2 span {
-  color: var(--color-coral-500);
 }
 
 .body {
@@ -217,9 +203,14 @@
   max-width: 46ch;
 }
 
-.beat > a,
-.score {
+.decision {
+  max-width: 46ch;
   margin-top: 24px;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--accent);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .hint {
@@ -230,23 +221,6 @@
 
 .hint svg {
   color: var(--accent);
-}
-
-.score {
-  gap: 14px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.score strong {
-  font: 500 clamp(22px, 2.1vw, 34px)/1.15 ui-monospace, monospace;
-  letter-spacing: -0.06em;
-}
-
-.score span {
-  color: var(--accent);
-  text-transform: uppercase;
 }
 
 .handoff {
@@ -312,8 +286,7 @@
     display: none;
   }
 
-  .beat,
-  .beat:first-child {
+  .chapter {
     min-height: var(--reading-area);
     padding-block: clamp(20px, 4.5svh, 36px);
   }
@@ -326,8 +299,8 @@
     margin-top: 14px;
   }
 
-  .beat h1,
-  .beat h2 {
+  .chapter h1,
+  .chapter h2 {
     font-size: clamp(2rem, 7.6vw, 3.2rem);
   }
 
@@ -368,11 +341,6 @@
   .back {
     min-width: 32px;
   }
-
-  .score {
-    gap: 10px;
-    font-size: 13px;
-  }
 }
 
 @media (max-height: 540px) {
@@ -388,8 +356,8 @@
     height: 12px;
   }
 
-  .beat h1,
-  .beat h2 {
+  .chapter h1,
+  .chapter h2 {
     font-size: 30px;
   }
 }
@@ -397,7 +365,7 @@
 /* Reserve the first cell for Back so every stage stays reachable after rotation. */
 @media (max-width: 540px) {
   .story {
-    --navigation: 80px;
+    --navigation: 88px;
   }
 
   .nav {
@@ -407,7 +375,7 @@
 
   .nav ol {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .nav ol li:first-child {
@@ -420,11 +388,15 @@
   }
 
   .nav ol a {
-    padding-inline: 0;
+    padding-inline: 4px;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.15;
   }
 
   .nav a[aria-current] {
-    text-underline-offset: 5px;
+    text-underline-offset: 3px;
   }
 
   .back {
@@ -432,7 +404,7 @@
     top: 0;
     left: 0;
     z-index: 1;
-    width: 25%;
+    width: calc(100% / 3);
   }
 }
 
@@ -457,11 +429,6 @@
   .walkthrough {
     grid-template-columns: minmax(0, 47fr) minmax(0, 50fr);
   }
-
-  .score {
-    gap: 8px;
-    font-size: 13px;
-  }
 }
 
 @media (scripting: none) {
@@ -485,8 +452,7 @@
     padding-bottom: 32px;
   }
 
-  .beat,
-  .beat:first-child {
+  .chapter {
     min-height: 0;
     padding-block: 24px;
   }

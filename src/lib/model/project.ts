@@ -1,7 +1,7 @@
 import type { Collaborator } from "./profile";
 
 export interface SmallProject {
-  id: "tournament" | "post_manager";
+  id: "tournament" | "eureka" | "post_manager";
   title: string;
   summary: string;
   kind: string;

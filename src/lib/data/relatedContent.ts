@@ -48,7 +48,11 @@ const related: Record<"pl" | "en", Record<string, Destination[]>> = {
       { path: "/poradniki/ile-kosztuje-agent-ai", label: "Koszt agenta AI" },
       { path: "/integracja-crm-z-erp", label: "Integracja CRM z ERP" },
     ],
+    "/poradniki/koszt-obslugi-faktury": [
+      { path: "/automatyzacja-obiegu-faktur", label: "Automatyzacja obiegu faktur" },
+    ],
     "/automatyzacja-obiegu-faktur": [
+      { path: "/poradniki/koszt-obslugi-faktury", label: "Ile kosztuje obsługa jednej faktury?" },
       { path: "/automatyzacja-procesow", label: "Automatyzacja procesu" },
       { path: "/integracje-systemow", label: "Integracja systemów i API" },
       { path: "/kalkulator-roi-automatyzacji", label: "Kalkulator ROI automatyzacji" },
@@ -59,6 +63,7 @@ const related: Record<"pl" | "en", Record<string, Destination[]>> = {
       { path: "/tworzenie-aplikacji", label: "Oprogramowanie na zamówienie" },
     ],
     "/poradniki/ile-kosztuje-strona-internetowa": [
+      { path: "/projects/eureka", label: "Zobacz stronę Eureki" },
       { path: "/tworzenie-stron", label: "Strony internetowe w Zabrzu" },
       { path: "/integracje-systemow", label: "Integracja systemów i API" },
     ],
@@ -130,7 +135,11 @@ const related: Record<"pl" | "en", Record<string, Destination[]>> = {
       { path: "/integracja-crm-z-erp", label: "CRM and ERP integration" },
       { path: "/automatyzacja-procesow", label: "Workflow automation services" },
     ],
+    "/poradniki/koszt-obslugi-faktury": [
+      { path: "/automatyzacja-obiegu-faktur", label: "Invoice processing automation" },
+    ],
     "/automatyzacja-obiegu-faktur": [
+      { path: "/poradniki/koszt-obslugi-faktury", label: "Cost per invoice" },
       { path: "/automatyzacja-procesow", label: "Workflow automation services" },
       { path: "/integracje-systemow", label: "API integration services" },
       { path: "/kalkulator-roi-automatyzacji", label: "Automation ROI calculator" },
@@ -141,6 +150,7 @@ const related: Record<"pl" | "en", Record<string, Destination[]>> = {
       { path: "/tworzenie-aplikacji", label: "Custom software development" },
     ],
     "/poradniki/ile-kosztuje-strona-internetowa": [
+      { path: "/projects/eureka", label: "See the Eureka website" },
       { path: "/tworzenie-stron", label: "Web design in Poland" },
       { path: "/integracje-systemow", label: "API integration services" },
     ],

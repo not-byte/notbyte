@@ -2,6 +2,9 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { Byline } from "@/components/Pages/Byline";
 import { Workbook } from "@/components/Pages/Workbook";
 import { ComparisonTable } from "@/components/Pages/ComparisonTable";
+import { ResearchNote } from "@/components/Pages/ResearchNote";
+import { estimateHref, reportExampleHref } from "@/lib/data/roiScenarios";
+import { roiPath } from "@/lib/data/servicePricing";
 import GuideWorksheet from "@/components/Pages/GuideWorksheet";
 import { isLocale, localize, textFor, type Locale } from "@/lib/i18n";
 import Link from "next/link";
@@ -61,6 +64,8 @@ export default async function GuidePage(props: Props) {
   const related = getServices(lang).filter(item => guide.services.includes(item.path));
   const website = guide.path === "/poradniki/ile-kosztuje-strona-internetowa";
   const automation = guide.path === "/poradniki/automatyzacja-w-malej-firmie";
+  const invoice = guide.path === "/poradniki/koszt-obslugi-faktury";
+  const roi = guide.path === "/poradniki/zwrot-z-automatyzacji";
   return (
     <main id="main" className={styles.content}>
       <article>
@@ -89,8 +94,10 @@ export default async function GuidePage(props: Props) {
               {guide.sections.map(({ heading }, i) => <li key={heading}>
                 <a href={`#part-${i + 1}`}><span aria-hidden>0{i + 1}</span>{heading}</a>
               </li>)}
+              {website && <li><a href="#quotes">{t("Porównaj wyceny", "Compare quotes", "Angebote vergleichen")}</a></li>}
               {guide.comparison && <li><a href="#comparison">{guide.comparison.caption}</a></li>}
-              {automation && <li><a href="#roi">{t("Kalkulator ROI", "ROI calculator", "ROI-Rechner")}</a></li>}
+              <li><a href="#evidence">{t("Co pokazują dane?", "What the data shows", "Was zeigen die Daten?")}</a></li>
+              {(automation || invoice || roi) && <li><a href="#roi">{t("Kalkulator ROI", "ROI calculator", "ROI-Rechner")}</a></li>}
               <li><a href="#checklist">{t("Lista kontrolna", "Checklist", "Checkliste")}</a></li>
             </ol>
           </nav>
@@ -103,8 +110,8 @@ export default async function GuidePage(props: Props) {
                   {subtitle && <h3>{subtitle}</h3>}
                   {paragraphs.map(text => <p key={text}>{text}</p>)}
                 </div>
-                {lang !== "de" && (website || automation) && index === (website ? 2 : 1) && (
-                  <div className={styles.worksheet}><GuideWorksheet website={website} lang={lang} /></div>
+                {website && index === 2 && (
+                  <div className={styles.worksheet}><GuideWorksheet lang={lang} /></div>
                 )}
               </section>
             ))}
@@ -113,19 +120,32 @@ export default async function GuidePage(props: Props) {
         {guide.comparison && <div className={`site-frame ${styles.comparison}`} id="comparison">
           <ComparisonTable {...guide.comparison} />
         </div>}
-        {automation && (
+        <ResearchNote lang={lang} path={guide.path} />
+        {(automation || invoice || roi) && (
           <section id="roi" className={`site-frame border-t border-[var(--line)] ${styles.row}`}>
             <div>
               <h2>{textFor(lang, "Kalkulator ROI automatyzacji", "Automation ROI calculator", "ROI-Rechner für Automatisierung")}</h2>
               <Workbook lang={lang} />
             </div>
-            {lang === "de" ? <AutomationCalculator lang={lang} /> : (
+            {lang === "de" && automation ? <AutomationCalculator lang={lang} /> : (
               <div>
-                <p className={styles.prose}>{lang === "pl"
-                  ? "Policz godziny odzyskane po uwzględnieniu kontroli. Porównaj ich wartość z realnym spadkiem wydatków przy dwóch wariantach wdrożenia."
-                  : "Allow for review time and exceptions. Compare the value of the hours you free up with actual cash savings in two scenarios."}</p>
-                <Link className={styles.link} href={localize(lang, "/kalkulator-roi-automatyzacji")}>
-                  {lang === "pl" ? "Oblicz zwrot z automatyzacji" : "Calculate automation ROI"} <ArrowUpRight size={17} aria-hidden />
+                <p className={styles.prose}>{invoice ? t(
+                  "Wczytaj powyższy przykład. Wstaw stawkę swojego zespołu i rzeczywisty koszt odczytu dokumentu. Jeśli rozliczasz strony, pomnóż cenę strony przez średnią liczbę stron faktury.",
+                  "Load the same 300 invoices and enter your hourly cost. For per-page OCR, multiply the page price by the average pages per invoice to get the usage fee.",
+                  "Laden Sie das Beispiel mit 300 Rechnungen. Für OCR nach Seiten multiplizieren Sie den Seitenpreis mit der durchschnittlichen Seitenzahl je Rechnung."
+                ) : roi ? t(
+                  "Sprawdź ten sam przykład po roku i po dwóch latach. Zmień liczbę raportów z 20 na 10 albo zmniejsz udział godzin, za które przestajesz płacić.",
+                  "Check the same example after one and two years. Try 10 reports instead of 20 or reduce the share of hours that cut your bills.",
+                  "Prüfen Sie das Beispiel nach einem und zwei Jahren. Testen Sie 10 statt 20 Berichte oder senken Sie den Anteil der Stunden, die Ausgaben reduzieren."
+                ) : t(
+                  "Uwzględnij czas kontroli i wyjątków. Porównaj wartość odzyskanych godzin ze zmianą rzeczywistych wydatków przy dwóch wariantach wdrożenia.",
+                  "Allow for review time and exceptions. Compare the value of the hours you free up with actual cash savings in two scenarios.",
+                  "Berücksichtigen Sie Prüfungen und Ausnahmen. Vergleichen Sie den Zeitwert und die tatsächlichen Einsparungen in zwei Varianten."
+                )}</p>
+                <Link className={styles.link} href={invoice ? estimateHref(lang, "/automatyzacja-obiegu-faktur") : roi ? reportExampleHref(lang) : localize(lang, roiPath(lang))}>
+                  {invoice ? t("Przelicz 300 faktur", "Recalculate 300 invoices", "300 Rechnungen nachrechnen")
+                    : roi ? t("Przelicz 20 raportów", "Recalculate 20 reports", "20 Berichte nachrechnen")
+                    : t("Oblicz zwrot z automatyzacji", "Calculate automation ROI", "ROI berechnen")} <ArrowUpRight size={17} aria-hidden />
                 </Link>
               </div>
             )}

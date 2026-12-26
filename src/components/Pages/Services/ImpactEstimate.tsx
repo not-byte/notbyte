@@ -3,60 +3,74 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { automationRoi } from "@/lib/automationRoi";
+import { estimateHref, workload, type WorkflowKey } from "@/lib/data/roiScenarios";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import styles from "./offer.module.css";
 
-type Props = {
-  lang: Locale;
-  volumeLabel: string;
-  volume: number;
-  minutes: number;
-  href: string;
-};
+type Props = { lang: Locale; volumeLabel: string; path: WorkflowKey };
 
-export default function ImpactEstimate({ lang, volumeLabel, volume, minutes, href }: Props) {
+export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
   const t = textFor.bind(null, lang);
-  const fields = [volumeLabel, t("Minuty zyskane na zadaniu", "Minutes saved per item", "Minuten je Vorgang gespart"), t("Koszt godziny w PLN", "Hourly cost in PLN", "Stundensatz in PLN")];
-  const [values, setValues] = useState([String(volume), String(minutes), "80"]);
-  const [count, saved, rate] = values.map(value => Number(value.replace(",", ".")));
-  const limits = [1000000, 1440, 100000];
-  const invalid = values.map((value, i) => !(i ? /^\d+([.,]\d{1,2})?$/ : /^\d+$/).test(value) || Number(value.replace(",", ".")) > limits[i]);
-  const valid = !invalid.some(Boolean);
-  const format = (number: number, precision = 1) => number.toLocaleString(regionalLocale[lang], { maximumFractionDigits: precision });
-  const hours = count * saved / 60;
-  const period = (months: number) => valid ? format(hours * months, 2) + " h" : "—";
-  const month = t("Miesięcznie", "Per month", "Pro Monat");
-  const summary = valid
-    ? volumeLabel + " · " + format(count) + " × " + format(saved, 2) + " min ≈ " + period(1)
-    : "";
+  const [cautious, change] = useState(false);
+  const input = workload(path, cautious);
+  const { cases, before, after, rate, setup, exceptions, minutes, oversight, cashShare, unitCost, fees } = input;
+  const { hours, recurring, monthlyCash, cashBalance } = automationRoi(input)!;
+  const format = (n: number) => n.toLocaleString(regionalLocale[lang], { maximumFractionDigits: 2 });
+  const price = (n: number) => format(n) + " PLN";
+  const duration = (n: number) => format(n) + " h";
+  const manual = cases * before / 60;
+  const work = cases * after / 60;
+  const flagged = cases * exceptions / 100;
+  const extra = flagged * minutes / 60;
+  const saved = t("Odzyskany czas", "Time back", "Zeitgewinn");
+  const cash = t("Bilans miesiąca", "Monthly cash", "Monatsbilanz");
+  const year = t("Bilans roku 1", "Year one", "Erstes Jahr");
+  const summary = [
+    t("Symulacja", "Example", "Beispiel"), volumeLabel + " · " + format(cases),
+    saved + " " + duration(hours), cash + " " + price(monthlyCash), year + " " + price(cashBalance),
+  ].join(" · ");
+  const bar = (label: string, value: number, highlight = false) => (
+    <div className={styles.duration}>
+      <dt>{label}</dt><dd>{duration(value)}</dd>
+      <dd aria-hidden="true"><i data-after={highlight} style={{ width: value / Math.max(manual, work + extra + oversight) * 100 + "%" }} /></dd>
+    </div>
+  );
   return (
     <div className={styles.calc} data-quote-summary={summary}>
-      <div className={styles.controls}>
-        {fields.map((label, i) => <label key={label}>
-          {label}
-          <input type="text" inputMode={i ? "decimal" : "numeric"} value={values[i]} maxLength={10}
-            aria-invalid={invalid[i]} aria-describedby={invalid[i] ? "time-warning" : undefined}
-            onChange={event => setValues(values.map((value, j) => i === j ? event.target.value : value))} />
-        </label>)}
+      <div className={styles.choices} role="group" aria-label={t("Porównaj przykładowe miesiące", "Compare sample months", "Beispielmonate vergleichen")}>
+        <button type="button" aria-pressed={!cautious} onClick={() => change(false)}>{t("Przykładowy miesiąc", "Sample month", "Beispielmonat")}</button>
+        <button type="button" aria-pressed={cautious} onClick={() => change(true)}>{t("Mniej spraw, więcej wyjątków", "Fewer cases, more exceptions", "Weniger Fälle, mehr Ausnahmen")}</button>
       </div>
-      {!valid && <p id="time-warning" className={styles.warning}>
-        {t("Wpisz wartość od 0 do ", "Enter a value between 0 and ", "Wert zwischen 0 und ")}
-        {format(limits[invalid.indexOf(true)])}{lang === "de" && " eingeben"}.
-        {" "}{invalid[0] ? t("Podaj liczbę całkowitą.", "Use a whole number.", "Nur ganze Zahlen.") : t("Maksymalnie dwa miejsca po przecinku.", "Use up to two decimal places.", "Maximal zwei Nachkommastellen.")}
-      </p>}
       <div role="status" aria-atomic="true">
-        <dl className={styles.result}>
-          {[month, t("Kwartalnie", "Per quarter", "Pro Quartal"), t("Rocznie", "Per year", "Pro Jahr")].map((label, i) =>
-            <div key={label}><dt>{label}</dt><dd>{period([1, 3, 12][i])}</dd></div>)}
+        <p className={styles.value}>{volumeLabel} <strong>{format(cases)}</strong></p>
+        <dl className={styles.durations}>
+          {bar(t("Ręcznie", "Manual work", "Manuell"), manual)}
+          {bar(t("Po wdrożeniu", "With automation", "Mit Automatisierung"), work + extra + oversight, true)}
         </dl>
-        <p className={styles.value}>{t("Wartość czasu w miesiącu", "Monthly value of that time", "Monatlicher Zeitwert")} <strong>{valid ? format(hours * rate, 2) + " PLN" : "—"}</strong></p>
+        <p className={styles.details}>
+          {format(flagged)} {t("spraw wymaga dodatkowej pracy", "cases need extra work", "Fälle mit Mehraufwand")} ({format(exceptions)}%).{" "}
+          {duration(work)} {t("na rutynowe kroki", "on routine steps", "für Routineaufgaben")} + {duration(extra)} {t("na wyjątki", "on exceptions", "für Ausnahmen")} + {duration(oversight)} {t("nadzoru", "for oversight", "für Kontrolle")}.
+        </p>
+        <dl className={styles.result}>
+          <div><dt>{saved}</dt><dd>{duration(hours)}</dd></div>
+          <div><dt>{cash}</dt><dd>{price(monthlyCash)}</dd></div>
+          <div><dt>{year}</dt><dd>{price(cashBalance)}</dd></div>
+        </dl>
       </div>
       <p className={styles.note}>{t(
-        "Zmień dane przykładowe. Odejmij czas na sprawdzanie i poprawki. Kwota pokazuje wartość czasu, a wydatki firmy mogą pozostać bez zmian.",
-        "Replace the sample figures. Allow for checks and corrections in the minutes saved. Your actual spending may stay the same.",
-        "Ersetzen Sie die Beispielwerte. Ziehen Sie die Zeit für Prüfungen und Korrekturen ab. Die tatsächlichen Ausgaben können gleich bleiben.",
+        "Symulacja zakłada, że połowa odzyskanych godzin obniża wydatki, np. na nadgodziny. Bez takiej zmiany zostają wolne godziny i koszt obsługi.",
+        "This example assumes half the time saved cuts bills such as overtime. If spending stays the same, you gain time and still pay the running costs.",
+        "Hier senkt die Hälfte der gesparten Zeit die Ausgaben, etwa für Überstunden. Bei gleichen Personalkosten gewinnen Sie Zeit und zahlen die Betriebskosten."
       )}</p>
-      <Link prefetch={false} href={href} className={styles.more}>{t("Uwzględnij koszty w kalkulatorze ROI", "Include costs in the ROI calculator", "Kosten im ROI-Rechner berücksichtigen")} <ArrowUpRight size={16} aria-hidden /></Link>
+      <details className={styles.assumptions}>
+        <summary>{t("Skąd te liczby?", "How we worked this out", "So rechnen wir")}</summary>
+        <p>{t("Na sprawę", "Per case", "Je Vorgang")} · {format(before)} → {format(after)} min. {t("Dodatkowo na wyjątek", "Extra per exception", "Zusätzlich je Ausnahme")} · {format(minutes)} min.</p>
+        <p>{t("Wartość czasu", "Value of time", "Zeitwert")} · {duration(hours)} × {price(rate)}/h = {price(hours * rate)}. {cash} · {cashShare}% × {price(hours * rate)} − {price(recurring)}.</p>
+        <p>{t("Koszty miesięczne", "Running costs", "Betriebskosten")} · {price(fees)} + {format(cases)} × {price(unitCost)}. {year} · 12 × {price(monthlyCash)} − {price(setup)} {t("za wdrożenie", "for setup", "für die Einrichtung")}.</p>
+        <p>{t("Kwoty netto. Przykład obliczeniowy, bez danych klientów.", "Figures exclude VAT. A worked example using fictional data.", "Nettobeträge. Rechenbeispiel mit fiktiven Daten.")}</p>
+      </details>
+      <Link prefetch={false} href={estimateHref(lang, path, cautious)} className={styles.more}>{t("Zmień te założenia w kalkulatorze ROI", "Adjust these figures in the ROI calculator", "Werte im ROI-Rechner anpassen")} <ArrowUpRight size={16} aria-hidden /></Link>
     </div>
   );
 }

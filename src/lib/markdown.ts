@@ -1,3 +1,5 @@
+import { guideDirectory, guideTools } from "./data/guideDirectory";
+import { evidenceFor } from "./data/guideEvidence";
 import { getExamples } from "@/components/Content/Automation/examples";
 import { getDelivery } from "./data/delivery";
 import { demoNotes } from "./data/demoNotes";
@@ -7,6 +9,8 @@ import { relatedContent } from "./data/relatedContent";
 import { orderMap } from "./data/orderMap";
 import { roiMethod } from "./data/roiMethod";
 import { isSolution, money, offerScope, projectOptions, roiPath, startingPrice, type OfferKey } from "./data/servicePricing";
+import { automationRoi } from "./automationRoi";
+import { estimateHref, reportExampleHref, workload } from "./data/roiScenarios";
 import { sampleChange } from "./data/offerExamples";
 import { company, getIntro, origin } from "./data/site";
 import { localize, textFor } from "./i18n";
@@ -22,7 +26,8 @@ export function asMarkdown(entry: PublicPage) {
   const { lang, pathname, page: { path, title, description } } = entry;
   const t = textFor.bind(null, lang);
   const canonical = origin + pathname;
-  const link = (label: string, href: string) => `[${label}](${origin}${localize(lang, href)})`;
+  const direct = (label: string, url: string) => `[${label}](${origin}${url})`;
+  const link = (label: string, href: string) => direct(label, localize(lang, href));
   const priceLabel = (key: OfferKey) => (key === "/mvp-prototypy" ? t("Prototyp ", "Prototype ", "Prototyp ") : "") +
     startingPrice(lang, key) + " " + t("netto, jednorazowo", "excluding VAT, one-off", "netto, einmalig");
   const sections: string[] = [];
@@ -37,8 +42,21 @@ export function asMarkdown(entry: PublicPage) {
       }
     } else {
       const sample = sampleChange(lang, key);
+      const input = workload(key);
+      const result = automationRoi(input)!;
+      const number = (n: number) => Number(n.toFixed(2)).toLocaleString(lang);
       sections.push("## " + t("Przykładowa zmiana", "Example workflow", "Beispielablauf"),
-        sample.before, sample.after, link(t("Policz ROI", "Calculate ROI", "ROI berechnen"), roiPath(lang)));
+        sample.before, sample.after,
+        t("Symulacja", "Fictional example", "Rechenbeispiel") + " · " + sample.volumeLabel + " " + input.cases +
+          " · " + number(input.before) + " → " + number(input.after) + " min · " + input.exceptions + "% " +
+          t("wyjątków", "exceptions", "Ausnahmen") + " (+" + input.minutes + " min) · " + input.oversight + " h " +
+          t("nadzoru", "oversight", "Kontrolle"),
+        t("Koszt godziny", "Hourly cost", "Stundensatz") + " " + input.rate + " PLN · " + input.cashShare + "% " +
+          t("czasu obniża wydatki", "of freed time cuts spending", "der Zeit senken die Ausgaben") + " · " +
+          number(result.recurring) + " PLN " + t("opłat miesięcznie", "monthly fees", "Monatskosten"),
+        t("Odzyskany czas", "Time saved", "Zeitgewinn") + " " + number(result.hours) + " h · " +
+          t("Bilans roku 1", "First-year cash balance", "Bilanz im ersten Jahr") + " " + number(result.cashBalance) + " PLN",
+        direct(t("Policz ROI", "Calculate ROI", "ROI berechnen"), estimateHref(lang, key)));
     }
   }
   const heading = entry.kind === "homepage" ? getIntro(lang).heading
@@ -103,6 +121,18 @@ export function asMarkdown(entry: PublicPage) {
     }
     if (guide.comparison) sections.push("## " + guide.comparison.caption, table(guide.comparison.columns, guide.comparison.rows));
     sections.push("## " + guide.takeaway, guide.checklist.map(item => "- [ ] " + item).join("\n"), link(guide.example.name, guide.example.path));
+    if (path === "/poradniki/koszt-obslugi-faktury") {
+      sections.push(direct(t("Przelicz 300 faktur", "Recalculate 300 invoices", "300 Rechnungen nachrechnen"),
+        estimateHref(lang, "/automatyzacja-obiegu-faktur")));
+    } else if (path === "/poradniki/zwrot-z-automatyzacji") {
+      sections.push(direct(t("Przelicz 20 raportów", "Recalculate 20 reports", "20 Berichte nachrechnen"), reportExampleHref(lang)));
+    } else if (path === "/poradniki/automatyzacja-w-malej-firmie") {
+      sections.push(link(t("Policz ROI", "Calculate ROI", "ROI berechnen"), roiPath(lang)));
+    } else if (path === "/poradniki/ile-kosztuje-strona-internetowa") {
+      sections.push(link(t("Porównaj wyceny", "Compare quotes", "Angebote vergleichen"), path + "#quotes"));
+    } else if (path === "/poradniki/proof-of-concept-a-mvp") {
+      sections.push(link(t("Wybierz test", "Choose a test", "Test auswählen"), path + "#choose-test"));
+    }
     if (guide.cta) sections.push(link(guide.cta, guide.services[0] + "#wycena"));
     break;
   }
@@ -122,18 +152,26 @@ export function asMarkdown(entry: PublicPage) {
   }
   case "processPage":
     for (const stage of getDelivery(lang)) {
-      sections.push("## " + stage.title);
-      for (const step of stage.steps) sections.push("### " + step.heading, step.body);
+      sections.push((stage.phase === stage.slug ? "## " : "### ") + stage.heading, stage.body, stage.decision);
+    }
+    break;
+  case "guidesPage":
+    for (const group of guideDirectory(lang)) {
+      sections.push("## " + group.label);
+      for (const guide of group.guides) sections.push("### " + link(guide.title, guide.path), guide.description);
+      if (group.id === "start") {
+        sections.push("## " + t("Kalkulatory i porównania", "Calculators and comparisons", "Rechner und Vergleiche"));
+        for (const tool of guideTools(lang)) sections.push("### " + link(tool.label, tool.path), tool.benefit);
+      }
     }
     break;
   case "homepage":
   case "servicesPage":
-  case "guidesPage":
+
   case "portfolioPage": {
     const children = publicPages.filter(item => {
       if (item.lang !== lang || item.pathname === pathname) return false;
       if (entry.kind === "servicesPage") return item.kind === "service" || (item.kind === "topic" && !item.page.path.startsWith("/poradniki/"));
-      if (entry.kind === "guidesPage") return item.page.path.startsWith("/poradniki/");
       if (entry.kind === "portfolioPage") return item.kind === "project";
       return item.kind === "servicesPage" || item.kind === "service" || item.kind === "project" || item.kind === "guidesPage" || item.kind === "processPage";
     });
@@ -155,7 +193,13 @@ export function asMarkdown(entry: PublicPage) {
   }
   }
 
-  if (path === "/kalkulator-roi-automatyzacji" || path === "/poradniki/automatyzacja-w-malej-firmie") {
+  const evidence = evidenceFor(path, lang);
+  if (evidence) {
+    sections.push("## " + t("Dane i źródła", "Data and sources", "Zahlen und Quellen"), evidence.finding, evidence.action,
+      evidence.sources.map(source => "[" + source.label + "](" + source.url + ")").join(" · "));
+  }
+  if (path === "/kalkulator-roi-automatyzacji" || path === "/poradniki/koszt-obslugi-faktury" ||
+      path === "/poradniki/zwrot-z-automatyzacji" || path === "/poradniki/automatyzacja-w-malej-firmie") {
     sections.push(`[notByte ROI · XLSX · PL / EN](${origin}/notByte-ROI.xlsx)`);
   }
   const related = relatedContent(lang, path);

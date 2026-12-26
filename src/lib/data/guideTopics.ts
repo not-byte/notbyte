@@ -37,7 +37,7 @@ const topics: Record<GuidePath, Topic> = {
   },
   "/poradniki/zwrot-z-automatyzacji": {
     diagram: shared(["20 min", "5 min", "−15 min"]),
-    related: ["/poradniki/automatyzacja-w-malej-firmie", "/poradniki/api-czy-robot"],
+    related: ["/poradniki/koszt-obslugi-faktury", "/poradniki/automatyzacja-w-malej-firmie", "/poradniki/api-czy-robot"],
   },
   "/poradniki/ocena-agenta-ai": {
     diagram: {
@@ -61,17 +61,25 @@ const topics: Record<GuidePath, Topic> = {
       en: ["Portal", "API / CSV", "Invoices"],
       de: ["Portal", "API / CSV", "Rechnungen"],
     },
-    related: ["/poradniki/synchronizacja-erp-crm", "/poradniki/automatyzacja-w-malej-firmie"],
+    related: ["/poradniki/koszt-obslugi-faktury", "/poradniki/synchronizacja-erp-crm", "/poradniki/automatyzacja-w-malej-firmie"],
+  },
+  "/poradniki/koszt-obslugi-faktury": {
+    diagram: {
+      pl: ["300 × 8 min", "40 h", "−20,5 h"],
+      en: ["300 × 8 min", "40 h", "−20.5 h"],
+      de: ["300 × 8 Min.", "40 h", "−20,5 h"],
+    },
+    related: ["/poradniki/zwrot-z-automatyzacji", "/poradniki/api-czy-robot", "/poradniki/automatyzacja-w-malej-firmie"],
   },
   "/poradniki/kontrola-kodu-ai": {
-    diagram: shared(["82 : 76", "82 : 78", "+2"]),
+    diagram: shared(["820 PLN", "820 EUR", "≠"]),
     related: ["/poradniki/harness-testowy", "/poradniki/ocena-agenta-ai"],
   },
   "/poradniki/harness-testowy": {
     diagram: {
-      pl: ["Szkic", "Test", "Wysyłka"],
-      en: ["Draft", "Test", "Send"],
-      de: ["Entwurf", "Test", "Versand"],
+      pl: ["2 kliknięcia", "Test", "1 zlecenie"],
+      en: ["2 clicks", "Test", "1 order"],
+      de: ["2 Klicks", "Test", "1 Auftrag"],
     },
     related: ["/poradniki/kontrola-kodu-ai", "/poradniki/ocena-agenta-ai", "/poradniki/proof-of-concept-a-mvp"],
   },

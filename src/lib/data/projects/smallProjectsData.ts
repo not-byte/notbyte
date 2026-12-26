@@ -15,6 +15,15 @@ export function getSmallProjects(lang: Locale): SmallProject[] {
       }[lang],
     },
     {
+      id: "eureka",
+      title: "Eureka",
+      ...{
+        pl: { summary: "Od wyboru zajęć do kontaktu ze szkołą w Gliwicach.", kind: "Strona dla klienta", status: "Ukończona" },
+        en: { summary: "Find a course and contact a tutoring centre in Gliwice.", kind: "Client website", status: "Delivered" },
+        de: { summary: "Kurs wählen und die Nachhilfeschule in Gliwice erreichen.", kind: "Kundenwebsite", status: "Fertiggestellt" },
+      }[lang],
+    },
+    {
       id: "post_manager",
       title: "Post Manager",
       ...{
@@ -27,4 +36,4 @@ export function getSmallProjects(lang: Locale): SmallProject[] {
 }
 
 export const smallProjects = getSmallProjects("pl");
-export const [tournament, postManager] = smallProjects;
+export const [tournament, eureka, postManager] = smallProjects;

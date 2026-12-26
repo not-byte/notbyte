@@ -34,7 +34,7 @@ it("keeps all public formats in sync without inventing regional translations", (
 it("resolves every generated asset while keeping project-specific image routes", () => {
   for (const ext of [".md", ".png"] as const) {
     const params = assetParams(ext);
-    expect(params).toHaveLength(ext === ".md" ? 78 : 72);
+    expect(params).toHaveLength(ext === ".md" ? 84 : 75);
     for (const { slug } of params) {
       expect(assetPage(slug, ext)?.pathname + ext).toBe("/" + slug.join("/"));
     }
@@ -52,6 +52,7 @@ it("distinguishes sample scenarios, prices and approved scope when read without 
   expect(text("/pl/automatyzacja-raportow-excel")).toContain("zwroty-po-korekcie.csv");
   expect(text("/en/process-automation")).toContain("from PLN 3,000");
   expect(text("/en/guides/business-website-cost")).toContain("/en/web-development#wycena");
+  expect(text("/en/projects/eureka")).toContain("Delivered");
   expect(text("/en/projects/tournament")).toContain("Delivered");
   expect(text("/en/projects/post_manager")).toContain("In development");
 });

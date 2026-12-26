@@ -72,7 +72,7 @@ export const topics: Topic[] = [
     title: "MVP development cost in Poland for EU startups",
     description: "Compare two scopes for a booking MVP in Poland. See how integrations, user roles and ongoing support affect a quote and what to send to a development team.",
     heading: "How much does MVP development cost in Poland?",
-    lead: "A booking MVP can start with one calendar and manual confirmations. Compare it with a version that also takes payments and syncs calendars. Enter your own estimates in PLN.",
+    lead: "At notByte, a booking MVP for one location with manual confirmation starts at an indicative PLN 36,000 excluding VAT. Compare it with a version that also takes payments and syncs calendars.",
     sections: [
       ["What belongs in the first release?", "One user journey and a manual back office", "Define the decision the first release must support. For example, will a customer choose a slot and request a booking? The first scope includes available times, a request form and a staff queue. A person confirms the visit."],
       ["What moves the estimate?", "Permissions, third-party tools and maintenance", "A second scope adds live calendar updates and payment confirmation. It also needs rules for simultaneous bookings, failed payments and cancellations. Ask for the extra work and recurring fees as separate lines."],
@@ -92,7 +92,7 @@ export const topics: Topic[] = [
     lead: "Compare the value of time saved with changes in cash spending. Test how review time, exceptions and recurring fees affect your first year.",
     sections: [
       ["How many hours could you save?", "Monthly cases, checks and exceptions", "Start with a representative month. Measure active work on the same cases before and after the change. Add the expected share of cases needing extra checks and the time someone spends supervising the workflow."],
-      ["How much will the workflow cost?", "Setup, software and cost per transaction", "Include implementation once. For monthly fees, add licences and the cost per document multiplied by expected volume. Use one currency for every input. Changing currency labels does not convert your figures."],
+      ["How much will the workflow cost?", "Setup, software and cost per transaction", "Include implementation once. Put subscriptions under fixed fees and enter the average usage charge for one case separately. The calculator multiplies it by monthly volume. Use one currency for every input. Changing currency labels does not convert your figures."],
       ["What is the payback period?", "Capacity released and cash savings", "First-year costs include setup and twelve monthly fees. Subtract these costs from the value of time saved or the actual reduction in spending, then divide each balance by first-year costs. If the team takes on more work without cutting expenses, set the cash share to zero. Cash payback divides setup by monthly cash savings after fees."],
     ],
     question: "Which costs actually fall when hours are released?",
@@ -193,8 +193,8 @@ export const topics: Topic[] = [
     heading: "Kalkulator ROI automatyzacji procesów",
     lead: "Sprawdź, ile czasu zostanie po uwzględnieniu kontroli i wyjątków. Porównaj wartość odzyskanych godzin ze zmianą rzeczywistych wydatków.",
     sections: [
-      ["Ile czasu zajmuje proces?", "Liczba spraw, czas kontroli i wyjątki", "Wybierz pełny miesiąc. Dla spraw typowych zmierz czas od otwarcia do zakończenia. Dodatkowe minuty na poprawki pomnóż przez odsetek wyjątków i dodaj do czasu kontroli. Uwzględnij również stały nadzór."],
-      ["Ile kosztuje utrzymanie?", "Wdrożenie, opłaty stałe i koszt jednej operacji", "Wpisz jednorazową cenę wdrożenia i stałe koszty miesięczne. Do tych drugich dolicz opłaty zależne od użycia, na przykład koszt odczytu dokumentu pomnożony przez liczbę faktur. Porównuj kwoty w jednej walucie."],
+      ["Ile czasu zajmuje proces?", "Liczba spraw, czas kontroli i wyjątki", "Wybierz pełny miesiąc. Dla spraw typowych zmierz czas od otwarcia do zakończenia. Wpisz czas zwykłej kontroli, a osobno odsetek wyjątków i dodatkowe minuty na poprawki. Kalkulator sam je doliczy. Uwzględnij również stały nadzór."],
+      ["Ile kosztuje utrzymanie?", "Wdrożenie, opłaty stałe i koszt jednej operacji", "Wpisz jednorazową cenę wdrożenia i stałe koszty miesięczne. Osobno wpisz średnią opłatę za jedną sprawę, np. koszt odczytu faktury. Kalkulator pomnoży ją przez liczbę spraw. Porównuj kwoty w jednej walucie."],
       ["Kiedy nakład się zwróci?", "Scenariusz ostrożny i próg rentowności", "Koszt pierwszego roku to wdrożenie i dwanaście opłat miesięcznych. Odejmij go od wartości czasu albo od faktycznego spadku wydatków. Każdy z tych bilansów dzielimy przez koszt pierwszego roku. Jeśli zespół tylko zyska czas, ustaw udział gotówki na zero. Okres zwrotu to koszt wdrożenia podzielony przez miesięczną oszczędność po opłatach."],
     ],
     question: "Jaki udział oszczędzonego czasu obniża wydatki?",

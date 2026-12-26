@@ -6,6 +6,7 @@ import {
   PencilLine, RotateCcw, Smartphone, Tablet,
 } from "lucide-react";
 import { textFor, type Locale } from "@/lib/i18n";
+import TimeExample from "./TimeExample";
 import styles from "./studio.module.css";
 
 type PreviewProps = { lang: Locale; mode: number };
@@ -130,6 +131,11 @@ function RoutingDemo({ lang }: { lang: Locale }) {
         : t("Symulacja bez wysyłania danych", "Simulation only. No data sent.", "Simulation ohne Datenversand")}</p>
       <button type="submit">{sent ? t("Powtórz", "Try again", "Erneut testen") :
         t("Pokaż zapis w CRM", "Preview CRM entry", "CRM-Eintrag zeigen")}</button>
+      {sent && <TimeExample lang={lang} basis={{ before: 4, after: 1 }} note={t(
+        "W formularzu z integracją CRM odpada ręczne kierowanie sprawy. Odpowiedź nadal pisze zespół.",
+        "A connected form routes the enquiry to the right team. A person still writes the reply.",
+        "Das angebundene Formular leitet die Anfrage weiter. Die Antwort schreibt das Team."
+      )} />}
     </form>
   );
 }
@@ -214,6 +220,9 @@ export function Studio({ lang, mvp }: { lang: Locale; mvp: boolean }) {
             : t("Kalendarz blokuje wolny termin od razu po potwierdzeniu.", "The calendar locks an available slot on confirmation.", "Der Kalender blockiert den freien Termin sofort nach Bestätigung.")}</p>
         </div>
       )}
+      {mvp && mode === 2 && <TimeExample lang={lang} basis={{ before: 5, after: .5 }} manual={manual} note={manual
+        ? t("Przy kilku wizytach tygodniowo możesz sprawdzić popyt bez kosztu integracji.", "With a few bookings a week, you can test demand before paying for calendar sync.", "Bei wenigen Terminen pro Woche testen Sie die Nachfrage ohne Kosten für eine Anbindung.")
+        : t("Kalendarz eliminuje potwierdzanie każdej wizyty. Uwzględniamy kontrolę rezerwacji.", "Sync removes individual confirmations. Allow a short check of the booking.", "Der Kalender übernimmt die Bestätigung. Eine kurze Kontrolle ist eingerechnet.")} />}
     </div>
   );
 }

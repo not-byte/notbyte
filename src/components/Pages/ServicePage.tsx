@@ -57,6 +57,8 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
   const resource = quoteResource(lang, service.path);
   const example = service.path === "/tworzenie-aplikacji"
     ? { href: "/projects/tournament", name: t("Zobacz aplikację Tournament", "Explore Tournament", "Die Tournament-App entdecken") }
+    : service.path === "/tworzenie-stron"
+    ? { href: "/projects/eureka", name: t("Zobacz stronę Eureki", "Explore the Eureka website", "Die Website von Eureka ansehen") }
     : { href: "/how-we-build", name: t("Jak pracujemy", "How we work", "So arbeiten wir") };
 
   return (
@@ -82,6 +84,7 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
         </div>
       </header>
 
+      {service.path === "/agenci-ai" && <AiAdoption lang={lang} />}
       <Impact lang={lang} path={service.path} />
 
       <div className={`site-frame ${styles.scope}`}>
@@ -148,7 +151,6 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
         </div>
       </section>
 
-      {service.path === "/agenci-ai" && <AiAdoption lang={lang} />}
       {lang !== "de" ? <RelatedContent lang={lang} path={service.path} /> : <nav className={`site-frame ${styles.links}`} aria-label={t("Powiązane tematy", "Related pages", "Weitere Themen")}>
         {resource && <Link href={localize(lang, resource.path)}>{resource.title}<ArrowUpRight size={17} aria-hidden /></Link>}
         <Link href={localize(lang, example.href)}>{example.name}<ArrowUpRight size={17} aria-hidden /></Link>

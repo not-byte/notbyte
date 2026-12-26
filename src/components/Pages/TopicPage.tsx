@@ -1,3 +1,4 @@
+import { ResearchNote } from "./ResearchNote";
 import { DemoNotes } from "./DemoNotes";
 import { Workbook } from "./Workbook";
 import { Byline } from "./Byline";
@@ -59,6 +60,7 @@ export default function TopicPage({ page }: { page: Topic }) {
           ))}
         </div>
       </div>
+      {(article || kind === "mail") && <ResearchNote path={page.path} lang={lang} />}
       {isSolution(page.path) ? (
         <section id="wycena" className={`site-frame ${styles.estimate}`}>
           <div className={styles.quote}><Scope lang={lang} path={page.path} /></div>

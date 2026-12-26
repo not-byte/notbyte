@@ -7,6 +7,7 @@ import type { Topic } from "@/lib/data/topics";
 import InvoiceDecision from "./InvoiceDecision";
 import FieldMap from "./FieldMap";
 import { ComparisonTable } from "../ComparisonTable";
+import TimeExample from "./TimeExample";
 import styles from "./topic.module.css";
 
 type Workflow = Exclude<Topic["kind"], "roi" | "agentCost" | "mvpCost">;
@@ -149,6 +150,17 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync" | "invoice">; la
           (pl ? "Dalej · " : "Next · ") + steps[selected + 1].option}
         <ArrowRight size={16} aria-hidden />
       </button>
+      {kind === "mail" ? <TimeExample lang={lang} basis="/agent-ai-do-obslugi-maili" exception={step.hold}
+        alternative={selected === 2 ? 0 : undefined}
+        note={selected === 2
+          ? (pl ? "Nie powstaje drugie zadanie do sprawdzenia." : "No second task enters the review queue.")
+          : step.hold
+            ? (pl ? "Agent zauważył brak liczby sztuk. Pytanie do klienta i sprawdzenie odpowiedzi zajmują tu tyle czasu co ręczna obsługa." : "The agent spotted the missing quantity. Asking the buyer and checking their reply take as long as handling this case by hand.")
+            : (pl ? "Handlowiec sprawdza 24 sztuki w wiadomości, zamiast przepisywać cały wątek." : "Sales checks the 24 units against the email without retyping the thread.")} />
+        : kind === "report" ? <TimeExample lang={lang} basis="/automatyzacja-raportow-excel" exception={selected !== 0}
+          note={selected === 0 ? "Pliki łączą się po ID. W zwykłym raporcie pozostaje kontrola sum." : "Sprawdzamy zwrot A-12 u źródła. Korektę wliczamy do pracy nad raportem."} />
+        : <TimeExample lang={lang} basis="/excel-to-web-app" manual={selected === 0}
+          note={selected === 0 ? "Dispatch compares versions of the same job." : "One shared status replaces the search through different copies."} />}
     </div>
   );
 }

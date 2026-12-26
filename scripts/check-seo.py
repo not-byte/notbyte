@@ -89,7 +89,7 @@ def verify_pages():
     xml = ET.parse(BUILD / "sitemap.xml.body")
     urls = [elem.text for elem in xml.findall(".//{*}loc")]
     pages = {urlsplit(url).path: Page(urlsplit(url).path) for url in urls}
-    check(len(pages) == len(urls) == 78, "Duplicate or missing sitemap entries")
+    check(len(pages) == len(urls) == 84, "Duplicate or missing sitemap entries")
     index = (BUILD / "llms.txt.body").read_text("utf8")
     for key in ("title", "description", "og:image"):
         check(len({page.meta.get(key) for page in pages.values()}) == len(pages), "Duplicate", key)
@@ -123,8 +123,14 @@ def verify_pages():
         graph = [node for schema in page.schemas for node in schema.get("@graph", [])]
         website = next((node for node in graph if node["@type"] in ("WebPage", "CollectionPage")), {})
         check(website.get("url") == url and website.get("image") == meta.get("og:image"), path, "JSON-LD")
-        if path.startswith(("/pl/poradniki/", "/en/guides/")):
-            article = website.get("mainEntity", {})
+        entity = website.get("mainEntity", {})
+        calculator = entity.get("hasPart", {}) if entity.get("@type") == "Article" else entity
+        if calculator.get("@type") == "WebApplication":
+            target = urlsplit(calculator["url"])
+            check(target.path == path and target.fragment in page.ids, path, "calculator anchor")
+        is_guide = path.startswith(("/pl/poradniki/", "/en/guides/", "/de/ratgeber/"))
+        if is_guide:
+            article = entity
             check(article.get("@type") == "Article" and article.get("dateModified") and
                   article.get("dateModified") == meta.get("article:modified_time"), path, "article revision")
         if path.count("/") > 1:
@@ -134,6 +140,10 @@ def verify_pages():
         content = (BUILD / (md[1:] + ".body")).read_text("utf8")
         headers = loads((BUILD / (md[1:] + ".meta")).read_text("utf8"))["headers"]
         check(content.startswith("# ") and url in content and "undefined" not in content, path, "Markdown")
+        if is_guide:
+            citations = article.get("citation", [])
+            check(citations and all(source in page.destinations and source in content for source in citations),
+                  path, "missing article evidence in HTML or Markdown")
         check(headers.get("link") == f'<{url}>; rel="canonical"' and headers.get("x-robots-tag") == "noindex", path, "Markdown headers")
         if "/projects/" not in path:
             png = (BUILD / ("og" + path + ".png.body")).read_bytes()
@@ -183,4 +193,4 @@ if __name__ == "__main__":
     check((ROOT / "public/notByte-ROI.xlsx").read_bytes() == (PLAN / "notByte-ROI.xlsx").read_bytes(), "ROI workbook")
     if ERRORS:
         raise SystemExit("\n".join(ERRORS))
-    print("OK | 78 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")
+    print("OK | 84 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")

@@ -1,7 +1,8 @@
+import { evidenceFor } from "@/lib/data/guideEvidence";
 import { revision } from "@/lib/data/editorial";
 import { isSolution, startingPrices, type OfferKey } from "@/lib/data/servicePricing";
 import { getTopics, type Topic } from "@/lib/data/topics";
-import { getGuides } from "@/lib/data/guides";
+import { guideDirectory, guideTools } from "@/lib/data/guideDirectory";
 import { getSmallProjects } from "@/lib/data/projects/smallProjectsData";
 import { getServices } from "@/lib/data/services";
 import { company, getSite, origin } from "@/lib/data/site";
@@ -25,7 +26,7 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
   const article = page.path.startsWith("/poradniki/");
   const serviceItems = [...getServices(lang), ...getTopics(lang).filter(topic => topic.kind !== "roi")];
   const collection = page.path === servicesPage.path ? serviceItems
-    : page.path === guidesPage.path ? [...getGuides(lang), ...getTopics(lang, true)]
+    : page.path === guidesPage.path ? guideDirectory(lang).flatMap(group => group.guides)
     : page.path === portfolioPage.path ? getSmallProjects(lang).map(project => ({
       title: project.title, path: "/projects/" + project.id,
     })) : undefined;
@@ -52,13 +53,16 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
   });
   const offer = offers.find(({ itemOffered }) => itemOffered.url === url);
   const topic = "kind" in page ? page as Topic : undefined;
-  const tool = topic && ["roi", "agentCost", "mvpCost"].includes(topic.kind) ? {
+  const calculator = topic && ["roi", "agentCost", "mvpCost"].includes(topic.kind)
+    ? { label: topic.heading, benefit: topic.lead, path: page.path + "#demo" }
+    : article && guideTools(lang).find(item => item.path === page.path + "#quotes" || item.path === page.path + "#roi");
+  const tool = calculator ? {
     "@type": "WebApplication",
     "@id": url + "#calculator",
-    name: topic.heading, url: url + "#demo", applicationCategory: "BusinessApplication",
-    description: topic.lead, operatingSystem: "Web", inLanguage: regionalLocale[lang],
+    name: calculator.label, url: origin + localize(lang, calculator.path), applicationCategory: "BusinessApplication",
+    description: calculator.benefit, operatingSystem: "Web", inLanguage: regionalLocale[lang],
     publisher: organization, isAccessibleForFree: true,
-    featureList: topic.sections.map(([, subtitle]) => subtitle),
+    featureList: topic?.sections.map(([, subtitle]) => subtitle),
   } : undefined;
   function mainEntity() {
     if (home) return organization;
@@ -78,6 +82,7 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
       mainEntityOfPage: { "@id": url + "#webpage" },
       inLanguage: regionalLocale[lang],
       hasPart: tool,
+      citation: evidenceFor(page.path, lang)?.sources.map(source => source.url),
     };
     if (page.path.startsWith("/projects/")) return {
       "@type": "CreativeWork", "@id": url + "#project",

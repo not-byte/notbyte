@@ -7,6 +7,7 @@ import {
 import { Illustration, type Artwork } from "@/components/shared/Illustration";
 import { palette } from "@/lib/constants/palette";
 import { textFor, type Locale } from "@/lib/i18n";
+import TimeExample from "./TimeExample";
 import styles from "./systems.module.css";
 
 const { violet, coral, night } = palette;
@@ -163,6 +164,9 @@ function Delivery({ lang }: { lang: Locale }) {
             : t("Symuluj awarię", "Simulate outage", "Ausfall simulieren")}
         </button>
       </div>}
+      <TimeExample lang={lang} basis="/integracje-systemow" exception={paused} note={paused
+        ? t("Ponowna kontrola lub przekierowanie paczki wymaga czasu pracownika.", "Someone still has to recheck the update or reroute the parcel.", "Nachprüfung oder Umleitung erfordern noch die Arbeit des Teams.")
+        : t("Jeden zapis zastępuje dwa telefony. Zostaje sprawdzenie statusu.", "One update replaces two calls. Staff check the status.", "Eine Änderung ersetzt zwei Anrufe. Es bleibt die Statusprüfung.")} />
     </>
   );
 }
@@ -231,6 +235,11 @@ function Job({ lang }: { lang: Locale }) {
         <span role="status">{message}</span>
         <button type="button" className={styles.action} onClick={advance}>{action} <Icon size={16} aria-hidden /></button>
       </div>
+      <TimeExample lang={lang} basis="/tworzenie-aplikacji" note={t(
+        "Zamiast przepisywać SMS-y, biuro sprawdza zamknięte zlecenie. Czas samej naprawy się nie zmienia.",
+        "The office checks the finished job instead of retyping texts. Repair time stays the same.",
+        "Das Büro prüft den Abschluss, ohne SMS abzutippen. Die Reparatur dauert genauso lange."
+      )} />
     </>
   );
 }

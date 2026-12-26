@@ -67,29 +67,26 @@ function Editor({ glass, face, orange }: Artwork) {
   );
 }
 
-function Terminal({ glass, face, orange }: Artwork) {
+function School({ face, glass }: Artwork) {
   return (
     <>
-      <g transform="matrix(.94 .25 0 1 90 18)">
-        <rect x="8" y="-5" width="226" height="145" rx="8" fill={glass} stroke={palette.violet[200]} />
-        <rect width="226" height="145" rx="8" fill={face} stroke={palette.violet[100]} strokeWidth="2" />
-        <rect x="9" y="29" width="208" height="108" rx="3" fill={palette.night[900]} />
-        {[0, 1, 2].map((i) => <circle key={i} cx={19 + 14 * i} cy="15" r="4" fill={i === 0 ? palette.coral[300] : palette.violet[100]} />)}
-        <path d="M26 44l9 8-9 8m16 0h13" stroke={palette.coral[300]} strokeWidth="4" fill="none" />
-        <path d="M46 51h86m-86 41h57m-77 24h34" stroke={palette.violet[100]} strokeWidth="5" />
-        <path d="M26 80h28m9 0h44m-42 36h52" stroke={palette.violet[300]} strokeWidth="5" />
-        <path d="M114 80h44m-51 12h26" stroke={palette.coral[300]} strokeWidth="5" />
-      </g>
-      <g className={styles.lift}>
-        <path d="M267 154l33-18 29 16v36l-33 20-30-18Z" fill={palette["coral-red"][800]} />
-        <path d="M267 150l32-18 30 16v36l-32 19-30-17Z" stroke={palette.coral[100]} strokeWidth="2" fill={orange} />
-        <path d="M281 165l12 12 22-25" stroke={palette.purple[900]} strokeWidth="7" strokeLinejoin="round" fill="none" />
+      <g transform="matrix(.95 -.2 0 1 77 87)">
+        <rect x="-8" y="7" width="216" height="152" rx="8" fill={glass} stroke={palette.violet[300]} />
+        <rect width="216" height="152" rx="8" fill={face} stroke={palette.violet[100]} strokeWidth="2" />
+        <path d="M1 22H215" stroke={palette.violet[100]} />
+        <path d="M15 12h6m5 0h6m4 0h6M18 56h78m-78 16h65m-65 16h48" stroke="#fff9ee" strokeWidth="6" />
+        <path d="M18 116h59" stroke="#f6d668" strokeWidth="17" />
+        <g className={styles.lift}>
+          <circle cx="158" cy="69" r="36" fill="#f6d668" />
+          <path d="M139 92q17 8 15 23v3h15v-3q-1-16 13-21" fill="#f6d668" stroke="#f6d668" strokeWidth="5"/>
+          <path d="M152 117h19m-17 8h15m-9-13c-1-32-26-52-6-52q10 0 7 11q-3-19 9-13c14 6-7 32-6 54" stroke="#363243" strokeWidth="4" fill="none" />
+        </g>
       </g>
     </>
   );
 }
 
-export function ProjectArt({ id }: { id: SmallProject["id"] | "terminal" }) {
-  const Art = { tournament: Court, post_manager: Editor, terminal: Terminal }[id];
+export function ProjectArt({ id }: { id: SmallProject["id"] }) {
+  const Art = { tournament: Court, post_manager: Editor, eureka: School }[id];
   return <Illustration id={id} Art={Art} />;
 }

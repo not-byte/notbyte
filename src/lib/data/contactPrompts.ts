@@ -18,6 +18,7 @@ export function contactPrompt(pathname: string, lang: Locale) {
     return t("Jakie dwa systemy chcesz połączyć? Które dane mają się zmieniać i jak często?",
       "Which two systems should exchange data? What should change and how often?",
       "Welche Systeme möchten Sie verbinden? Was soll sich wie oft ändern?");
+  case "/projects/eureka":
   case "/tworzenie-stron":
   case "/poradniki/ile-kosztuje-strona-internetowa":
     return t("Co ma zrobić odwiedzający? Podaj języki strony i miejsce, do którego powinny trafić zapytania.",
@@ -91,6 +92,7 @@ export function enquiryOptions(pathname: string, lang: Locale) {
       legend: t("Etap", "Stage", "Phase"),
       options: [t("Prototyp", "Prototype", "Prototyp"), "Proof of concept", "MVP"],
     };
+  case "/projects/eureka":
   case "/tworzenie-stron":
   case "/poradniki/ile-kosztuje-strona-internetowa":
     return {

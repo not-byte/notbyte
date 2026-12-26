@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, CircleAlert, GitCompare } from "lucide-react";
 import { ComparisonTable } from "../ComparisonTable";
+import TimeExample from "./TimeExample";
 import styles from "./topic.module.css";
 
 export default function FieldMap({ lang }: { lang: "pl" | "en" }) {
@@ -63,6 +64,9 @@ export default function FieldMap({ lang }: { lang: "pl" | "en" }) {
             ? t("Przywróć API i ponów", "Restore API and retry") : t("Zastosuj reguły", "Apply rules")}
         </button>
       </div>
+      <TimeExample lang={lang} basis="/integracja-crm-z-erp" exception={!done} note={done
+        ? t("Przy zgodnych danych wystarczy kontrola statusu.", "Once the records agree, staff just check the status.")
+        : t("Konflikt wymaga decyzji człowieka. Wliczamy też ponowną kontrolę.", "A conflict needs a decision. We include the time to recheck the record.")} />
     </div>
   );
 }
