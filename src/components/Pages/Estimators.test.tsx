@@ -116,7 +116,7 @@ it.each(["pl", "en", "de"] as const)("reproduces the %s report guide after one a
   try {
     render(<AutomationCalculator lang={lang} />);
     const currency = lang === "pl" ? "PLN" : "EUR";
-    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(currency);
+    expect(screen.getByRole("combobox")).toHaveProperty("value", currency);
     const results = screen.getAllByRole("cell").map(cell => cell.textContent!.replace(/\s/g, ""));
     expect(results).toContain("0" + currency);
     expect(results).toContain(lang === "en" ? "42.86%" : "42,86%");

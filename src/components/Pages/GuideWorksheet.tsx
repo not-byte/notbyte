@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import { ComparisonTable } from "./ComparisonTable";
@@ -9,6 +10,7 @@ import styles from "./comparison.module.css";
 const demo = [["6000", "8000"], ["0", "0"], ["0", "0"], ["0", "0"], ["0", "0"], ["0", "0"], ["350", "150"]];
 
 export default function GuideWorksheet({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const headings = [
     t("Pozycja", "Item", "Position"),
@@ -31,7 +33,7 @@ export default function GuideWorksheet({ lang }: { lang: Locale }) {
   const valid = (value: string) => value !== "" && +value >= 0 && +value <= 1e9;
   const inputs: [string, ...React.ReactNode[]][] = items.map((item, row) => [
     item, ...values[row].map((value, col) => (
-      <input type="number" key={col} aria-label={item + " · " + headings[col + 1]} value={value}
+      <input disabled={!hydrated} type="number" key={col} aria-label={item + " · " + headings[col + 1]} value={value}
         min={0} max={1e9} step="any" onChange={event => {
           const next = event.target.value;
           setValues(old => old.map((pair, r) => row === r ? pair.map((v, c) => col === c ? next : v) : pair));
@@ -66,7 +68,7 @@ export default function GuideWorksheet({ lang }: { lang: Locale }) {
         "Enter two quotes excluding VAT. Use zero for costs included elsewhere or items you can omit. Leave unknown amounts blank.",
         "Tragen Sie Nettopreise ein. Bei enthaltenen oder entbehrlichen Positionen tragen Sie null ein. Ein leeres Feld hält die Summe des Angebots offen."
       )}</p>
-      <button type="button" className="min-h-11 text-sm underline underline-offset-4" onClick={() => setValues(untouched ? demo : empty())}>
+      <button disabled={!hydrated} type="button" className="min-h-11 text-sm underline underline-offset-4" onClick={() => setValues(untouched ? demo : empty())}>
         {untouched ? t("Wstaw dwie fikcyjne oferty", "Try two example quotes", "Zwei Musterangebote laden") : t("Wyczyść tabelę", "Clear table", "Tabelle leeren")}
       </button>
       <ComparisonTable caption={caption} columns={headings} rows={inputs} numeric />

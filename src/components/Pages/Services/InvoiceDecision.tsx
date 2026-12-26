@@ -1,3 +1,4 @@
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { ArrowRight, Check, CircleAlert, Files, RotateCcw, UserRound } from "lucide-react";
 import type { Topic } from "@/lib/data/topics";
@@ -5,6 +6,7 @@ import TimeExample from "./TimeExample";
 import styles from "./invoice.module.css";
 
 export default function InvoiceDecision({ lang }: { lang: Topic["lang"] }) {
+  const hydrated = useHydrated();
   const [selected, select] = useState(0);
   const [handled, handle] = useState(false);
   const t = (pl: string, en: string) => lang === "pl" ? pl : en;
@@ -38,7 +40,7 @@ export default function InvoiceDecision({ lang }: { lang: Topic["lang"] }) {
         <Files size={17} aria-hidden />{t("Sprawdź przykładową fakturę", "Check a sample invoice")}
       </div>
       <div className={styles.tabs}>
-        {steps.map(({ option }, i) => <button key={option} type="button" aria-pressed={i === selected}
+        {steps.map(({ option }, i) => <button disabled={!hydrated} key={option} type="button" aria-pressed={i === selected}
           onClick={() => { select(i); handle(false); }}>{option}</button>)}
       </div>
       <div role="status" aria-atomic="true">
@@ -65,7 +67,7 @@ export default function InvoiceDecision({ lang }: { lang: Topic["lang"] }) {
           <p>{handled ? outcomes[selected] : step.note}</p>
         </div>
       </div>
-      <button className={styles.decision} type="button" onClick={() => handle(!handled)}>
+      <button disabled={!hydrated} className={styles.decision} type="button" onClick={() => handle(!handled)}>
         {handled ? t("Powtórz próbę", "Try again") : actions[selected]}
         {handled ? <RotateCcw aria-hidden size={16} /> : <ArrowRight aria-hidden size={16} />}
       </button>

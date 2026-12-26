@@ -1,4 +1,5 @@
 import { expect, it } from "@jest/globals";
+import { renderToString } from "react-dom/server.node";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { locales, localize } from "@/lib/i18n";
 import { asMarkdown } from "@/lib/markdown";
@@ -26,7 +27,14 @@ it.each(locales)("lists only published services and marks fallback languages for
 });
 
 it("compares the time, cash and exception mix and opens the corresponding ROI scenario", () => {
-  const { container } = render(<Impact lang="en" path="/automatyzacja-obiegu-faktur" />);
+  const example = <Impact lang="en" path="/automatyzacja-obiegu-faktur" />;
+  const container = document.body.appendChild(document.createElement("div"));
+  container.innerHTML = renderToString(example);
+  const option = screen.getByRole("button", { name: "Fewer cases, more exceptions" });
+  expect(option.hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("link").getAttribute("href")).toContain("?example=invoice#demo");
+  render(example, { container, hydrate: true });
+  expect(option.hasAttribute("disabled")).toBe(false);
   const result = () => screen.getByRole("status").textContent;
   const summary = () => container.querySelector("[data-quote-summary]")?.getAttribute("data-quote-summary");
   expect(result()).toContain("20.5 h");
@@ -34,8 +42,7 @@ it("compares the time, cash and exception mix and opens the corresponding ROI sc
   expect(result()).toContain("580 PLN");
   expect(result()).toContain("1,960 PLN");
   expect(screen.queryByRole("textbox")).toBeNull();
-  expect(screen.getByRole("link").getAttribute("href")).toContain("?example=invoice#demo");
-  fireEvent.click(screen.getByRole("button", { name: "Fewer cases, more exceptions" }));
+  fireEvent.click(option);
   expect(result()).toContain("14 h");
   expect(result()).toContain("72 cases");
   expect(result()).toContain("-1,016 PLN");

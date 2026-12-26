@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { Calculator } from "lucide-react";
 import { startingPrices } from "@/lib/data/servicePricing";
@@ -18,6 +19,7 @@ function compareCosts(agent: boolean, values: number[]) {
 }
 
 export default function CostComparison({ agent }: { agent: boolean }) {
+  const hydrated = useHydrated();
   const fields = agent
     ? ["Pilotaż (zł)", "Szkice na miesiąc", "Koszt szkicu (zł)", "Narzędzia i hosting / mies. (zł)",
       "Opieka / mies. (zł)", "Integracja CRM (zł)", "Obsługa CRM / mies. (zł)"]
@@ -56,7 +58,7 @@ export default function CostComparison({ agent }: { agent: boolean }) {
         ? "Porównaj skrzynkę z wariantem rozszerzonym o CRM. Uzupełnij stawki netto i wpisz 0 przy braku opłaty. Kolejny rok zakłada te same stawki i zużycie."
         : "Compare manual bookings with calendar sync and payments. Enter your quote in PLN excluding VAT, using 0 for unused items. Renewal assumes unchanged fees."}</p>
       {(sample || untouched) && <div className={styles.tools}>
-        <button type="button" onClick={() => setValues(sample ? fields.map(() => "") : example.map(String))}>
+        <button disabled={!hydrated} type="button" onClick={() => setValues(sample ? fields.map(() => "") : example.map(String))}>
           {sample ? (agent ? "Wyczyść przykład" : "Clear example") : (agent ? "Wstaw przykładowe kwoty" : "Load example costs")}
         </button>
       </div>}
@@ -66,7 +68,7 @@ export default function CostComparison({ agent }: { agent: boolean }) {
       <div className={styles.inputs}>
         {fields.map((label, index) => (
           <label key={label}>{label}
-            <input type="number" min={0} max={1e9} step={agent && index === 1 ? 1 : "any"} value={values[index]}
+            <input disabled={!hydrated} type="number" min={0} max={1e9} step={agent && index === 1 ? 1 : "any"} value={values[index]}
               onChange={event => {
                 const next = event.target.value;
                 setValues(old => old.map((v, i) => i === index ? next : v));

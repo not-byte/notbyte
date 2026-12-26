@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { EurekaScreens } from "../EurekaScreens";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,7 @@ import { useLocale } from "@/lib/providers";
 import styles from "../cover.module.css";
 
 export function EurekaPreview() {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, useLocale());
   const screens = [
     ["home", t("Start", "Home", "Start")],
@@ -23,7 +25,7 @@ export function EurekaPreview() {
   return (
     <figure className={styles.eurekaPreview}>
       <div role="group" aria-label={t("Widok strony Eureki", "Eureka page preview", "Seitenansicht von Eureka")} className={styles.eurekaMenu}>
-        {screens.map(([slug, name], i) => <button key={slug} type="button" aria-pressed={i === selected} onClick={() => select(i)}>{name}</button>)}
+        {screens.map(([slug, name], i) => <button disabled={!hydrated} key={slug} type="button" aria-pressed={i === selected} onClick={() => select(i)}>{name}</button>)}
       </div>
       <EurekaScreens file={file} eager
         desktopAlt={section + " · " + t("widok na komputerze", "desktop layout", "Desktopansicht")}

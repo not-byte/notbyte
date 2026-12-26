@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { localize } from "@/lib/i18n";
 import { useState } from "react";
 import { ArrowRight, Check, CircleAlert, FileText, Inbox, Sheet, Table2 } from "lucide-react";
@@ -64,6 +65,7 @@ export default function Scenario({ kind, lang }: { kind: Workflow; lang: Topic["
 }
 
 function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync" | "invoice">; lang: Topic["lang"] }) {
+  const hydrated = useHydrated();
   const [selected, select] = useState(0);
   const [approved, approve] = useState(false);
   const pl = lang === "pl";
@@ -92,7 +94,7 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync" | "invoice">; la
       <div className={styles.top}><Icon aria-hidden size={24} />{pl ? "Przykładowe dane" : "Sample data"}<span>{selected + 1} / {steps.length}</span></div>
       <div className={styles.controls}>
         {steps.map(({ option }, index) => (
-          <button type="button" aria-pressed={selected === index} key={option} onClick={() => show(index)}>{option}</button>
+          <button disabled={!hydrated} type="button" aria-pressed={selected === index} key={option} onClick={() => show(index)}>{option}</button>
         ))}
       </div>
       <div role="status" aria-atomic="true">
@@ -141,11 +143,11 @@ function Steps({ kind, lang }: { kind: Exclude<Workflow, "sync" | "invoice">; la
       )}
       {kind === "mail" && selected === 1 && !approved &&
         <div className={styles.controls}>
-          <button type="button" onClick={() => approve(true)}>
+          <button disabled={!hydrated} type="button" onClick={() => approve(true)}>
             {pl ? "Zatwierdź zmianę w CRM (demo)" : "Approve CRM update (demo)"}
           </button>
         </div>}
-      <button className={styles.next} type="button" onClick={() => show((selected + 1) % steps.length)}>
+      <button disabled={!hydrated} className={styles.next} type="button" onClick={() => show((selected + 1) % steps.length)}>
         {selected === steps.length - 1 ? (pl ? "Od początku" : "Start over") :
           (pl ? "Dalej · " : "Next · ") + steps[selected + 1].option}
         <ArrowRight size={16} aria-hidden />

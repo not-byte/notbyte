@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import styles from "./offer.module.css";
 type Props = { lang: Locale; volumeLabel: string; path: WorkflowKey };
 
 export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const [cautious, change] = useState(false);
   const input = workload(path, cautious);
@@ -39,8 +41,8 @@ export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
   return (
     <div className={styles.calc} data-quote-summary={summary}>
       <div className={styles.choices} role="group" aria-label={t("Porównaj przykładowe miesiące", "Compare sample months", "Beispielmonate vergleichen")}>
-        <button type="button" aria-pressed={!cautious} onClick={() => change(false)}>{t("Przykładowy miesiąc", "Sample month", "Beispielmonat")}</button>
-        <button type="button" aria-pressed={cautious} onClick={() => change(true)}>{t("Mniej spraw, więcej wyjątków", "Fewer cases, more exceptions", "Weniger Fälle, mehr Ausnahmen")}</button>
+        <button disabled={!hydrated} type="button" aria-pressed={!cautious} onClick={() => change(false)}>{t("Przykładowy miesiąc", "Sample month", "Beispielmonat")}</button>
+        <button disabled={!hydrated} type="button" aria-pressed={cautious} onClick={() => change(true)}>{t("Mniej spraw, więcej wyjątków", "Fewer cases, more exceptions", "Weniger Fälle, mehr Ausnahmen")}</button>
       </div>
       <div role="status" aria-atomic="true">
         <p className={styles.value}>{volumeLabel} <strong>{format(cases)}</strong></p>
@@ -49,7 +51,11 @@ export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
           {bar(t("Po wdrożeniu", "With automation", "Mit Automatisierung"), work + extra + oversight, true)}
         </dl>
         <p className={styles.details}>
-          {format(flagged)} {t("spraw wymaga dodatkowej pracy", "cases need extra work", "Fälle mit Mehraufwand")} ({format(exceptions)}%).{" "}
+          {t(
+            "Średnia liczba spraw wymagających dodatkowej pracy · " + format(flagged),
+            "On average, " + format(flagged) + " cases need extra work",
+            "Im Schnitt erfordern " + format(flagged) + " Fälle zusätzliche Arbeit"
+          )} ({format(exceptions)}%).{" "}
           {duration(work)} {t("na rutynowe kroki", "on routine steps", "für Routineaufgaben")} + {duration(extra)} {t("na wyjątki", "on exceptions", "für Ausnahmen")} + {duration(oversight)} {t("nadzoru", "for oversight", "für Kontrolle")}.
         </p>
         <dl className={styles.result}>

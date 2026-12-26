@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import {
   ArrowRight, Check, CircleCheck, Clock3, Headset, MapPin, RotateCcw, Send, UserRound, Wrench,
@@ -98,6 +99,7 @@ function CoolingUnit({ glass, face, orange }: Artwork) {
 }
 
 function Delivery({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const [shipped, setShipped] = useState(false);
   const [sync, setSync] = useState<"ok" | "offline" | "retried">("ok");
   const offline = sync === "offline";
@@ -119,10 +121,10 @@ function Delivery({ lang }: { lang: Locale }) {
           <s>{previous}</s><ArrowRight aria-hidden size={16} />{updated}
         </div>
         <div className={styles.switcher} role="group" aria-label={t("Moment zmiany adresu", "Address change", "Zeitpunkt der Adressänderung")}>
-          <button type="button" aria-pressed={!shipped} onClick={() => { setShipped(false); setSync("ok"); }}>
+          <button disabled={!hydrated} type="button" aria-pressed={!shipped} onClick={() => { setShipped(false); setSync("ok"); }}>
             {t("Przed wysyłką", "Before dispatch", "Vor Versand")}
           </button>
-          <button type="button" aria-pressed={shipped} onClick={() => { setShipped(true); setSync("ok"); }}>
+          <button disabled={!hydrated} type="button" aria-pressed={shipped} onClick={() => { setShipped(true); setSync("ok"); }}>
             {t("Po wysyłce", "After dispatch", "Nach Versand")}
           </button>
         </div>
@@ -159,7 +161,7 @@ function Delivery({ lang }: { lang: Locale }) {
       </div>
       {!shipped && <div className={styles.task}>
         <span className="font-mono text-xs">#318 · {offline ? "API 503" : sync === "retried" ? "503 → 200 · ×1" : "API 200"}</span>
-        <button type="button" className={styles.action} onClick={() => setSync(offline ? "retried" : "offline")}>
+        <button disabled={!hydrated} type="button" className={styles.action} onClick={() => setSync(offline ? "retried" : "offline")}>
           {offline ? t("Przywróć API i ponów", "Restore API and retry", "API erneut aufrufen")
             : t("Symuluj awarię", "Simulate outage", "Ausfall simulieren")}
         </button>
@@ -172,6 +174,7 @@ function Delivery({ lang }: { lang: Locale }) {
 }
 
 function Job({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const [technician, setTechnician] = useState(false);
   const [stage, setStage] = useState<"draft" | "sent" | "done">("draft");
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
@@ -211,10 +214,10 @@ function Job({ lang }: { lang: Locale }) {
       <div className={styles.bar}>
         <span className={styles.number}>{t("Zlecenie", "Job", "Auftrag")} #318</span>
         <div className={styles.switcher} role="group" aria-label={t("Widok zlecenia", "Job view", "Auftragsansicht")}>
-          <button type="button" aria-pressed={!technician} onClick={() => setTechnician(false)}>
+          <button disabled={!hydrated} type="button" aria-pressed={!technician} onClick={() => setTechnician(false)}>
             <Headset aria-hidden size={15} />{t("Biuro", "Office", "Büro")}
           </button>
-          <button type="button" aria-pressed={technician} onClick={() => setTechnician(true)}>
+          <button disabled={!hydrated} type="button" aria-pressed={technician} onClick={() => setTechnician(true)}>
             <Wrench aria-hidden size={15} />{t("Technik", "Technician", "Techniker")}
           </button>
         </div>
@@ -233,7 +236,7 @@ function Job({ lang }: { lang: Locale }) {
       </div>
       <div className={styles.task}>
         <span role="status">{message}</span>
-        <button type="button" className={styles.action} onClick={advance}>{action} <Icon size={16} aria-hidden /></button>
+        <button disabled={!hydrated} type="button" className={styles.action} onClick={advance}>{action} <Icon size={16} aria-hidden /></button>
       </div>
       <TimeExample lang={lang} basis="/tworzenie-aplikacji" note={t(
         "Zamiast przepisywać SMS-y, biuro sprawdza zamknięte zlecenie. Czas samej naprawy się nie zmienia.",
@@ -245,6 +248,7 @@ function Job({ lang }: { lang: Locale }) {
 }
 
 function JobOptions({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const [choice, setChoice] = useState(2);
   const choices = [
@@ -263,7 +267,7 @@ function JobOptions({ lang }: { lang: Locale }) {
   return (
     <>
       <div className={styles.choice} role="group" aria-label={t("Porównaj rozwiązania", "Compare approaches", "Lösungen vergleichen")}>
-        {choices.map(([label], index) => <button key={label} type="button" aria-pressed={choice === index}
+        {choices.map(([label], index) => <button disabled={!hydrated} key={label} type="button" aria-pressed={choice === index}
           onClick={() => setChoice(index)}>{label}</button>)}
       </div>
       <div hidden={choice !== 2}><Job lang={lang} /></div>

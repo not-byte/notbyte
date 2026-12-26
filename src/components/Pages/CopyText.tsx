@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/lib/providers";
@@ -12,6 +13,7 @@ const feedback = {
 };
 
 export function CopyText({ content, label }: { content: string; label: string }) {
+  const hydrated = useHydrated();
   const text = feedback[useLocale()];
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const fallback = useRef<HTMLTextAreaElement>(null);
@@ -38,7 +40,7 @@ export function CopyText({ content, label }: { content: string; label: string })
 
   return (
     <>
-      <button className={styles.copy} type="button" onClick={copyText}>
+      <button disabled={!hydrated} className={styles.copy} type="button" onClick={copyText}>
         {status === "copied" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
         <span aria-live="polite" data-alternate={status === "copied" ? label : text.copied}>
           {status === "copied" ? text.copied : label}

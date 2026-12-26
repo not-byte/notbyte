@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { ComparisonTable } from "./ComparisonTable";
 import { CopyText } from "./CopyText";
 import { roiMethod } from "@/lib/data/roiMethod";
@@ -28,6 +29,7 @@ export default function AutomationCalculator({ lang }: { lang: Locale }) {
 }
 
 function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<typeof presetFromName> }) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const [currency, setCurrency] = useState(preset?.currency ?? "PLN");
   const fields: Record<keyof RoiInput, string> = {
@@ -100,7 +102,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
       ? [fields.cases + " " + values.cases, ...[current[0], current[1]].map(row => row.join(" "))].join(" · ")
       : undefined}>
       <div className={styles.top}><Calculator aria-hidden />{money}
-        <select className="ml-auto bg-[var(--panel)] p-2" aria-label={money} value={currency}
+        <select disabled={!hydrated} className="ml-auto bg-[var(--panel)] p-2" aria-label={money} value={currency}
           onChange={event => { setCurrency(event.target.value); save(null); }}>
           <option>PLN</option><option>EUR</option>
         </select>
@@ -115,7 +117,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
           <summary>{method.title}</summary>
           {method.lines.map(line => <p key={line}>{line}</p>)}
         </details>
-        {(untouched || showingSample) && <button type="button" onClick={() => { setValues(showingSample ? blank : example); save(null); }}>
+        {(untouched || showingSample) && <button disabled={!hydrated} type="button" onClick={() => { setValues(showingSample ? blank : example); save(null); }}>
           {showingSample ? t("Wyczyść przykład", "Clear example", "Beispiel löschen")
             : t("Wstaw fikcyjny przykład", "Load fictional example", "Fiktives Beispiel laden")}
         </button>}
@@ -136,7 +138,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
       <div className={styles.inputs}>
         {keys.map(key => (
           <label key={key}>{fields[key]}
-            <input type="number" min={key === "cases" ? 1 : 0} step={key === "cases" ? 1 : "any"}
+            <input disabled={!hydrated} type="number" min={key === "cases" ? 1 : 0} step={key === "cases" ? 1 : "any"}
               max={key === "exceptions" || key === "cashShare" ? 100 : 1e9}
               value={values[key]} onChange={event => setValues({ ...values, [key]: event.target.value })} />
           </label>
@@ -191,7 +193,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
         "Die Schwelle setzt konstante monatliche Kosten und eine feste Ausnahmequote voraus. Ohne Kosten im ersten Jahr ist der ROI nicht definiert."
       )}</p>
       <div className={`mt-4 ${styles.controls}`}>
-        <button type="button" disabled={!saved && !result} onClick={() => save(saved || !result ? null : { result, values, cautious })}>
+        <button type="button" disabled={!hydrated || (!saved && !result)} onClick={() => save(saved || !result ? null : { result, values, cautious })}>
           {saved ? t("Zakończ porównanie", "End comparison", "Vergleich beenden")
             : t("Zachowaj wynik i zmień dane", "Keep result and edit inputs", "Ergebnis merken und Werte ändern")}
         </button>

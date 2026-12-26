@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { ArrowUpRight, CalendarCheck, Check, MousePointer2, Unplug } from "lucide-react";
 import { localize, textFor, type Locale } from "@/lib/i18n";
@@ -7,6 +8,7 @@ import Link from "next/link";
 import styles from "@/app/content.module.css";
 
 export default function GuideChoice({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const [selected, select] = useState(1);
   const t = textFor.bind(null, lang);
   const options = [
@@ -43,7 +45,7 @@ export default function GuideChoice({ lang }: { lang: Locale }) {
     <section className={`site-frame ${styles.selector}`} id="choose-test">
       <h2>{t("Jakie ryzyko chcesz sprawdzić?", "Which risk do you want to test?", "Was möchten Sie zuerst klären?")}</h2>
       <div className={styles.questions}>
-        {options.map(({ Icon, question }, i) => <button key={question} type="button" aria-pressed={selected === i}
+        {options.map(({ Icon, question }, i) => <button disabled={!hydrated} key={question} type="button" aria-pressed={selected === i}
           onClick={() => select(i)}>
           <Icon aria-hidden strokeWidth={1.6} size={22} />{question}
         </button>)}
