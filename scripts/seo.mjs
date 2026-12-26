@@ -286,6 +286,10 @@ function inspect(url, response, entry, expected) {
     }
     if (article) {
         const a = page?.mainEntity;
+        const citations = a?.citation;
+        const sources = new Set($("main a[href]").toArray().map((el) => $(el).attr("href")));
+        if (!Array.isArray(citations) || !citations.length || !citations.every((source) => sources.has(source)))
+            fail("Article references are missing from the HTML");
         const updated = entry.find("lastmod").text().slice(0, 10) || undefined;
         if (
             a?.dateModified !== updated ||
@@ -365,6 +369,13 @@ function inspect(url, response, entry, expected) {
     if (alternates[locale] !== url) fail("Missing self-referencing hreflang");
     if (alternates["x-default"] !== alternates[fallback])
         fail("Incorrect x-default");
+    const entity = page?.mainEntity;
+    const tool = article ? entity?.hasPart : entity;
+    if (tool?.["@type"] === "WebApplication") {
+        const target = new URL(tool.url);
+        if (!target.hash || target.pathname !== path || !$(target.hash).length)
+            fail("Calculator anchor is missing from the page");
+    }
     pages.set(url, alternates);
 
     $("a[href]").each((_, a) => {
@@ -375,6 +386,7 @@ function inspect(url, response, entry, expected) {
             links.set(target.pathname + target.search + target.hash, path);
         }
     });
+    return article && Array.isArray(entity?.citation) ? entity.citation : [];
 }
 
 async function checkLink(href) {
@@ -481,12 +493,14 @@ async function audit() {
                     `HTTP ${response.status}, ${response.headers.get("content-type")} for sitemap URL`,
                 );
             checkCrawl(url);
-            inspect(url, response, entry, expected);
+            const sources = inspect(url, response, entry, expected);
             const key = new URL(url).pathname.slice(1).replaceAll("/", "--");
             const mdPath = "/markdown/" + key + ".md";
             checkCrawl(production + mdPath);
             const doc = await request(mdPath);
             documents.set(production + mdPath, doc.text.trim());
+            if (!sources.every((source) => doc.text.includes(source)))
+                throw Error("Article references are missing from Markdown");
             if (
                 doc.status !== 200 ||
                 !doc.headers.get("content-type")?.startsWith("text/markdown") ||
@@ -647,7 +661,7 @@ async function audit() {
             errors.push(asset);
     }
     for (const locale of locales) {
-        for (const id of ["tournament", "post_manager"]) {
+        for (const id of ["tournament", "post_manager", "eureka"]) {
             const old = await request(
                 "/" + locale + "/projects/" + id + "/opengraph-image",
             );

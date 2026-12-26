@@ -1,4 +1,5 @@
 import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
+import { EurekaScreens } from "./EurekaScreens";
 import { ArrowRight, Check, MapPin, PencilLine } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { GlitchSweep } from "@/UI/Glitch/GlitchSweep";
@@ -8,6 +9,11 @@ import styles from "./cover.module.css";
 
 export function ProjectCover({ project, lang }: { project: ProjectData; lang: Locale }) {
   const t = textFor.bind(null, lang);
+  if (project.id === "eureka") return (
+    <EurekaScreens file="home" desktopAlt={project.bannerAlt}>
+      <GlitchSweep surface="project" />
+    </EurekaScreens>
+  );
   if (project.id === "tournament") return (
     <div className={styles.court}>
       <ResponsiveImage src={project.bannerUrl} alt={project.bannerAlt} eager
@@ -44,6 +50,13 @@ export function ProjectCover({ project, lang }: { project: ProjectData; lang: Lo
 
 export function ProjectFigures({ project, lang }: { project: ProjectData; lang: Locale }) {
   const t = textFor.bind(null, lang);
+  if (project.id === "eureka") return (
+    <p className={styles.facts}>
+      <span><b>3</b>{t("rodzaje zajęć", "class options", "Kursarten")}</span>
+      <ArrowRight size={20} aria-hidden />
+      <span><b>1</b>{t("strona kontaktowa", "contact page", "Kontaktseite")}</span>
+    </p>
+  );
   const event = project.id === "tournament";
   return (
     <p className={styles.facts}>

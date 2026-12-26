@@ -1,3 +1,5 @@
+import { guideDirectory } from "@/lib/data/guideDirectory";
+import { evidenceFor } from "@/lib/data/guideEvidence";
 import { describe, expect, it, jest } from "@jest/globals";
 import { render } from "@testing-library/react";
 import sitemap from "@/app/sitemap";
@@ -29,7 +31,7 @@ describe("Public page metadata", () => {
   it("publishes every translation exactly once with reciprocal language links", () => {
     const entries = sitemap();
     const urls = new Set(entries.map(entry => entry.url));
-    expect(urls.size).toBe(78);
+    expect(urls.size).toBe(84);
     expect(entries).toHaveLength(urls.size);
     for (const { url, alternates } of entries) {
       const languages = alternates?.languages;
@@ -76,15 +78,25 @@ describe("Public page metadata", () => {
       const collection = graphNode(container, "CollectionPage").mainEntity;
       expect(collection["@type"]).toBe("ItemList");
       expect(collection.itemListElement).toHaveLength(articles.length);
-      for (const [i, guide] of articles.entries()) {
+      const ordered = guideDirectory(lang).flatMap(group => group.guides);
+      expect(ordered.map(g => g.path).sort()).toEqual(articles.map(g => g.path).sort());
+      for (const [i, item] of ordered.entries()) {
+        const guide = articles.find(g => g.path === item.path)!;
         const { container } = render(<PageGraph lang={lang} page={guide} />);
         const article = graphNode(container, "WebPage").mainEntity;
         expect(article["@type"]).toBe("Article");
+        const evidence = evidenceFor(guide.path, lang)!;
+        expect(evidence.sources.length).toBeGreaterThan(0);
+        expect(article.citation).toEqual(evidence.sources.map(s => s.url));
         expect(article.url).toBe(collection.itemListElement[i].url);
         expect(article.dateModified).toBe(revision(lang, guide.path)?.modified);
         expect(article.datePublished).toBe(revision(lang, guide.path)?.published);
         expect(article.author["@id"]).toBe(origin + "/#organization");
-        if ("kind" in guide) expect(article.hasPart["@type"]).toBe("WebApplication");
+        const anchor = "kind" in guide ? "#demo"
+          : guide.path === "/poradniki/ile-kosztuje-strona-internetowa" ? "#quotes"
+          : lang === "de" && guide.path === "/poradniki/automatyzacja-w-malej-firmie" ? "#roi" : null;
+        if (anchor) expect(article.hasPart).toMatchObject({ "@type": "WebApplication", url: article.url + anchor });
+        else expect(article.hasPart).toBeUndefined();
       }
       for (const topic of getTopics(lang)) {
         const { container } = render(<PageGraph lang={lang} page={topic} />);

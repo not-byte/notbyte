@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
     const member = person && new Map([
         ["Pawel_Linek", "development"], ["Lukasz_Ganczaryk", "testing"], ["Przemyslaw_Szymanski", "release"],
     ]).get(person);
-    const oldImage = path.match(/^\/projects\/(tournament|post_manager)\/opengraph-image$/);
+    const oldImage = path.match(/^\/projects\/(tournament|post_manager|eureka)\/opengraph-image$/);
     if (explicit && oldImage) {
         url.pathname = `/cards/${prefix}--projects--${oldImage[1]}.png`;
         return NextResponse.redirect(url, 308);

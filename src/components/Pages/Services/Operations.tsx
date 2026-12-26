@@ -1,14 +1,17 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import {
   ChartNoAxesColumn, Check, Clock3, Inbox, Link2, Link2Off, RotateCcw, Search,
   Sparkles, Truck,
 } from "lucide-react";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
+import TimeExample from "./TimeExample";
 import styles from "./operations.module.css";
 
 function InboxDemo({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
   const [rule, setRule] = useState(false);
   const [step, setStep] = useState(0);
@@ -37,8 +40,8 @@ function InboxDemo({ lang }: { lang: Locale }) {
       <div className={styles.head}>
         <strong><Inbox size={18} aria-hidden />{t("Skrzynka odbiorcza", "Customer inbox", "Posteingang")}</strong>
         <div className={styles.modes} role="group" aria-label={t("Sposób obsługi", "Handling method", "Verarbeitung")}>
-          <button type="button" aria-pressed={rule} onClick={() => setRule(true)}>{t("Reguła", "Rule", "Regel")}</button>
-          <button type="button" aria-pressed={!rule} onClick={() => setRule(false)}>{t("Agent AI", "AI agent", "KI-Agent")}</button>
+          <button disabled={!hydrated} type="button" aria-pressed={rule} onClick={() => setRule(true)}>{t("Reguła", "Rule", "Regel")}</button>
+          <button disabled={!hydrated} type="button" aria-pressed={!rule} onClick={() => setRule(false)}>{t("Agent AI", "AI agent", "KI-Agent")}</button>
         </div>
       </div>
       <div className={styles.thread}>
@@ -75,12 +78,15 @@ function InboxDemo({ lang }: { lang: Locale }) {
       </div>
       <div className={styles.actions}>
         <span role="status">{rule ? t("Gotowy link bez generowania tekstu", "Tracking link, no generated text", "Trackinglink ohne generierten Text") : status}</span>
-        {rule ? <button type="button" onClick={() => setRule(false)}>{t("Porównaj z AI", "Compare with AI", "Mit KI vergleichen")}</button> :
-        <button type="button" onClick={() => setStep((step + 1) % steps.length)}>
+        {rule ? <button disabled={!hydrated} type="button" onClick={() => setRule(false)}>{t("Porównaj z AI", "Compare with AI", "Mit KI vergleichen")}</button> :
+        <button disabled={!hydrated} type="button" onClick={() => setStep((step + 1) % steps.length)}>
           <ActionIcon size={16} aria-hidden />
           {action}
         </button>}
       </div>
+      <TimeExample lang={lang} basis="/agenci-ai" alternative={rule ? 3 : undefined} note={rule
+        ? t("Reguła znajduje przesyłkę. Konsultant nadal pisze odpowiedź.", "The rule finds the parcel. The support rep still writes the reply.", "Die Regel findet die Sendung. Der Support schreibt noch selbst.")
+        : t("Agent wyszukuje termin i pisze szkic. Wliczamy czas na sprawdzenie danych i wysłanie odpowiedzi.", "The agent looks up the date and drafts the reply. The time includes checking the source and sending it.", "Der Agent findet den Termin und schreibt den Entwurf. Prüfung und Versand sind eingerechnet.")} />
     </>
   );
 }
@@ -95,6 +101,7 @@ const netSales = stores.reduce((sum, store) => sum + store.amount, 0) - returns;
 const largest = Math.max(...stores.map(store => store.amount));
 
 function ReportDemo({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
   const [automatic, setAutomatic] = useState(true);
   const [missing, setMissing] = useState(false);
@@ -111,10 +118,10 @@ function ReportDemo({ lang }: { lang: Locale }) {
           {t("Raport tygodniowy", "Weekly report", "Wochenbericht")}
         </strong>
         <div className={styles.modes}>
-          <button type="button" aria-pressed={!automatic} onClick={() => setAutomatic(false)}>
+          <button disabled={!hydrated} type="button" aria-pressed={!automatic} onClick={() => setAutomatic(false)}>
             {t("Ręcznie", "Manual", "Manuell")}
           </button>
-          <button type="button" aria-pressed={automatic} onClick={() => setAutomatic(true)}>
+          <button disabled={!hydrated} type="button" aria-pressed={automatic} onClick={() => setAutomatic(true)}>
             {t("Automatycznie", "Automated", "Automatisch")}
           </button>
         </div>
@@ -153,7 +160,7 @@ function ReportDemo({ lang }: { lang: Locale }) {
                 ? t("2 z 3 sklepów · Raport czeka", "2/3 stores · Report on hold", "2/3 Shops · Versand pausiert")
                 : t("3 z 3 sklepów · Raport gotowy", "3/3 stores · Report ready", "3/3 Shops · Bericht fertig")}
             </span>
-            <button type="button" onClick={() => setMissing(!missing)}>
+            <button disabled={!hydrated} type="button" onClick={() => setMissing(!missing)}>
               <LinkIcon size={16} aria-hidden />
               {missing
                 ? t("Podłącz Gliwice", "Reconnect Gliwice", "Gliwice verbinden")
@@ -172,11 +179,17 @@ function ReportDemo({ lang }: { lang: Locale }) {
           </ol>
         </div>
       )}
+      <TimeExample lang={lang} basis="/automatyzacja-procesow" manual={!automatic} exception={missing} note={!automatic
+        ? t("Cały raport przygotowujesz ręcznie.", "You assemble the entire report yourself.", "Sie erstellen den ganzen Bericht von Hand.")
+        : missing
+          ? t("Doliczamy czas na odzyskanie brakującego pliku i ponowną kontrolę.", "This includes chasing the missing file and checking the totals again.", "Fehlende Datei anfordern und Summen erneut prüfen ist eingerechnet.")
+          : t("Zespół sprawdza tylko sumy i nietypowe pozycje.", "Staff check the totals and unusual entries.", "Das Team prüft die Summen und auffällige Einträge.")} />
     </>
   );
 }
 
 function OrderDemo({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const [state, setState] = useState<"missing" | "ready" | "registered" | "repeat">("missing");
   const [complete, setComplete] = useState(false);
@@ -198,7 +211,7 @@ function OrderDemo({ lang }: { lang: Locale }) {
     <>
       <div className={styles.thread}>
         <label className={styles.complete}>
-          <input type="checkbox" checked={complete} onChange={event => {
+          <input disabled={!hydrated} type="checkbox" checked={complete} onChange={event => {
             setComplete(event.target.checked);
             setState(event.target.checked ? "ready" : "missing");
           }} />
@@ -226,22 +239,28 @@ function OrderDemo({ lang }: { lang: Locale }) {
           state === "repeat" ? t("Zachowano jeden wpis", "One record retained", "Ein Eintrag bleibt") :
           saved ? t("Zapisano #2059", "Saved #2059", "Gespeichert #2059") :
           t("Gotowe do zapisu", "Ready to save", "Bereit zum Speichern")}</span>
-        <button type="button" onClick={() => setState(next[state])}>{actions[state]}</button>
+        <button disabled={!hydrated} type="button" onClick={() => setState(next[state])}>{actions[state]}</button>
       </div>
+      <TimeExample lang={lang} basis={{ before: 6, after: missing ? 5 : state === "repeat" ? 0 : 1 }} note={missing
+        ? t("Doliczamy wyjaśnienie brakującego numeru.", "The missing reference still needs a follow-up.", "Die fehlende Nummer erfordert eine Rückfrage.")
+        : state === "repeat"
+          ? t("To samo ID blokuje drugi zapis bez kolejnej kontroli.", "The same ID blocks a second entry without another manual check.", "Die gleiche ID verhindert einen zweiten Eintrag ohne erneute Kontrolle.")
+          : t("Odpada przepisywanie danych. Zostaje sprawdzenie zlecenia.", "The fields are filled in. You only check the order.", "Die Angaben sind ausgefüllt. Sie prüfen nur den Auftrag.")} />
     </>
   );
 }
 
 export function Operations({ lang, ai }: { lang: Locale; ai: boolean }) {
-  const [report, setReport] = useState(lang === "de");
+  const hydrated = useHydrated();
+  const [report, setReport] = useState(true);
   const t = textFor.bind(null, lang);
   return (
     <div className={styles.panel}>
       {!ai && <div className={styles.head}>
         <span className={styles.demo}>Demo</span>
         <div className={styles.modes} role="group" aria-label={t("Proces", "Workflow", "Prozess")}>
-          <button type="button" aria-pressed={!report} onClick={() => setReport(false)}>{t("Zamówienie", "Order", "Bestellung")}</button>
-          <button type="button" aria-pressed={report} onClick={() => setReport(true)}>{t("Raport", "Report", "Bericht")}</button>
+          <button disabled={!hydrated} type="button" aria-pressed={!report} onClick={() => setReport(false)}>{t("Zamówienie", "Order", "Bestellung")}</button>
+          <button disabled={!hydrated} type="button" aria-pressed={report} onClick={() => setReport(true)}>{t("Raport", "Report", "Bericht")}</button>
         </div>
       </div>}
       {ai ? <InboxDemo lang={lang} /> : report ? <ReportDemo lang={lang} /> : <OrderDemo lang={lang} />}

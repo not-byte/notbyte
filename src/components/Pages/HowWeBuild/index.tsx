@@ -12,7 +12,7 @@ import styles from "./story.module.css";
 
 interface WalkthroughProps {
   children: ReactNode;
-  stages: { slug: Stage; title: string; scene: string }[];
+  stages: { slug: Stage; phase: Stage; title: string; scene: string }[];
 }
 
 export default function Walkthrough({ children, stages }: WalkthroughProps) {
@@ -27,7 +27,8 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
   useEffect(() => {
     const list = navigation.current;
     if (!list || list.scrollWidth <= list.clientWidth) return;
-    const active = list.children[chapter] as HTMLElement;
+    const active = list.querySelector<HTMLElement>('a[aria-current]')?.parentElement;
+    if (!active) return;
     list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
   }, [chapter]);
 
@@ -51,13 +52,10 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
       origin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
         + parseFloat(getComputedStyle(chapters[0]).scrollMarginTop);
       displayWidth = surface.clientWidth;
-      const layout = chapters.map((section) => ({
-        top: section.getBoundingClientRect().top - articleTop,
-        beats: Array.from(section.children, (beat) => {
-          const { top, bottom, height } = beat.getBoundingClientRect();
-          return { top: top - articleTop, bottom: bottom - articleTop, height };
-        }),
-      }));
+      const layout = chapters.map((section) => {
+        const { top, height } = section.getBoundingClientRect();
+        return { top: top - articleTop, height };
+      });
       const width = Math.round(displayWidth * Math.min(devicePixelRatio, 2));
       if (surface.width !== width) {
         surface.width = width;
@@ -70,15 +68,14 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
 
     const draw = () => {
       frame = 0;
-      // Scroll moves the whole article. Keep beats and both viewport lines
-      // in article coordinates so only one DOM measurement changes per frame.
+      // All chapter offsets are relative to the article. Only its top changes on scroll.
       const articleTop = article.getBoundingClientRect().top;
       layout ??= measure(articleTop);
       const line = origin - articleTop;
       let index = 0;
       while (index + 1 < layout.length && layout[index + 1].top <= line + 1) index++;
       const stage = stages[index].slug;
-      const progress = storyPosition(stage, layout[index].beats, line, window.innerHeight - articleTop, reduced.matches);
+      const progress = storyPosition(stage, layout[index], line, reduced.matches);
       const key = `${stage}/${progress}/${rotation}`;
       if (previous === key) return;
       previous = key;
@@ -119,7 +116,6 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
     resize.observe(article);
     for (const section of chapters) {
       resize.observe(section, { box: "border-box" });
-      for (const beat of section.children) resize.observe(beat, { box: "border-box" });
     }
     reduced.addEventListener("change", schedule);
     window.addEventListener("resize", invalidateLayout);
@@ -154,9 +150,9 @@ export default function Walkthrough({ children, stages }: WalkthroughProps) {
           <ArrowLeft size={16} aria-hidden="true" /><span>{t("Współpraca", "How we work", "Zusammenarbeit")}</span>
         </Link>
         <ol ref={navigation}>
-          {stages.map(({ title, slug }, i) => (
+          {stages.filter(({ slug, phase }) => slug === phase).map(({ title, slug }, i) => (
             <li key={slug}>
-              <a href={`#${slug}`} aria-current={chapter === i ? "location" : undefined}>
+              <a href={`#${slug}`} aria-current={stages[chapter].phase === slug ? "location" : undefined}>
                 <span>0{i + 1}</span> {title}
               </a>
             </li>

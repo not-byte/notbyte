@@ -16,6 +16,11 @@ const paths: Record<string, Partial<Record<Locale, string>>> = {
   "/kalkulator-roi-automatyzacji": { pl: "/kalkulator-roi-automatyzacji", en: "/automation-roi-calculator" },
   "/automatyzacja-raportow-excel": { pl: "/automatyzacja-raportow-excel" },
   "/excel-to-web-app": { en: "/excel-to-web-app" },
+  "/poradniki/koszt-obslugi-faktury": {
+    pl: "/poradniki/koszt-obslugi-faktury",
+    en: "/guides/cost-per-invoice",
+    de: "/ratgeber/kosten-pro-rechnung",
+  },
   "/poradniki/ile-kosztuje-agent-ai": { pl: "/poradniki/ile-kosztuje-agent-ai" },
   "/poradniki/mvp-development-cost-poland": { en: "/guides/mvp-development-cost-poland" },
     "/poradniki/zwrot-z-automatyzacji": {
@@ -114,7 +119,7 @@ export function hasTranslation(pathname: string) {
     return (
         key === "/" ||
         Object.hasOwn(paths, key) ||
-        /^\/projects\/(post_manager|tournament)$/.test(key)
+        /^\/projects\/(post_manager|tournament|eureka)$/.test(key)
     );
 }
 

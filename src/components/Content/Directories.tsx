@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { localize, textFor, type Locale } from "@/lib/i18n";
-import { getGuides } from "@/lib/data/guides";
+import { guideDirectory } from "@/lib/data/guideDirectory";
 import { roiPath, serviceOrder, startingPrice, type ServiceKey } from "@/lib/data/servicePricing";
 import ContactLink from "@/components/shared/ContactLink";
 import styles from "./directories.module.css";
@@ -48,7 +48,7 @@ export function Pricing({ lang }: { lang: Locale }) {
 
 export function Reading({ lang }: { lang: Locale }) {
   const t = textFor.bind(null, lang);
-  const guides = getGuides(lang);
+  const [featured] = guideDirectory(lang);
   return (
     <section id="guides" aria-labelledby="reading-title" className={`site-frame ${styles.section}`}>
       <div>
@@ -61,12 +61,11 @@ export function Reading({ lang }: { lang: Locale }) {
         </div>
       </div>
       <ul className={styles.list}>
-        {["/poradniki/automatyzacja-w-malej-firmie", "/poradniki/ocena-agenta-ai", "/poradniki/proof-of-concept-a-mvp"].map(path => {
-          const guide = guides.find(item => item.path === path)!;
-          return <li key={path}><Link href={localize(lang, path)} prefetch={false}>
+        {featured.guides.map(guide => (
+          <li key={guide.path}><Link href={localize(lang, guide.path)} prefetch={false}>
             <span>{guide.title}</span><small>{guide.topic}</small><ArrowUpRight size={18} aria-hidden />
-          </Link></li>;
-        })}
+          </Link></li>
+        ))}
         <li><Link href={localize(lang, roiPath(lang))} prefetch={false}>
           <span>{t("Kalkulator ROI automatyzacji", "Automation ROI calculator", "ROI-Rechner für Automatisierung")}</span>
           <small>{t("Narzędzie", "Tool", "Tool")}</small><ArrowUpRight size={18} aria-hidden />

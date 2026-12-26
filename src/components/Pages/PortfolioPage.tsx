@@ -24,14 +24,14 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
         <div className={`site-frame ${styles.intro} ${styles.portfolioIntro}`}>
           <Breadcrumbs lang={lang} current={textFor(lang, "Realizacje", "Projects", "Projekte")} className={styles.back} />
           <h1>
-            {textFor(lang, "Nasze aplikacje", "Software we’ve built", "Unsere Softwareprojekte")}
+            {textFor(lang, "Nasze realizacje", "Projects we’ve built", "Unsere Projekte")}
           </h1>
           <div>
             <p className={styles.description}>
               {textFor(lang,
-                "Od boiska w Knurowie po pracę redakcji. Zobacz, co wdrożyliśmy dla organizatorów turnieju i co testujemy we własnym edytorze.",
-                "One app went courtside in Knurów. The other is a publishing tool we’re testing in-house. Try each example with sample data.",
-                "Eine App kommt in Knurów am Spielfeld zum Einsatz. Das zweite Projekt ist unser eigener Beitragseditor im Test. Probieren Sie beide mit Beispieldaten aus."
+                "Zobacz, jak organizatorzy turnieju zapisują wyniki, a rodzice w Gliwicach wybierają zajęcia. Możesz też wypróbować nasz edytor wpisów.",
+                "See how tournament staff record scores and how families in Gliwice find a class. You can also try our in-house publishing tool.",
+                "So erfassen Helfer Spielergebnisse und so finden Familien in Gliwice passende Kurse. Sie können auch unseren eigenen Beitragseditor ausprobieren."
               )}
             </p>
             <div className={styles.links}>
@@ -55,6 +55,8 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
               <h2 id={`name-${project.id}`} className={`${styles.heading} my-4`}>{project.title}</h2>
               <p className={styles.description}>{project.id === "tournament"
                 ? t("Dwa mecze mogą skończyć się jednocześnie. Obsługa wpisuje wyniki przy boisku, a organizatorzy widzą je w jednej historii.", "Two games can finish at the same time. Staff enter the scores courtside and organisers find both results in a single log.", "Zwei Spiele können gleichzeitig enden. Die Helfer tragen die Ergebnisse am Spielfeld ein und die Veranstalter sehen beide in einer Liste.")
+                : project.id === "eureka"
+                ? t("Korepetycje czy kurs przed egzaminem? Zobacz, jak rodzic wybiera zajęcia i kontaktuje się ze szkołą z telefonu.", "Tutoring or exam prep? See how parents choose a class and reach the school from a phone.", "Nachhilfe oder Prüfungskurs? So wählen Eltern am Smartphone einen Kurs und erreichen die Schule.")
                 : t("Godzina wydarzenia się zmieniła? Popraw ją raz i sprawdź oba wpisy obok siebie przed publikacją.", "Start time changed? Edit it once and check how the update looks on Facebook and LinkedIn side by side.", "Die Veranstaltung beginnt später? Ändern Sie die Uhrzeit einmal und prüfen Sie die Vorschau für Facebook und LinkedIn.")}</p>
               <ProjectFigures project={project} lang={lang} />
               <span className={styles.projectLink}>
@@ -73,9 +75,9 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
             </h2>
             <p className={`${styles.description} mt-5`}>
               {textFor(lang,
-                "W Software Factory tworzymy własne prototypy i testujemy je na przykładowych danych. Podobnie jak wynik meczu możemy sprawdzić kwotę na fakturze lub numer zamówienia w e-mailu do klienta.",
-                "In our Software Factory, we build prototypes and test them on sample data. The same approach we used to check a game score can verify an invoice total or an order number in an email to a customer.",
-                "In unserer Software Factory entwickeln wir eigene Prototypen und testen sie mit Beispieldaten. So wie ein Spielergebnis können wir auch einen Rechnungsbetrag oder eine Bestellnummer in einer Kundenmail prüfen."
+                "Pokaż nam wiadomość od klienta i to, co robisz z nią dalej. Wspólnie sprawdzimy, czy pomoże lepsza strona, połączenie narzędzi czy mała zmiana w obecnej aplikacji.",
+                "Show us what happens when an enquiry comes in. We’ll look at where customers get stuck and whether a clearer page, a link between tools or a small change to your app would help.",
+                "Zeigen Sie uns, wie eine Anfrage bei Ihnen bearbeitet wird. Wir schauen gemeinsam, ob eine klarere Website, eine Schnittstelle oder eine kleine Anpassung Ihrer Anwendung hilft."
               )}
             </p>
             <ContactLink className="mt-6 h-11 px-5 text-sm" />

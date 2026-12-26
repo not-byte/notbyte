@@ -40,11 +40,11 @@ function floor(v: View, dark: boolean) {
   });
 }
 
-function pilotStatus(ctx: View["ctx"], monitor: number, dark: boolean, lang: Locale) {
-  const label = monitor < 0.1 ? textFor(lang, "TRWA PILOTAŻ", "PILOT ACTIVE", "PILOTBETRIEB")
-    : monitor < 0.34 ? textFor(lang, "PILOTAŻ WSTRZYMANY", "PILOT PAUSED", "PILOT PAUSIERT")
-      : monitor < 0.56 ? textFor(lang, "CZEKAMY NA WYNIK", "AWAITING SCORE", "WARTE AUF ERGEBNIS")
-        : monitor < 0.96 ? textFor(lang, "PILOTAŻ WZNOWIONY", "PILOT RESUMED", "PILOT LÄUFT WIEDER")
+function supportStatus(ctx: View["ctx"], monitor: number, dark: boolean, lang: Locale) {
+  const label = monitor < 0.1 ? textFor(lang, "PIERWSZE DNI", "FIRST FEW DAYS", "DIE ERSTEN TAGE")
+    : monitor < 0.34 ? textFor(lang, "UWAGI ZESPOŁU", "TEAM FEEDBACK", "TEAM-FEEDBACK")
+      : monitor < 0.56 ? textFor(lang, "TESTUJEMY POPRAWKĘ", "TESTING THE FIX", "ÄNDERUNG PRÜFEN")
+        : monitor < 0.96 ? textFor(lang, "POPRAWKA GOTOWA", "UPDATE READY", "ÄNDERUNG BEREIT")
           : textFor(lang, "DLA CAŁEGO ZESPOŁU", "WHOLE TEAM", "FÜR DAS GANZE TEAM");
   ctx.fillStyle = dark ? violet[50] : purple[800];
   ctx.font = "600 19px ui-monospace, monospace";
@@ -136,7 +136,7 @@ function production(v: View, t: number, monitor: number, dark: boolean, lang: Lo
       workstation(ctx, [x, 360], signal, false);
     }
     workstation(ctx, [320, 446], pilot, waiting);
-    if (!compact) pilotStatus(ctx, monitor, dark, lang);
+    if (!compact) supportStatus(ctx, monitor, dark, lang);
   }
   ctx.restore();
 

@@ -5,7 +5,7 @@ const de: GuideDictionary = {
     title: "Was kostet eine Website für ein Unternehmen?",
     topic: "Websites",
     description: "So vergleichen Sie Angebote für eine Firmenwebsite. Prüfen Sie die Kosten für Gestaltung, Inhalte, Schnittstellen und Pflege mit unserer Checkliste.",
-    lead: "Zwei Anbieter können für dieselbe Seitenzahl ganz unterschiedliche Leistungen kalkulieren. Beschreiben Sie vor dem Preisvergleich, was Kunden auf der Website erledigen sollen und wer später die Inhalte pflegt.",
+    lead: "Bei notByte beginnt eine Firmenwebsite mit bis zu fünf Seiten bei 4.900 PLN netto. Eine zweisprachige Website mit gelieferten Übersetzungen kostet etwa 7.000 PLN, eine Website mit CRM etwa 8.900 PLN. Vergleichen Sie die laufenden Kosten der einzelnen Varianten.",
     sections: [
       {
         heading: "Beginnen Sie mit einer Kundenanfrage",
@@ -78,31 +78,40 @@ const de: GuideDictionary = {
   "/poradniki/proof-of-concept-a-mvp": {
     title: "Proof of Concept oder MVP? Was kommt zuerst?",
     topic: "Anwendungen",
-    description: "Klickbarer Entwurf, Machbarkeitstest oder erste App? Am Beispiel einer Turnier-App sehen Sie, wie Ihre Fragestellung den Umfang der Entwicklung bestimmt.",
-    lead: "Ein Proof of Concept (PoC) prüft, ob sich ein bestimmtes technisches Problem lösen lässt. Ein Minimum Viable Product (MVP) ist die kleinste Produktversion, mit der jemand eine echte Aufgabe erledigen kann. Vielleicht brauchen Sie nur eines von beiden.",
+    description: "Klickbarer Entwurf, Machbarkeitstest oder erste App? Entscheiden Sie am Beispiel einer Terminbuchung, welchen Test Sie wirklich brauchen.",
+    lead: "Ein Proof of Concept prüft, ob sich ein technisches Problem lösen lässt. Mit einem Minimum Viable Product (MVP) testen Sie die Nachfrage im Betrieb. Für die Bedienung reicht oft ein klickbarer Prototyp.",
     sections: [
       {
-        heading: "Ein Entwurf zeigt, ob die Bedienung verständlich ist",
+        heading: "Welche Frage könnte das Projekt stoppen?",
         paragraphs: [
-          "Nehmen wir ein Basketballturnier. Die Person am Anschreibertisch muss das Ergebnis vor Beginn des nächsten Spiels erfassen. Wenn Sie wissen möchten, ob sie die richtigen Mannschaften auswählt, reicht ein klickbarer Entwurf mit Teamnamen, Punktestand und einer Schaltfläche zum Bestätigen.",
-          "Geben Sie den Entwurf jemandem, der an der Gestaltung unbeteiligt war. Bitten Sie die Person, ein Ergebnis einzutragen und einen Fehler zu korrigieren. Achten Sie darauf, wo sie zögert. Dafür brauchen Sie noch keinen Server.",
+          "Bei einer Terminbuchung sind drei Fragen offen. Finden Kunden auf dem Smartphone einen Termin? Kann der Kalender eine Doppelbuchung verhindern? Wird jemand die gebuchte Leistung tatsächlich bezahlen?",
+          "Prüfen Sie zuerst, welche Antwort die weitere Investition beeinflusst. Lässt sich der Kalender noch nicht anbinden, können Sie Termine vorerst von Hand bestätigen.",
         ],
       },
       {
-        heading: "Ein PoC prüft die größte technische Unsicherheit",
+        heading: "Wann genügt ein Prototyp?",
         paragraphs: [
-          "Angenommen, in der Halle fällt gelegentlich das Netz aus. Wird der Punktestand nach dem Verbindungsaufbau genau einmal gespeichert? Für den Versuch genügt ein kleines Programm, das denselben Datensatz zweimal sendet. Der Test gelingt, wenn im Spielprotokoll genau ein korrekter Eintrag steht.",
-          "Zeigt sich ein Problem, können Sie den Datenabgleich ändern, bevor Sie die übrigen Ansichten entwerfen. Ist das Verfahren bereits erprobt und das Risiko gering, können Sie auf einen gesonderten PoC verzichten.",
+          "Geben Sie einer unbeteiligten Person den klickbaren Entwurf. Bitten Sie sie, einen Termin auszuwählen und zu ändern. Beobachten Sie, wo sie zögert.",
+          "Für den technischen PoC senden Sie zwei gleichzeitige Anfragen für denselben Termin an den Testkalender. Nur eine Person darf eine Bestätigung bekommen. Die andere braucht eine Alternative.",
         ],
       },
       {
-        heading: "Mit einem MVP lässt sich ein echtes Spiel betreuen",
+        heading: "Welche Entscheidung ermöglicht das MVP?",
         paragraphs: [
-          "In der ersten Version für ein Spielfeld kann das Team ein Spiel auswählen, Punkte eintragen, das Ergebnis korrigieren und frühere Ergebnisse nachsehen. Auch nach einer Fehleingabe muss es die Aufgabe sicher abschließen können. Ein automatischer Spielbericht für soziale Medien kann warten.",
-          "Fragen Sie das Team nach dem Versuch, an welcher Stelle es wieder zu Papier greifen musste. Das ist ein konkreter Ansatzpunkt für die nächste Version. Dieses Beispiel veranschaulicht die Planung des Umfangs. Welche Funktionen wir tatsächlich geliefert haben, lesen Sie im Projektbericht zu Tournament.",
+          "Bieten Sie an einem Standort eine kostenpflichtige Leistung an. Bestätigen Sie zunächst von Hand und prüfen Sie, wer tatsächlich erscheint. Fragen Sie auch Personen, die den Vorgang abgebrochen haben, nach dem Grund.",
+          "Eine zweite unabhängige Buchung kann ein erstes Signal sein. Prüfen Sie Auslastung und wiederkehrende Nachfrage, bevor Sie in weitere Standorte investieren.",
         ],
       },
     ],
+    comparison: {
+      caption: "Beispiel für eine Terminbuchung",
+      columns: ["Test", "Risiko", "Erstes Signal"],
+      rows: [
+        ["Prototyp", "Unklare Bedienung", "Terminauswahl ohne Hilfe"],
+        ["PoC", "Doppelbuchung", "Eine Bestätigung je Termin"],
+        ["MVP", "Fehlende Nachfrage", "Zwei unabhängige Kunden nehmen bezahlte Termine wahr"],
+      ],
+    },
     takeaway: "Wie wählen Sie den nächsten Schritt?",
     checklist: [
       "Wenn der Ablauf aus Sicht der Anwender unklar ist, starten Sie mit einem klickbaren Entwurf.",
@@ -128,20 +137,20 @@ const de: GuideDictionary = {
             {
                 heading: "Wann hat sich die Investition amortisiert?",
                 paragraphs: [
-                    "Im Beispiel kostet die Einrichtung einmalig 1.440 Euro. Für Lizenzen und Wartung fallen monatlich 80 Euro an. Es bleiben 120 Euro monatlicher Nutzen. Teilen Sie 1.440 Euro durch 120 Euro, ergibt sich eine Amortisationszeit von zwölf Monaten.",
+                    "Die Einrichtung kostet einmalig 1.440 Euro, Lizenzen und Wartung 80 Euro im Monat. Der verbleibende Zeitwert beträgt 120 Euro im Monat. Ersetzen alle fünf Stunden bezahlte Überstunden, amortisiert sich die Investition nach zwölf Monaten.",
                 ],
             },
             {
                 heading: "Wie hoch ist der ROI nach zwei Jahren?",
                 paragraphs: [
-                    "Für den einfachen ROI auf die Anfangsinvestition addieren Sie den monatlichen Nutzen nach Abzug der laufenden Kosten. Ziehen Sie die Einrichtungskosten ab, teilen Sie die Differenz durch die Einrichtungskosten und multiplizieren Sie das Ergebnis mit 100.",
-                    "Nach zwölf Monaten deckt der Nutzen genau die Investition. Der ROI beträgt 0 %. Nach zwei Jahren bleiben 24 × 120 Euro − 1.440 Euro = 1.440 Euro übrig. Bezogen auf den ursprünglichen Einsatz entspricht das einem ROI von 100 % über zwei Jahre.",
+                    "Ziehen Sie vom Zeitwert die Einrichtungskosten und alle laufenden Kosten desselben Zeitraums ab. Teilen Sie das Ergebnis durch die Gesamtkosten und multiplizieren Sie mit 100. So rechnet auch der ROI-Rechner.",
+                    "Nach zwölf Monaten sind die Kosten gedeckt. Nach 24 Monaten beträgt der Zeitwert 4.800 Euro. Die Kosten liegen bei 1.440 Euro + 24 × 80 Euro = 3.360 Euro. Die Differenz von 1.440 Euro entspricht einem ROI von 42,86 %. Sinken keine Ausgaben, beträgt der finanzielle ROI trotz Zeitgewinn −100 %.",
                 ],
             },
             {
                 heading: "Was passiert bei halb so vielen Berichten?",
                 paragraphs: [
-                    "Bei zehn Berichten ist die gewonnene Zeit noch 100 Euro wert. Nach den laufenden Kosten bleiben 20 Euro pro Monat. Die Amortisationszeit steigt auf 72 Monate. Beide Rechnungen setzen konstante Kosten und eine volle Nutzung der freien Stunden voraus. Bleiben die Gehälter gleich, klären Sie, welche Arbeit das Team in dieser Zeit übernehmen kann.",
+                    "Bei zehn Berichten im Monat ist die gewonnene Zeit noch 100 Euro wert. Nach den laufenden Kosten bleiben 20 Euro pro Monat. Gemessen am Zeitwert steigt die Amortisationszeit auf 72 Monate. Beide Rechnungen setzen konstante Kosten und eine volle Nutzung der freien Stunden voraus. Bleiben die Gehälter gleich, klären Sie, welche Arbeit das Team in dieser Zeit übernehmen kann.",
                 ],
             },
         ],
@@ -152,13 +161,13 @@ const de: GuideDictionary = {
             "Die einmaligen Einrichtungskosten und die monatlichen Gebühren, getrennt erfasst.",
             "Eine konkrete Aufgabe für die frei werdenden Stunden und einen Termin zur Nachmessung.",
         ],
-        example: "Trennen Sie eine Filiale und prüfen Sie, wann der Versand stoppt",
+        example: "Verbinden Sie die fehlende Filiale und prüfen Sie den Bericht",
     },
     "/poradniki/ocena-agenta-ai": {
         title: "Wie prüft man einen KI-Agenten im Support?",
         topic: "KI",
         description:
-            "Testen Sie einen KI-Agenten mit 20 Lieferanfragen. Bewerten Sie Antworten und Übergaben getrennt und erkennen Sie Fehler, die einen Pilotbetrieb ausschließen.",
+            "Testen Sie einen KI-Agenten mit 20 Kundenfragen. Bewerten Sie Antworten und Übergaben getrennt und erkennen Sie Fehler, die einen Pilotbetrieb ausschließen.",
         lead: "Ein Kunde fragt nach seinem Paket. Zwei Bestellnummern ähneln sich und in der Anfrage fehlt eine Ziffer. Wann darf die KI eine Antwort entwerfen und wann sollte der Kundenservice übernehmen?",
         sections: [
             {
@@ -172,6 +181,7 @@ const de: GuideDictionary = {
                 heading: "Halten Sie neue Fälle für den Abschlusstest zurück",
                 paragraphs: [
                     "Verwenden Sie fiktive Daten und erhalten Sie die Zuordnung zwischen Konten und Paketen. Lassen Sie alle Varianten desselben Gesprächs im gleichen Datensatz. So können Sie nach einer Änderung der Anweisungen mit bisher unbekannten Situationen testen. Halten Sie den erwarteten Paketstatus zum Testzeitpunkt fest.",
+                    "Messen Sie auch die Zeit für Prüfung und Korrekturen. Wie lange dauert es im Vergleich dazu, die Antwort selbst zu verfassen?",
                 ],
             },
             {
@@ -189,7 +199,7 @@ const de: GuideDictionary = {
             "Die Bestellsuche verweigert den Zugriff auf ein fremdes Konto.",
             "Das Team hat falsche Antworten und unterlassene Übergaben getrennt bewertet.",
         ],
-        example: "Entfernen Sie die Bestellnummer und sehen Sie, wann der Service übernimmt",
+        example: "Ergänzen Sie die Bestellnummer und prüfen Sie den Antwortentwurf",
     },
     "/poradniki/synchronizacja-erp-crm": {
         title: "Wie gleicht man Shop, ERP und CRM ab?",
@@ -226,7 +236,7 @@ const de: GuideDictionary = {
             "Auch nach einem erneuten Versuch gibt es genau einen Lieferschein.",
             "Nach verspäteten Meldungen stimmt die Adresse mit der neuesten CRM-Version überein.",
         ],
-        example: "Duplizieren Sie einen CRM-Eintrag und prüfen Sie die Zuordnung",
+        example: "Wählen Sie unter zwei CRM-Einträgen die richtige Firma aus",
     },
     "/poradniki/api-czy-robot": {
         title: "API oder Browser für den Rechnungsabruf?",
@@ -263,82 +273,147 @@ const de: GuideDictionary = {
             "Die Anzahl fehlender und doppelter Rechnungen nach einem Neustart.",
             "Eine zuständige Person für die Wiederaufnahme nach Änderungen am Portal.",
         ],
-        example: "Ändern Sie den Rechnungsbetrag und prüfen Sie die Meldung an die Buchhaltung",
+        example: "Korrigieren Sie den Rechnungsbetrag und prüfen Sie den Eintrag",
     },
-    "/poradniki/kontrola-kodu-ai": {
-        title: "Wie prüft man KI-generierten Code?",
-        topic: "Code review",
-        description:
-            "Prüfen Sie KI-generierten Code anhand eines Spielstands. Stellen Sie den Fehler nach, testen Sie beide Teams und dokumentieren Sie die Korrektur.",
-        lead: "Das offizielle Ergebnis lautet 82–76, im Spielbericht steht 82–78. Der Sieger und die Punkte der Heimmannschaft stimmen. Wie lässt sich zeigen, dass der von der KI erzeugte Code genau diesen Fehler übersieht?",
-        sections: [
-            {
-                heading: "Formulieren Sie die Regel aus Sicht der Redaktion",
-                paragraphs: [
-                    "Die Redaktion darf einen Beitrag freigeben, wenn die Punkte beider Mannschaften mit dem offiziellen Spielbogen für diese Begegnung übereinstimmen. Fehlt die Bestätigung des Veranstalters, muss der Entwurf warten. An diesen beiden Bedingungen lassen sich Code und Tests messen.",
-                ],
-            },
-            {
-                heading: "Zeigen Sie zuerst, dass der Test fehlschlägt",
-                paragraphs: [
-                    "Verwenden Sie für die erste Probe eine Version, die nur die Punkte der Heimmannschaft prüft. Geben Sie 82–76 als offizielles Ergebnis und 82–78 als Entwurf vor. Der Test erwartet eine Sperre. Gelangt der Entwurf zur Freigabe, muss der Test fehlschlagen.",
-                    "Lesen Sie die Fehlermeldung. Auch ein fehlender Spielbogen könnte den Test abbrechen. Ob der Code die Punkte der Gäste geprüft hat, bleibt dann offen. Im Bericht sollten beide Spielstände sowie die erwartete und die tatsächliche Entscheidung stehen.",
-                ],
-            },
-            {
-                heading: "Ändern Sie jeweils nur einen Wert",
-                paragraphs: [
-                    "Wiederholen Sie den Versuch nach der Korrektur und testen Sie anschließend 83–76. Diesmal weichen nur die Punkte der Heimmannschaft ab. Nehmen Sie auch einen korrekten Entwurf mit 82–76 auf. So fällt eine Lösung auf, die sämtliche Beiträge sperrt.",
-                    "Entfernen Sie zuletzt das offizielle Ergebnis. Die Redaktion sollte sehen, dass die Bestätigung aussteht. Prüfen Sie vor der Übernahme, ob der Spielbogen unverändert bleibt und die erwarteten Ergebnisse unabhängig vom geprüften Code festgelegt sind.",
-                ],
-            },
+  "/poradniki/koszt-obslugi-faktury": {
+    title: "Was kostet die Bearbeitung einer Rechnung?",
+    topic: "Rechnungen",
+    description: "Berechnen Sie die Kosten pro Rechnung für 300 Belege. Berücksichtigen Sie OCR-Gebühren, Prüfungen und fehlende Bestellnummern im ersten Jahr.",
+    lead: "In diesem Beispiel kostet die manuelle Bearbeitung 10,67 PLN Arbeitszeit je Rechnung. Nach der Umstellung liegen die laufenden Kosten inklusive Software bei 6 PLN. Wie viel Geld übrig bleibt, hängt davon ab, welche bezahlten Stunden tatsächlich wegfallen.",
+    cta: "Rechnungsablauf besprechen",
+    sections: [
+      {
+        heading: "Was gehört in die Rechnung?",
+        paragraphs: [
+          "Zählen Sie für einen vollen Monat jede Rechnung einmal. Trifft eine Kopie per E-Mail und eine weitere über ein Portal ein, berücksichtigen Sie den Aufwand für die Dublettenprüfung. Rechnet der OCR-Dienst pro Seite ab, erfassen Sie auch die Zahl der gelesenen Seiten.",
+          "Messen Sie die Zeit für Eingabe, Bestellabgleich, Rückfragen und Freigabe. Die Wartezeit auf eine Antwort aus dem Einkauf verlängert den Ablauf. Erfassen Sie sie getrennt von der aktiven Arbeitszeit."
+        ]
+      },
+      {
+        heading: "Was bleibt bei 300 Rechnungen zu tun?",
+        paragraphs: [
+          "Bei acht Minuten pro Rechnung und 80 PLN je Stunde ergeben sich 40 Stunden oder 3.200 PLN im Monat. Nach der Umstellung dauert die Prüfung je Rechnung 2,5 Minuten. Bei 60 Belegen fehlt die Bestellnummer oder der Betrag weicht ab. Dafür fallen je fünf weitere Minuten an.",
+          "Die Prüfungen dauern 12,5 Stunden. Dazu kommen fünf Stunden für Sonderfälle und zwei für die Überwachung. Die Arbeitszeit kostet 1.560 PLN. Mit 180 PLN Grundgebühr und durchschnittlich 0,20 PLN pro Beleg ergeben sich 1.800 PLN oder 6 PLN pro Rechnung vor Einrichtungskosten."
+        ]
+      },
+      {
+        heading: "Decken die Einsparungen die Einrichtung?",
+        paragraphs: [
+          "Angenommen, die Hälfte der 20,5 gewonnenen Stunden ersetzt bezahlte Überstunden. Das spart 820 PLN. Nach 240 PLN Gebühren bleiben 580 PLN im Monat. Bei 5.000 PLN Einrichtungskosten ergibt sich im ersten Jahr ein Plus von 1.960 PLN. Alle Beträge sind netto.",
+          "Bei 240 Rechnungen und 30 % statt 20 % Sonderfällen endet das Jahr mit einem Minus von 1.016 PLN. Bleiben die Personalkosten im ersten Beispiel unverändert, zahlen Sie im ersten Jahr 7.880 PLN zusätzlich und gewinnen Zeit für den Zahlungsabgleich."
+        ]
+      }
+    ],
+    comparison: {
+      caption: "Zwei Varianten mit gleichen Einrichtungskosten",
+      columns: [
+        "Beispielmonat",
+        "300 Rechnungen",
+        "240 Rechnungen"
+      ],
+      rows: [
+        [
+          "Zusätzliche Prüfungen",
+          "60 (20 %)",
+          "72 (30 %)"
         ],
-        takeaway: "Welche Nachweise gehören zur Codeprüfung?",
-        checklist: [
-            "Der Entwurf mit 82–78 und die fehlerhafte Entscheidung vor der Korrektur.",
-            "Testergebnisse, die nach der Änderung eine Sperre für 82–78 und 83–76 zeigen.",
-            "Der Nachweis, dass 82–76 bei der Redaktion zur Freigabe ankommt.",
-            "Ein eigener Testfall für den noch unbestätigten Spielstand.",
+        [
+          "Gewonnene Zeit",
+          "20,5 Std.",
+          "14 Std."
         ],
-        example: "So erkennt der Test einen falschen Spielstand",
+        [
+          "Laufende Kosten",
+          "240 PLN",
+          "228 PLN"
+        ],
+        [
+          "Bilanz im ersten Jahr",
+          "+1.960 PLN",
+          "−1.016 PLN"
+        ]
+      ]
     },
-    "/poradniki/harness-testowy": {
-        title: "Was ist ein Test-Harness?",
-        topic: "Test harness",
-        description:
-            "Ein Test-Harness prüft die Freigabe eines Beitrags mit kontrollierten Daten. So zählen Sie Versandversuche, ohne einen echten Beitrag zu veröffentlichen.",
-        lead: "Ein Test-Harness ist eine Testumgebung, die Daten vorbereitet, einen Programmteil ausführt und dessen Verhalten mit der Erwartung vergleicht. Das ist besonders nützlich, wenn eine echte Probe eine Nachricht verschicken oder einen Beitrag veröffentlichen würde.",
-        sections: [
-            {
-                heading: "Wie bereiten Sie eine Veröffentlichung vor?",
-                paragraphs: [
-                    "Stellen Sie sich eine Sportredaktion vor, die Spielberichte prüft. Bereiten Sie eine Kopie des Spielbogens mit dem Ergebnis 82–76, einen Entwurf und den Freigabestatus vor. Ersetzen Sie den Veröffentlichungsdienst durch eine lokale Funktion, die jeden Aufruf samt Inhalt protokolliert.",
-                    "Leeren Sie vor jeder Probe das Protokoll und stellen Sie den Ausgangszustand des Entwurfs wieder her. Hängt das Ergebnis von der Testreihenfolge ab, prüfen Sie, ob eine alte Freigabe gespeichert blieb.",
-                ],
-            },
-            {
-                heading: "Was sollte im Protokoll stehen?",
-                paragraphs: [
-                    "Beim falschen Spielstand 82–78 muss das Protokoll leer bleiben. Auch ein korrekter Entwurf darf vor der Freigabe keinen Versand auslösen. Nach der Zustimmung erwartet die Redaktion genau einen Aufruf mit dem richtigen Text und der passenden Spiel-ID.",
-                    "Geben Sie denselben Beitrag ein zweites Mal frei. Der Zähler sollte weiterhin auf eins stehen. So erkennen Sie einen doppelten Versand auch dann, wenn der Bildschirm bei beiden Versuchen Erfolg meldet.",
-                ],
-            },
-            {
-                heading: "Welche Prüfung steht noch aus?",
-                paragraphs: [
-                    "Die lokale Funktion zeigt, was die Anwendung zu versenden versucht hat. Ob der externe Dienst die Anfrage annimmt, lässt sich mit einem separaten Integrationstest in seiner Testumgebung prüfen. Lassen Sie dort einen Beitrag ablehnen und prüfen Sie, ob die Redaktion den Grund erkennen kann.",
-                ],
-            },
-        ],
-        takeaway: "Wann lässt sich der Test zuverlässig wiederholen?",
-        checklist: [
-            "Die Ausgangsdaten lassen sich ohne manuelle Eingriffe wiederherstellen.",
-            "Vor jeder Probe ist das Protokoll der Versandversuche leer.",
-            "Der Bericht enthält die Zahl der Aufrufe und die übermittelten Inhalte.",
-            "Eine andere Reihenfolge der Tests führt zu denselben Ergebnissen.",
-        ],
-        example: "Sehen Sie, wie der dritte Test den Fehler bei den Gästepunkten findet",
-    },
+    takeaway: "Was brauchen Sie aus der Buchhaltung?",
+    checklist: [
+      "Rechnungen, Seiten und Dubletten eines Monats.",
+      "Anteil und Zeitaufwand der Sonderfälle.",
+      "Monatspreis, enthaltene Seiten und Kosten weiterer Seiten.",
+      "Überstunden oder externe Kosten, die tatsächlich wegfallen."
+    ],
+    example: "Prüfen Sie die Rechnung mit dem abweichenden Betrag"
+  },
+  "/poradniki/kontrola-kodu-ai": {
+    title: "Wie prüfen Sie KI-generierten Code vor dem Start?",
+    topic: "Softwareabnahme",
+    description: "Prüfen Sie eine Korrektur anhand zweier Rechnungen. Diese Fragen helfen bei der Abnahme, bei der Codeprüfung und beim Vergleich der tatsächlichen Kosten.",
+    lead: "Bitten Sie den Anbieter, Ihnen einen Vorgang zu zeigen, den die Software ablehnen soll. Eine Bestellung über 820 PLN und eine Rechnung über 820 EUR enthalten denselben Zahlenwert. Ohne Währungsprüfung könnte die falsche Rechnung zur Freigabe gelangen.",
+    sections: [
+      {
+        heading: "Welche Entscheidung erwarten Sie?",
+        paragraphs: [
+          "Halten Sie die Regel mit der zuständigen Person fest. In diesem Beispiel müssen Bestellnummer, Betrag und Währung übereinstimmen, bevor die Rechnung zur Freigabe gelangt. Abweichungen klärt die Buchhaltung. Erfassung und Zahlung sind getrennte Schritte."
+        ]
+      },
+      {
+        heading: "Was sollte der Anbieter vorführen?",
+        paragraphs: [
+          "Verwenden Sie Testdaten. Lassen Sie sich zeigen, wie die alte Version 820 EUR durchlässt. Nach der Korrektur muss dieselbe Rechnung mit einer Begründung gestoppt werden. Testen Sie auch 820 PLN, damit eine pauschale Sperre auffällt.",
+          "Eine Fachperson sollte den geänderten Code und die Annahmen im Test prüfen. Hat KI beides entworfen, vergleichen Sie das erwartete Ergebnis mit der Regel aus der Buchhaltung."
+        ]
+      },
+      {
+        heading: "Hat KI die Kosten gesenkt?",
+        paragraphs: [
+          "Vergleichen Sie ähnliche Aufgaben von der Anfrage bis zur Abnahme. Zählen Sie auch Prüfungen, Korrekturen und Probleme nach der Einführung. Klären Sie bei einem Festpreis, wer für später entdeckte Fehler aufkommt."
+        ]
+      }
+    ],
+    takeaway: "Welche Nachweise brauchen Sie?",
+    checklist: [
+      "Den Fehler vor der Änderung und das richtige Ergebnis danach.",
+      "Einen passenden Beleg, der weiter zur Freigabe gelangt.",
+      "Den Namen der prüfenden Person und die Testergebnisse.",
+      "Eine Möglichkeit zur Rückkehr und eine Ansprechperson."
+    ],
+    example: "So prüfen wir Änderungen mit Ihrem Team"
+  },
+  "/poradniki/harness-testowy": {
+    title: "Regressionstests. Verhindert das Update Doppelbestellungen?",
+    topic: "Regressionstests",
+    description: "Wie schützt ein Test-Harness vor doppelten Aufträgen? So prüfen Sie mit Ihrem Anbieter, ob ein Update die Bestellabwicklung verändert hat.",
+    lead: "Ein Kunde klickt zweimal auf „Bestellen“. Auf dem Bildschirm erscheint eine Bestätigung. Wie viele Aufträge sind im Lager angekommen? Ein Regressionstest prüft nach jeder Änderung, ob der gewohnte Ablauf noch funktioniert.",
+    sections: [
+      {
+        heading: "Welche Fälle sollten Sie wiederholen?",
+        paragraphs: [
+          "Beginnen Sie mit teuren Fehlern. Fragen Sie den Support nach der letzten doppelten Sendung, fehlerhaften Rechnung oder fehlenden Erstattung. Legen Sie fest, welche Einträge nach einem korrekten Vorgang in beiden Systemen stehen sollen."
+        ]
+      },
+      {
+        heading: "Was ist ein Test-Harness?",
+        paragraphs: [
+          "Ein Test-Harness ist eine Sammlung von Werkzeugen für wiederholbare Prüfungen. Er bereitet eine fiktive Bestellung vor, startet den Ablauf und erfasst, was die Anwendung ans Lager senden würde. Vor jeder Prüfung stellt er den Ausgangszustand wieder her.",
+          "Vergleichen Sie einen einfachen Klick mit einem Doppelklick. In beiden Fällen erwarten Sie einen Auftrag. Geben Sie danach zwei unabhängige Bestellungen für denselben Artikel auf. Beide müssen im Lager ankommen."
+        ]
+      },
+      {
+        heading: "Was sollten Sie vor der Freigabe erfragen?",
+        paragraphs: [
+          "Ein nachgebildetes Lager zeigt, was die Anwendung senden wollte. Bitten Sie auch um eine Prüfung in der Testumgebung des Lageranbieters. Bleibt die Bestätigung aus, kann ein zweiter Aufruf nötig sein. Im Lager darf trotzdem nur ein Auftrag entstehen.",
+          "Erfassen Sie die Zeit für manuelle Prüfungen, die Zahl der Updates und den Pflegeaufwand der Tests. Bei einer einmaligen Einführung kann eine manuelle Prüfung günstiger sein. Bei häufigen Änderungen vergleichen Sie die Jahreskosten."
+        ]
+      }
+    ],
+    takeaway: "Was gehört in den Prüfbericht?",
+    checklist: [
+      "Ein Auftrag nach einem Doppelklick.",
+      "Zwei Aufträge nach zwei unabhängigen Käufen.",
+      "Passende Bestellnummern nach fehlender Bestätigung und Wiederholung.",
+      "Ergebnis im Testlager und Ansprechperson für Fehler."
+    ],
+    example: "So prüfen wir eine Korrektur mit Ihnen"
+  },
 };
 
 export default de;

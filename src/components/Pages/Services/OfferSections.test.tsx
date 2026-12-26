@@ -1,4 +1,5 @@
 import { expect, it } from "@jest/globals";
+import { renderToString } from "react-dom/server.node";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { locales, localize } from "@/lib/i18n";
 import { asMarkdown } from "@/lib/markdown";
@@ -25,27 +26,28 @@ it.each(locales)("lists only published services and marks fallback languages for
   }
 });
 
-it("recomputes time and value, including decimal minutes, and never shares an invalid estimate", () => {
-  const { container } = render(<Impact lang="en" path="/automatyzacja-obiegu-faktur" />);
+it("compares the time, cash and exception mix and opens the corresponding ROI scenario", () => {
+  const example = <Impact lang="en" path="/automatyzacja-obiegu-faktur" />;
+  const container = document.body.appendChild(document.createElement("div"));
+  container.innerHTML = renderToString(example);
+  const option = screen.getByRole("button", { name: "Fewer cases, more exceptions" });
+  expect(option.hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("link").getAttribute("href")).toContain("?example=invoice#demo");
+  render(example, { container, hydrate: true });
+  expect(option.hasAttribute("disabled")).toBe(false);
   const result = () => screen.getByRole("status").textContent;
   const summary = () => container.querySelector("[data-quote-summary]")?.getAttribute("data-quote-summary");
-  expect(result()).toContain("20 h");
-  expect(result()).toContain("240 h");
-  expect(result()).toContain("1,600 PLN");
-  const [count, saved, rate] = screen.getAllByRole("textbox");
-  fireEvent.change(count, { target: { value: "120" } });
-  fireEvent.change(saved, { target: { value: "2,5" } });
-  fireEvent.change(rate, { target: { value: "90" } });
-  expect(result()).toContain("5 h");
-  expect(result()).toContain("450 PLN");
-  expect(summary()).toContain("2.5 min");
-  for (const value of ["", "-1", "3.5", "1000001", "1e9"]) {
-    fireEvent.change(count, { target: { value } });
-    expect(result()).not.toContain("PLN");
-    expect(summary()).toBe("");
-  }
-  fireEvent.change(count, { target: { value: "0" } });
-  expect(result()).toContain("0 PLN");
+  expect(result()).toContain("20.5 h");
+  expect(result()).toContain("60 cases");
+  expect(result()).toContain("580 PLN");
+  expect(result()).toContain("1,960 PLN");
+  expect(screen.queryByRole("textbox")).toBeNull();
+  fireEvent.click(option);
+  expect(result()).toContain("14 h");
+  expect(result()).toContain("72 cases");
+  expect(result()).toContain("-1,016 PLN");
+  expect(summary()).toContain("332 PLN");
+  expect(screen.getByRole("link").getAttribute("href")).toContain("?example=invoice-low#demo");
 });
 
 it("routes a currency mismatch to finance and resets approval when changing examples", () => {

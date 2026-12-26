@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, Clock3, Layers2, Plus } from "lucide-react";
 import { localize, regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import { sampleChange } from "@/lib/data/offerExamples";
-import { money, offerScope, priceTerms, projectOptions, roiPath, solutionList, startingPrice, type OfferKey } from "@/lib/data/servicePricing";
+import { money, offerScope, priceTerms, projectOptions, solutionList, startingPrice, type OfferKey } from "@/lib/data/servicePricing";
 import ImpactEstimate from "./ImpactEstimate";
 import styles from "./offer.module.css";
 
@@ -63,7 +63,7 @@ export function Impact({ lang, path }: Props) {
           <div><dt>{t("Po wdrożeniu", "After setup", "Nach der Einführung")}</dt><dd>{after}</dd></div>
         </dl>
       </div>
-      <ImpactEstimate lang={lang} href={localize(lang, roiPath(lang))} {...sample} />
+      <ImpactEstimate lang={lang} path={path} {...sample} />
     </section>
   );
 }

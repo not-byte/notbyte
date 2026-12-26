@@ -26,7 +26,7 @@ describe.each([
     const projects = getProjects(lang);
     expect(projects.map(({ id }) => id)).toEqual(getSmallProjects("pl").map(({ id }) => id));
     getSmallProjects(lang).forEach((card, index) => expect(projects[index]).toMatchObject({ ...card }));
-    expect(projects[1].status).toBe(status);
+    expect(projects.find(({ id }) => id === "post_manager")?.status).toBe(status);
     expect(projects[0].sectionTitle).toBe(heading);
     render(<Milestones lang={lang} milestones={projects[0].milestones!} />);
     expect(screen.getByText(date).getAttribute("dateTime")).toBe("2024-05-25");

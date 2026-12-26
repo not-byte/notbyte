@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import Image from "next/image";
 import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
@@ -24,6 +25,7 @@ export function ArchiveLink({ src, alt, label }: Picture & { label: string }) {
 
 function ProjectImages({ images, archiveLabel }: { images: Picture[]; archiveLabel?: string }) {
   const lang = useLocale();
+  const hydrated = useHydrated();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const [current, setCurrent] = useState(0);
@@ -48,6 +50,7 @@ function ProjectImages({ images, archiveLabel }: { images: Picture[]; archiveLab
         <button
           type="button"
           className="inline-flex min-h-11 items-center gap-2 text-left text-sm font-medium underline decoration-royal underline-offset-4 outline-offset-2 hover:decoration-coral"
+          disabled={!hydrated}
           aria-haspopup="dialog"
           onClick={(event) => open(event.currentTarget, 0)}
         >
@@ -60,6 +63,7 @@ function ProjectImages({ images, archiveLabel }: { images: Picture[]; archiveLab
             <button
               type="button"
               key={src}
+              disabled={!hydrated}
               aria-haspopup="dialog"
               onClick={(event) => open(event.currentTarget, index)}
               className={`group relative w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-royal dark:focus-visible:outline-coral ${mosaic ? "" : "aspect-[4/3]"}`}

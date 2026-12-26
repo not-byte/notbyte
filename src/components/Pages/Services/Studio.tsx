@@ -1,17 +1,20 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useId, useState } from "react";
 import {
   ArrowLeft, ArrowUpRight, Check, LayoutTemplate, Monitor, MousePointer2,
   PencilLine, RotateCcw, Smartphone, Tablet,
 } from "lucide-react";
 import { textFor, type Locale } from "@/lib/i18n";
+import TimeExample from "./TimeExample";
 import styles from "./studio.module.css";
 
 type PreviewProps = { lang: Locale; mode: number };
 const slots = ["09:00", "11:30", "14:00"];
 
 function Appointment({ lang, mode, manual }: PreviewProps & { manual: boolean }) {
+  const hydrated = useHydrated();
   const [time, setTime] = useState(slots[1]);
   const [booking, setBooking] = useState<"open" | "requested" | "confirmed">("open");
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
@@ -42,13 +45,13 @@ function Appointment({ lang, mode, manual }: PreviewProps & { manual: boolean })
         ) : (
           <div className={styles.slots} role="group" aria-label={t("Godzina", "Time", "Uhrzeit")}>
             {slots.map(slot => (
-              <button type="button" key={slot} disabled={!live} aria-pressed={live && time === slot} onClick={() => setTime(slot)}>
+              <button type="button" key={slot} disabled={!hydrated || !live} aria-pressed={live && time === slot} onClick={() => setTime(slot)}>
                 {slot}
               </button>
             ))}
           </div>
         )}
-        <button type="button" className={styles.reserve} disabled={!live} onClick={() => setBooking(confirmed ? "open" : manual && !waiting ? "requested" : "confirmed")}>
+        <button type="button" className={styles.reserve} disabled={!hydrated || !live} onClick={() => setBooking(confirmed ? "open" : manual && !waiting ? "requested" : "confirmed")}>
           {confirmed ? t("Powtórz", "Try again", "Erneut testen") :
             waiting ? t("Akceptuj", "Approve", "Freigeben") :
             manual ? t("Poproś o termin", "Request slot", "Anfragen") : t("Potwierdź", "Confirm", "Bestätigen")}
@@ -109,6 +112,7 @@ function House() {
 }
 
 function RoutingDemo({ lang }: { lang: Locale }) {
+  const hydrated = useHydrated();
   const t = textFor.bind(null, lang);
   const [english, setEnglish] = useState(lang !== "pl");
   const [sent, setSent] = useState(false);
@@ -116,7 +120,7 @@ function RoutingDemo({ lang }: { lang: Locale }) {
     <form className={styles.routing} aria-label={t("Demo formularza", "Enquiry demo", "Demo-Anfrage")}
       onSubmit={event => { event.preventDefault(); setSent(!sent); }}>
       <label>{t("Język zapytania", "Enquiry language", "Anfragesprache")}
-        <select value={english ? "EN" : "PL"} onChange={event => {
+        <select disabled={!hydrated} value={english ? "EN" : "PL"} onChange={event => {
           setEnglish(event.target.value === "EN");
           setSent(false);
         }}>
@@ -128,13 +132,19 @@ function RoutingDemo({ lang }: { lang: Locale }) {
         ? t("CRM #41 · EN → obsługa międzynarodowa", "CRM #41 · EN → international team", "CRM #41 · EN → internationales Team")
         : t("CRM #41 · PL → zespół lokalny", "CRM #41 · PL → local team", "CRM #41 · PL → lokales Team"))
         : t("Symulacja bez wysyłania danych", "Simulation only. No data sent.", "Simulation ohne Datenversand")}</p>
-      <button type="submit">{sent ? t("Powtórz", "Try again", "Erneut testen") :
+      <button disabled={!hydrated} type="submit">{sent ? t("Powtórz", "Try again", "Erneut testen") :
         t("Pokaż zapis w CRM", "Preview CRM entry", "CRM-Eintrag zeigen")}</button>
+      {sent && <TimeExample lang={lang} basis={{ before: 4, after: 1 }} note={t(
+        "W formularzu z integracją CRM odpada ręczne kierowanie sprawy. Odpowiedź nadal pisze zespół.",
+        "A connected form routes the enquiry to the right team. A person still writes the reply.",
+        "Das angebundene Formular leitet die Anfrage weiter. Die Antwort schreibt das Team."
+      )} />}
     </form>
   );
 }
 
 function Website({ lang, mode }: PreviewProps) {
+  const hydrated = useHydrated();
   const [contact, setContact] = useState(false);
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
   return (
@@ -155,7 +165,7 @@ function Website({ lang, mode }: PreviewProps) {
             <strong>{contact ? t("Kontakt", "Contact", "Kontakt") : t("Dom pod lasem", "Forest House", "Haus am Wald")}</strong>
             {contact && <span className={styles.email}>studio@forma.example</span>}
           </div>
-          <button type="button" onClick={() => setContact(!contact)}>
+          <button disabled={!hydrated} type="button" onClick={() => setContact(!contact)}>
             {contact ? (
               <><ArrowLeft size={14} aria-hidden="true" /> {t("Wróć", "Back", "Zurück")}</>
             ) : (
@@ -172,6 +182,7 @@ function Website({ lang, mode }: PreviewProps) {
 }
 
 export function Studio({ lang, mvp }: { lang: Locale; mvp: boolean }) {
+  const hydrated = useHydrated();
   const [manual, setManual] = useState(false);
   const [mode, setMode] = useState(mvp ? 2 : 0);
   const t = (pl: string, en: string, de: string) => textFor(lang, pl, en, de);
@@ -188,7 +199,7 @@ export function Studio({ lang, mvp }: { lang: Locale; mvp: boolean }) {
     <div className={styles.studio}>
       <div className={styles.bar} role="group" aria-label={mvp ? t("Etap projektu", "Design stage", "Entwurfsphase") : t("Podgląd strony", "Website preview", "Website-Vorschau")}>
         {choices.map(({ Icon, label }, index) => (
-          <button type="button" key={label} aria-pressed={mode === index} onClick={() => setMode(index)}>
+          <button disabled={!hydrated} type="button" key={label} aria-pressed={mode === index} onClick={() => setMode(index)}>
             <Icon size={16} aria-hidden="true" />
             {label}
           </button>
@@ -202,10 +213,10 @@ export function Studio({ lang, mvp }: { lang: Locale; mvp: boolean }) {
       {mvp && mode === 2 && (
         <div className={styles.approval}>
           <div className={styles.bar} role="group" aria-label={t("Potwierdzanie wizyty", "Booking approval", "Buchungsbestätigung")}>
-            <button type="button" aria-pressed={manual} onClick={() => setManual(true)}>
+            <button disabled={!hydrated} type="button" aria-pressed={manual} onClick={() => setManual(true)}>
               {t("Ręcznie", "Manual", "Manuell")}
             </button>
-            <button type="button" aria-pressed={!manual} onClick={() => setManual(false)}>
+            <button disabled={!hydrated} type="button" aria-pressed={!manual} onClick={() => setManual(false)}>
               {t("Kalendarz", "Calendar sync", "Kalender")}
             </button>
           </div>
@@ -214,6 +225,9 @@ export function Studio({ lang, mvp }: { lang: Locale; mvp: boolean }) {
             : t("Kalendarz blokuje wolny termin od razu po potwierdzeniu.", "The calendar locks an available slot on confirmation.", "Der Kalender blockiert den freien Termin sofort nach Bestätigung.")}</p>
         </div>
       )}
+      {mvp && mode === 2 && <TimeExample lang={lang} basis={{ before: 5, after: .5 }} manual={manual} note={manual
+        ? t("Przy kilku wizytach tygodniowo możesz sprawdzić popyt bez kosztu integracji.", "With a few bookings a week, you can test demand before paying for calendar sync.", "Bei wenigen Terminen pro Woche testen Sie die Nachfrage ohne Kosten für eine Anbindung.")
+        : t("Kalendarz eliminuje potwierdzanie każdej wizyty. Uwzględniamy kontrolę rezerwacji.", "Sync removes individual confirmations. Allow a short check of the booking.", "Der Kalender übernimmt die Bestätigung. Eine kurze Kontrolle ist eingerechnet.")} />}
     </div>
   );
 }

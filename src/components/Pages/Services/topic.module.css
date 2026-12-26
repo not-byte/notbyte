@@ -118,3 +118,27 @@
 .tools :is(summary, button) { padding-block: 12px; min-height: 44px; cursor: pointer; }
 .tools button { color: var(--icon); text-decoration: underline; text-underline-offset: .3em; }
 .tools p { margin-bottom: 12px; color: var(--muted); }
+
+.demoNote, .outlook {
+  margin-block: 18px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--signal) 6%, var(--page-bg));
+  border-inline-start: 2px solid var(--signal);
+  font-size: 14px;
+}
+.outlook {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.outlook strong {
+  display: block;
+  margin-block: 5px;
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.outlook p { color: var(--muted); line-height: 1.45; }
+.inputs p.help { align-self: end; font-size: 13px; }

@@ -28,14 +28,14 @@ export const homepage = {
 
 export const processPage = {
   path: "/how-we-build",
-  title: "Jak tworzymy oprogramowanie krok po kroku",
-  description: "Przejdź przez siedem etapów pracy z notByte na przykładzie sprawdzania wyników meczu. Zobacz, jak ustalamy zasady, wykrywamy błędy i testujemy rozwiązanie.",
+  title: "Jak pracujemy z Twoim zespołem",
+  description: "Zobacz, jak ustalamy wycenę, co sprawdzisz w pierwszej wersji i jak Twoje uwagi wpływają na wdrożenie. Poznaj też zasady opieki po starcie.",
 };
 
 export const portfolioPage = {
   path: "/realizacje",
-  title: "Realizacje oprogramowania i prototypy",
-  description: "Wypróbuj aplikację dla organizatorów turnieju Knury Knurów i edytor Post Manager. Zapisz wynik meczu i przygotuj wpis na Facebooka i LinkedIn.",
+  title: "Realizacje – aplikacje i strony internetowe",
+  description: "Zobacz stronę Eureki w Gliwicach, aplikację na turniej Knury Knurów i rozwijany przez notByte edytor wpisów na Facebooka i LinkedIn.",
 };
 
 export const guidesPage = {
@@ -63,13 +63,13 @@ const pages = {
     },
     processPage: {
       path: processPage.path,
-      title: "How we build software, step by step",
-      description: "Follow a match score checker through seven stages. See how the notByte team defines the rules, catches mistakes and tests the result.",
+      title: "How we work with your team",
+      description: "See what to bring to our first call, when you get a quote, how to try the first version and what happens if you want changes before or after launch.",
     },
     portfolioPage: {
       path: portfolioPage.path,
-      title: "Software projects and prototypes",
-      description: "Explore the app we built for the Knury Knurów basketball tournament. Try interactive demos and see which notByte projects are live or in development.",
+      title: "Websites and software projects",
+      description: "Explore the Eureka tutoring website, try the scoring app built for Knury Knurów and preview our in-house publishing tool for Facebook and LinkedIn.",
     },
     guidesPage: {
       path: guidesPage.path,
@@ -90,13 +90,13 @@ const pages = {
     },
     processPage: {
       path: processPage.path,
-      title: "So entwickeln wir Software Schritt für Schritt",
-      description: "Verfolgen Sie in sieben Schritten, wie wir eine Funktion zur Prüfung von Spielergebnissen entwickeln, Fehler erkennen und die Lösung testen.",
+      title: "So arbeiten wir mit Ihrem Team",
+      description: "Vom ersten Gespräch über das Angebot bis zum Praxistest. Erfahren Sie, wann Sie Änderungen anstoßen können und wie wir Sie nach dem Start betreuen.",
     },
     portfolioPage: {
       path: portfolioPage.path,
-      title: "Softwareprojekte und Prototypen",
-      description: "Lernen Sie die App für das Basketballturnier Knury Knurów kennen. Testen Sie interaktive Beispiele und sehen Sie, welche Projekte bereits im Einsatz sind.",
+      title: "Websites und Softwareprojekte",
+      description: "Lernen Sie die Website der Nachhilfeschule Eureka, die Turnier-App für Knury Knurów und unseren Beitragseditor für Facebook und LinkedIn kennen.",
     },
     guidesPage: {
       path: guidesPage.path,

@@ -7,7 +7,7 @@ const en: GuideDictionary = {
     description: "Compare a one-page site, a bilingual service site and a CRM-connected enquiry form. Separate build costs in PLN from hosting, translation and updates.",
     heading: "How much does a business website cost in Poland?",
     cta: "Get an itemised quote",
-    lead: "Use two comparable quotes in PLN to separate the build from hosting, translations and updates. Enter the figures below to compare the first year with the cost of keeping the site running.",
+    lead: "At notByte, a business website with up to five pages starts at PLN 4,900 excluding VAT. Allow around PLN 7,000 for a bilingual site with translations supplied or PLN 8,900 for a CRM-connected site. These are separate options. Compare two quotes and their renewal costs below.",
     sections: [
       {
         heading: "Which version are you pricing?",
@@ -109,7 +109,7 @@ const en: GuideDictionary = {
     description: "See how a prototype, proof of concept and MVP answer different questions for a booking product. Choose one decision to make before you spend more.",
     heading: "Proof of concept vs MVP for a new product",
     cta: "Choose a product test",
-    lead: "A proof of concept tests feasibility. An MVP tests real use. Start with a clickable prototype when the biggest unknown is whether a customer can find their way through the product.",
+    lead: "A proof of concept (PoC) tests whether the technology works. A minimum viable product (MVP) is the smallest version customers can actually use. To see if people can find their way around the screens, start with a clickable prototype.",
     sections: [
       {
         heading: "What could invalidate your idea?",
@@ -164,26 +164,26 @@ const en: GuideDictionary = {
                 heading: "How much time can the team reuse?",
                 paragraphs: [
                     "Time a few ordinary reports and one with missing figures. If a store sends its file late, record the wait separately from the time an analyst spends chasing the file and checking the totals again.",
-                    "Suppose the team produces 20 reports a month. If reviews and corrections average five minutes each, that frees up 20 × 15 minutes, or five hours. At £40 per hour, the team can use £200 worth of staff time elsewhere.",
+                    "Suppose the team produces 20 reports a month. If reviews and corrections average five minutes each, that frees up 20 × 15 minutes, or five hours. At €40 per hour, the team can use €200 worth of staff time elsewhere.",
                 ],
             },
             {
                 heading: "When does the project pay for itself?",
                 paragraphs: [
-                    "Assume setup costs £1,440 and licences and support come to £80 per month. That leaves a net monthly benefit of £120. Divide £1,440 by £120 to get a payback period of 12 months.",
+                    "Suppose setup costs €1,440 and licences and support come to €80 per month. That leaves €120 a month in time value after fees. If all five hours replace paid overtime, it takes 12 months to get your money back.",
                 ],
             },
             {
                 heading: "What is the return after two years?",
                 paragraphs: [
-                    "To calculate simple ROI on the initial investment, add up the monthly benefits after running costs, subtract the setup cost, divide by the setup cost and multiply by 100%.",
-                    "At 12 months the benefits just cover the investment, so ROI is 0%. At 24 months the net gain is 24 × £120 − £1,440 = £1,440. That gives a cumulative return of 100% on the original £1,440 over two years.",
+                    "Use the same period for benefits and all costs. Subtract setup and running costs from the value of time released, divide by the total cost and multiply by 100%. The calculator uses the same denominator.",
+                    "After 12 months you break even. After 24 months the time saved is worth €4,800. Costs total €1,440 + 24 × €80 = €3,360. That leaves €1,440, or a 42.86% return. If no spending falls, cash ROI is −100% even though the team has more time.",
                 ],
             },
             {
                 heading: "What if volume halves?",
                 paragraphs: [
-                    "With ten reports a month, the time released is worth £100. After fees, only £20 remains. Payback stretches to 72 months. Both examples assume constant rates and that the team can use all the time it saves. If payroll stays the same, identify the work those hours will cover before counting them as a benefit.",
+                    "With ten reports a month the time saved is worth €100. After fees only €20 remains. Payback based on that time stretches to 72 months. Cash payback takes just as long only if all the hours saved replace paid work.",
                 ],
             },
         ],
@@ -194,13 +194,13 @@ const en: GuideDictionary = {
             "One-off setup costs and a separate total for monthly charges.",
             "The work the team can take on and a date to measure the result.",
         ],
-        example: "Disconnect a store and see what stops the report from going out",
+        example: "Reconnect the missing shop and see when the report can go out",
     },
     "/poradniki/ocena-agenta-ai": {
         title: "How do you evaluate an AI support agent?",
         topic: "AI",
         description:
-            "Test an AI agent on delivery enquiries. Score 20 cases, check when a person should take over and spot mistakes that should stop a pilot.",
+            "Test an AI agent on 20 customer questions. Check when a person should take over, how much editing the drafts need and what should stop a pilot.",
         lead: "A customer wants to know where their parcel is. Two order numbers look alike and the message is missing a digit. When should the AI draft a reply, and when should a support specialist step in?",
         sections: [
             {
@@ -213,7 +213,7 @@ const en: GuideDictionary = {
             {
                 heading: "Keep some questions out of development",
                 paragraphs: [
-                    "Use fictional records and preserve the links between accounts and parcels. Keep all variations of one conversation in the same set. That leaves genuinely new situations to try after changing the instructions. Record the expected parcel status at the time of each test.",
+                    "Use fictional records and keep related versions of a conversation together. Save fresh examples for the next round. Time how long it takes to check and edit a draft, then compare that with writing a reply from scratch.",
                 ],
             },
             {
@@ -231,7 +231,7 @@ const en: GuideDictionary = {
             "The lookup tool refuses access to an order on a different account.",
             "Reviewers have scored wrong answers and missed handovers separately.",
         ],
-        example: "Remove the order number and see when support takes over",
+        example: "Add the missing order number and see how the reply changes",
     },
     "/poradniki/synchronizacja-erp-crm": {
         title: "How do you sync an online shop, ERP and CRM?",
@@ -268,7 +268,7 @@ const en: GuideDictionary = {
             "Retrying after a missing confirmation produces just one shipping document.",
             "After delayed updates arrive, the address matches the latest CRM version.",
         ],
-        example: "Duplicate a CRM record and see who resolves the match",
+        example: "Choose the right company from two matching CRM records",
     },
     "/poradniki/api-czy-robot": {
         title: "API or browser automation for invoices?",
@@ -305,82 +305,147 @@ const en: GuideDictionary = {
             "A count of missing and duplicate records after a restart.",
             "The name of the person who will resume imports if the portal changes.",
         ],
-        example: "Change an invoice total and see what the accounts team receives",
+        example: "Correct an invoice total and see what goes into the register",
     },
-    "/poradniki/kontrola-kodu-ai": {
-        title: "How can you review AI-generated code?",
-        topic: "Code review",
-        description:
-            "Review a match score check written by AI. Reproduce the error, test both teams’ scores and decide what evidence belongs in a code review.",
-        lead: "The official score is 82–76. A draft report says 82–78. The winner and the home score are both correct. How can you show that the AI-generated code lets this particular mistake through?",
-        sections: [
-            {
-                heading: "Write the rule from the editor’s perspective",
-                paragraphs: [
-                    "An editor can approve a post when both teams’ scores match the official record for that match. If the organiser has yet to confirm the result, the draft should wait. Those two conditions give the reviewer a way to assess both the code and its tests.",
-                ],
-            },
-            {
-                heading: "Make the test fail first",
-                paragraphs: [
-                    "In a controlled run, use a version that only checks the home score. Supply an official result of 82–76 and a draft of 82–78. The test should expect the draft to be blocked. If the code passes it to the editor, the test should fail.",
-                    "Read the failure message. An error loading the scoresheet would also interrupt the test, but it tells you nothing about the away score comparison. Look for both pairs of scores, the expected decision and the actual decision.",
-                ],
-            },
-            {
-                heading: "Change one detail at a time",
-                paragraphs: [
-                    "After the fix, repeat the case and try 83–76. This time only the home score differs. Include a matching 82–76 draft so an implementation that blocks everything will fail.",
-                    "Finally, remove the official result. The editor should see that confirmation is pending. Before merging, check that the change leaves the official record intact and that the tests define the expected results independently of the code under review.",
-                ],
-            },
+  "/poradniki/koszt-obslugi-faktury": {
+    title: "How much does it cost to process one invoice?",
+    topic: "Invoice processing",
+    description: "Work out cost per invoice for a batch of 300. Include OCR fees, checks and missing orders, then see when the first year of automation pays for itself.",
+    lead: "In this example, manual processing takes PLN 10.67 of staff time per invoice. With automation the ongoing cost is PLN 6, including software. How much ends up in the bank depends on which hours you can stop paying for.",
+    cta: "Discuss your invoice workflow",
+    sections: [
+      {
+        heading: "What should you count?",
+        paragraphs: [
+          "Use a full month of invoices. Count each invoice once, even if it arrived both by email and through a portal. Include time spent checking the second copy. If your scanning provider charges by page, count the pages it actually processed.",
+          "Time the work from receipt to approval. Include entering details, matching orders, chasing missing references and signing off. Record time spent waiting for purchasing separately. It delays payment but does not occupy a member of staff for the whole interval."
+        ]
+      },
+      {
+        heading: "How much work is left on 300 invoices?",
+        paragraphs: [
+          "At eight minutes per invoice and PLN 80 an hour, the team spends 40 hours a month, worth PLN 3,200. Now assume every invoice needs a 2.5-minute check. On 60 of them the purchase order is missing or the amounts differ. Each takes five more minutes to resolve.",
+          "The regular checks take 12.5 hours, exceptions add five and oversight adds two. That makes PLN 1,560 in staff time. Add a PLN 180 subscription and PLN 0.20 per invoice on average. The total is PLN 1,800, or PLN 6 per invoice before setup."
+        ]
+      },
+      {
+        heading: "Does the saving cover setup?",
+        paragraphs: [
+          "Suppose half the 20.5 hours released replace paid overtime. Payroll drops by PLN 820. After PLN 240 of monthly fees, that leaves PLN 580 a month. A PLN 5,000 setup leaves a positive cash balance of PLN 1,960 in year one. All figures exclude VAT.",
+          "With 240 invoices and an exception rate of 30% instead of 20%, year one ends PLN 1,016 down. If payroll stays flat in the first scenario, you spend PLN 7,880 in year one and free up time for work such as reconciling payments."
+        ]
+      }
+    ],
+    comparison: {
+      caption: "Two months with the same setup cost",
+      columns: [
+        "Sample month",
+        "300 invoices",
+        "240 invoices"
+      ],
+      rows: [
+        [
+          "Extra checks",
+          "60 (20%)",
+          "72 (30%)"
         ],
-        takeaway: "What evidence belongs in the review?",
-        checklist: [
-            "The 82–78 draft and the incorrect decision before the fix.",
-            "Results showing that both 82–78 and 83–76 are now blocked.",
-            "Confirmation that a matching 82–76 draft reaches the editor.",
-            "A separate result for the case without a confirmed score.",
+        [
+          "Hours released",
+          "20.5 h",
+          "14 h"
         ],
-        example: "See how the test catches an incorrect score",
+        [
+          "Running costs",
+          "PLN 240",
+          "PLN 228"
+        ],
+        [
+          "Year-one cash balance",
+          "+PLN 1,960",
+          "−PLN 1,016"
+        ]
+      ]
     },
-    "/poradniki/harness-testowy": {
-        title: "What is a test harness?",
-        topic: "Test harness",
-        description:
-            "See how a test harness uses controlled inputs to check a draft, record approval and count delivery attempts without publishing a real post.",
-        lead: "A test harness prepares data, runs a piece of software and compares its behaviour with an expected outcome. It is particularly useful when a live test would send a message or publish a post.",
-        sections: [
-            {
-                heading: "How do you set up a publishing test?",
-                paragraphs: [
-                    "Imagine a sports desk checking match reports. Prepare a copy of the scoresheet showing 82–76, a draft post and the editor’s approval status. Replace the publishing service with a local function that records each call and the content it receives.",
-                    "Before each run, clear the call history and restore the draft to its starting state. If the outcome depends on test order, check whether a previous run left an approval behind.",
-                ],
-            },
-            {
-                heading: "What should the harness record?",
-                paragraphs: [
-                    "For an incorrect draft of 82–78, the call history should be empty. A matching draft should also produce zero calls before approval. After the editor approves a correct draft, expect one call with the right text and match ID.",
-                    "Try approving the same post twice. The count should stay at one. This check can catch a duplicate delivery even if the screen shows a success message both times.",
-                ],
-            },
-            {
-                heading: "What still needs a separate test?",
-                paragraphs: [
-                    "The local function records what the application tried to send. To see whether an external service accepts the request, run an integration test in the provider’s test environment. Include a rejected submission and check whether the editor can see why it failed.",
-                ],
-            },
-        ],
-        takeaway: "Can you repeat the test reliably?",
-        checklist: [
-            "The harness restores the starting data without manual setup.",
-            "Each test begins with an empty call history.",
-            "The report shows both the call count and the content sent.",
-            "Changing the order of the tests leaves the results unchanged.",
-        ],
-        example: "See how the third test catches the away score error",
-    },
+    takeaway: "What to ask finance for",
+    checklist: [
+      "Invoice, page and duplicate counts for one month.",
+      "The percentage of exceptions and how long each takes.",
+      "Monthly fees, included pages and the price of extra pages.",
+      "Overtime or contractor costs the business could actually remove."
+    ],
+    example: "Try a duplicate invoice and one without a purchase order number"
+  },
+  "/poradniki/kontrola-kodu-ai": {
+    title: "How to review AI-generated code before launch",
+    topic: "Accepting software",
+    description: "Ask your software supplier for evidence that a fix works. Use two invoices to check a currency mismatch, review time and the cost of corrections.",
+    lead: "Ask the developer to show you one action the software should refuse. An order for PLN 820 and an invoice for EUR 820 have the same number on the screen. A check that ignores the currency could send the wrong invoice for approval.",
+    sections: [
+      {
+        heading: "What should the software do?",
+        paragraphs: [
+          "Write down the decision with the person who makes it today. In this example the order reference, amount and currency must match before the document goes for approval. Finance investigates mismatches. Recording an invoice and paying it are separate actions."
+        ]
+      },
+      {
+        heading: "What should the developer show you?",
+        paragraphs: [
+          "Use sample records. Start with the earlier version letting EUR 820 through. Try the same data after the fix. The invoice should stop with a clear reason. Try PLN 820 as well, so you know the new rule doesn’t block every invoice.",
+          "A developer should review the changed files and the test assumptions. If AI drafted both the change and its tests, check the expected outcome against the rule finance gave you."
+        ]
+      },
+      {
+        heading: "Did AI reduce the cost of the change?",
+        paragraphs: [
+          "Compare similar tasks from request to acceptance. Count time spent reviewing, correcting and handling problems after launch as well as writing code. For a fixed quote, check what happens if the team finds a mistake after sign-off."
+        ]
+      }
+    ],
+    takeaway: "What should you keep?",
+    checklist: [
+      "The failing example and the corrected decision on the same input.",
+      "A matching document that still reaches approval.",
+      "The reviewer’s name and the test results.",
+      "A way to undo the change and a contact if you need help."
+    ],
+    example: "See how we check changes with your team"
+  },
+  "/poradniki/harness-testowy": {
+    title: "Regression testing. Will an update duplicate orders?",
+    topic: "Regression testing",
+    description: "Find out what a test harness checks, how to spot duplicate orders and which evidence to ask your supplier for before releasing a software update.",
+    lead: "A customer clicks Place order twice. The screen shows one confirmation. How many picking requests did the warehouse get? A regression test checks that familiar tasks still work after an update, before anyone packs a second parcel.",
+    sections: [
+      {
+        heading: "Which cases are worth repeating?",
+        paragraphs: [
+          "Start with mistakes that cost the most to put right. Ask support for the last duplicate shipment, incorrect invoice or missing refund. Agree on the records each system should hold after a successful transaction."
+        ]
+      },
+      {
+        heading: "What is a test harness?",
+        paragraphs: [
+          "A test harness is a set of tools for repeating a controlled check. It sets up a fictional order, runs the application and records what it would send to the warehouse. It restores the starting point before each run.",
+          "Compare a single click with a double click. Both should produce one picking request. Now place two separate orders for the same product. The warehouse should get both."
+        ]
+      },
+      {
+        heading: "What should you ask before release?",
+        paragraphs: [
+          "A stand-in warehouse can show what the app tried to send. Ask for a second check in the warehouse provider’s test environment. If the acknowledgement never arrives, a retry may call the service twice. There should still be one picking request.",
+          "Record the time for a manual check, how often you release changes and what it costs to maintain the test. For a one-off release a manual check may cost less. For frequent updates compare the yearly totals."
+        ]
+      }
+    ],
+    takeaway: "What should the report show?",
+    checklist: [
+      "One picking request after a double click.",
+      "Two requests after two independent purchases.",
+      "Matching order references after a lost acknowledgement and retry.",
+      "The warehouse test result and the person who will act on failures."
+    ],
+    example: "How we check a fix with you"
+  },
 };
 
 export default en;

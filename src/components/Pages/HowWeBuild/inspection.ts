@@ -1,7 +1,6 @@
 import { palette, withAlpha } from "@/lib/constants/palette";
 import { fontFamily } from "@/lib/fonts";
 import { textFor, type Locale } from "@/lib/i18n";
-import { previewPost, testBuild } from "@/lib/scoreCheck";
 import { colorFade, ease, glow, path, rect, type Point, type View } from "./geometry";
 
 const { coral, periwinkle, night, purple, violet, "coral-red": red } = palette;
@@ -14,10 +13,8 @@ const passGlow = colorFade(coral[400], 0.45);
 const failGlow = colorFade(red[600], 0.86);
 const panelGlow = colorFade(violet[500], 0.59);
 
-const firstRun = testBuild(true).checks;
-const rerun = testBuild(false).checks;
-const original = previewPost(true);
-const corrected = previewPost(false);
+const firstRun = [true, true, false];
+const rerun = [true, true, true];
 
 export function scan(v: View, t: number, failedRun: boolean, opacity: number) {
   if (opacity <= 0) return;
@@ -67,7 +64,7 @@ export function scan(v: View, t: number, failedRun: boolean, opacity: number) {
     }
   }
   // Show the actual result of each example in the harness.
-  checks.forEach(({ passed }, i) => {
+  checks.forEach((passed, i) => {
     const x = 320 + 46 * (i - (checks.length - 1) / 2);
     const shown = ease(sweep, i + 0.85, i + 1);
     const pos: Point = [x, 43];
@@ -93,8 +90,8 @@ export function scan(v: View, t: number, failedRun: boolean, opacity: number) {
 
 export function editorPreview(ctx: View["ctx"], t: number, reveal: number, lang: Locale) {
   if (!reveal) return;
-  const draft = t < 0.52 ? original : corrected;
-  const accent = draft.blocked ? red[400] : coral[300];
+  const reviewing = t < 0.52;
+  const accent = reviewing ? red[400] : coral[300];
   ctx.save();
   ctx.globalAlpha = reveal;
   const y = 206 + 96 * (1 - reveal);
@@ -114,23 +111,25 @@ export function editorPreview(ctx: View["ctx"], t: number, reveal: number, lang:
   ctx.textAlign = "center";
   ctx.fillStyle = violet[200];
   ctx.font = "600 16px ui-monospace, monospace";
-  ctx.fillText(textFor(lang, "PODGLĄD WPISU", "POST PREVIEW", "BEITRAGSVORSCHAU"), 0, -109);
+  ctx.fillText(textFor(lang, "WSPÓLNA OCENA", "YOUR REVIEW", "PRÜFUNG IM TEAM"), 0, -109);
   path(ctx, [[-99, -90], [99, -90]], undefined, periwinkle[500]);
   ctx.fillStyle = palette.white;
   ctx.font = `500 18px ${fontFamily}`;
-  ctx.fillText("Falcons – Wolves", 0, -62);
-  ctx.font = "bold 48px ui-monospace, monospace";
+  ctx.fillText(textFor(lang, "Próba z zespołem", "Team test", "Praxistest"), 0, -55, 202);
+  ctx.font = `600 26px ${fontFamily}`;
   ctx.fillStyle = accent;
-  ctx.fillText(draft.score, 0, 4);
+  ctx.fillText(reviewing
+    ? textFor(lang, "W toku", "In review", "In Prüfung")
+    : textFor(lang, "Gotowe", "Ready", "Bereit"), 0, -3, 202);
   for (const [i, width] of [162, 146, 98].entries()) {
     path(ctx, rect(-81 + width / 2, 25 + i * 12, width, 5), periwinkle[500]);
   }
   path(ctx, rect(0, 94, 194, 40, 4), accent);
   ctx.fillStyle = purple[900];
   ctx.font = `600 16px ${fontFamily}`;
-  const action = draft.blocked
-    ? textFor(lang, "Sprawdź wynik", "Check score", "Ergebnis prüfen")
-    : textFor(lang, "Do akceptacji", "For approval", "Zur Freigabe");
+  const action = reviewing
+    ? textFor(lang, "Zgłoś uwagi", "Give feedback", "Feedback geben")
+    : textFor(lang, "Zatwierdź start", "Approve launch", "Start freigeben");
   ctx.fillText(action, 0, 100);
   ctx.restore();
 }

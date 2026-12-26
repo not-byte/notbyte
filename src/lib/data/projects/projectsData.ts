@@ -1,9 +1,56 @@
-import type { Locale } from "@/lib/i18n";
+import { textFor, type Locale } from "@/lib/i18n";
 import type { ProjectData, SmallProject } from "@/lib/model/project";
 import { getSmallProjects, tournamentPhoto } from "./smallProjectsData";
 import { getTournamentCollaborators } from "./tournamentCollaborators";
 
 type ProjectDetails = Omit<ProjectData, keyof SmallProject>;
+
+function eurekaDetails(lang: Locale): ProjectDetails {
+  const t = textFor.bind(null, lang);
+  return {
+    pageTitle: t("Strona internetowa dla Eureki w Gliwicach", "A website for Eureka tutoring in Gliwice", "Website für die Nachhilfeschule Eureka in Gliwice"),
+    heading: t("Eureka. Od wyboru zajęć do zapisu", "Eureka. Finding the right class", "Eureka. Den passenden Kurs finden"),
+    description: t(
+      "Dla Eureki w Gliwicach stworzyliśmy stronę, na której rodzic może porównać zajęcia, sprawdzić, jak wygląda nauka, i skontaktować się ze szkołą.",
+      "We built a website for Eureka in Gliwice where parents can compare tutoring and exam preparation, see how classes work and contact the school.",
+      "Für Eureka in Gliwice haben wir eine Website entwickelt, auf der Eltern Nachhilfe und Prüfungskurse vergleichen und die Schule direkt erreichen können.",
+    ),
+    storyHeadings: [
+      [t("Czego szuka rodzic?", "What brings a parent to the site?", "Was suchen Eltern?"), t("Wybór zajęć", "Choosing a class", "Kurswahl")],
+      [t("Jak pokazaliśmy ofertę?", "How did we organise the courses?", "Wie sind die Kurse aufgebaut?"), t("Trzy osobne ścieżki", "Three routes through the site", "Drei Wege zum Kurs")],
+      [t("Co dzieje się po wyborze?", "What happens after a choice?", "Wie geht es weiter?"), t("Bezpośredni kontakt z Eureką", "A conversation with Eureka", "Direkter Kontakt zu Eureka")],
+    ],
+    sectionTitle: "Eureka",
+    challenge: t(
+      "Rodzic szukający pomocy z bieżącym materiałem ma inne pytania niż maturzysta. Pierwszy chce wiedzieć, czy można uczyć się indywidualnie. Drugi sprawdza, jak duża będzie grupa i do jakiego egzaminu przygotowuje kurs.",
+      "A parent looking for help with this week’s homework wants to know if one-to-one tutoring is available. A student preparing for an exam needs to check which exam a course covers and how many people will be in the group.",
+      "Wer Hilfe beim aktuellen Schulstoff sucht, möchte wissen, ob Einzelunterricht möglich ist. Vor einer Prüfung zählen dagegen die Gruppengröße und die Frage, auf welche Prüfung der Kurs vorbereitet.",
+    ),
+    solution: t(
+      "Już na stronie głównej można wybrać korepetycje, egzamin ósmoklasisty albo maturę. Każdy rodzaj zajęć ma własną stronę z opisem dla ucznia. Na telefonie te same trzy opcje są też w menu.",
+      "The homepage separates regular tutoring, the Polish eighth-grade exam and the Matura school-leaving exam. Each has a dedicated page that families can share. The same three choices appear in the mobile menu.",
+      "Von der Startseite geht es direkt zur Nachhilfe, zur polnischen Achtklässlerprüfung oder zur Matura. Für jedes Angebot gibt es eine eigene Seite. Dieselben drei Möglichkeiten finden Eltern im mobilen Menü.",
+    ),
+    outcome: t(
+      "Każda z trzech ofert prowadzi do jednej strony kontaktowej. Z telefonu można od razu zadzwonić, otworzyć trasę albo wybrać pocztę do napisania wiadomości. Termin rodzina ustala bezpośrednio ze szkołą.",
+      "All three pages lead to the same contact screen. On a phone, parents can call, open directions or choose an email app. The school and the family agree on a time together.",
+      "Alle drei Angebote führen zur gleichen Kontaktseite. Am Smartphone können Eltern anrufen, die Route öffnen oder ein E-Mail-Programm wählen. Den Termin vereinbaren sie direkt mit der Schule.",
+    ),
+    technologies: "Next.js, React, CSS, Docker",
+    bannerUrl: "/projects/eureka/home.jpg",
+    bannerAlt: t("Strona główna Eureki w Gliwicach", "Eureka tutoring homepage", "Startseite der Nachhilfeschule Eureka"),
+    demoHint: t("Podgląd polskiej strony na telefonie i komputerze.", "Desktop and mobile views of the Polish website.", "Ansicht der polnischen Website am Computer und Smartphone."),
+    linkLabel: t("Zobacz stronę Eureki", "Explore the Eureka website", "Eurekas Website ansehen"),
+    question: t("Jak klienci wybierają usługę w Twojej firmie?", "How do customers choose a service on your site?", "Wie finden Ihre Kunden das passende Angebot?"),
+    estimate: { href: "/tworzenie-stron#wycena", label: t("Wyceń podobną stronę", "Price a similar website", "Ähnliche Website anfragen") },
+    related: [
+      { href: "/tworzenie-stron", label: t("Strony internetowe dla firm", "Business websites", "Firmenwebsites") },
+      { href: "/poradniki/ile-kosztuje-strona-internetowa", label: t("Ile kosztuje strona firmowa?", "What does a website cost?", "Was kostet eine Website?") },
+    ],
+    collaborators: [],
+    gallery: [],
+  };
+}
 
 function tournamentDetails(lang: Locale): ProjectDetails {
   const copy = {
@@ -176,7 +223,7 @@ function postManagerDetails(lang: Locale): ProjectDetails {
 }
 
 const projectStart = { pl: "Początek prac", en: "Work started", de: "Projektstart" };
-const details = { tournament: tournamentDetails, post_manager: postManagerDetails };
+const details = { tournament: tournamentDetails, eureka: eurekaDetails, post_manager: postManagerDetails };
 
 export function getProjects(lang: Locale): ProjectData[] {
   return getSmallProjects(lang).map(card => ({ ...card, ...details[card.id](lang) }));

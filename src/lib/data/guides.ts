@@ -24,7 +24,7 @@ export const guides = [
     description: "Porównaj wizytówkę, rozbudowaną ofertę i stronę połączoną z CRM. Sprawdź koszty jednorazowe, opłaty roczne i listę pytań do wykonawcy.",
     heading: "Ile kosztuje strona internetowa dla firmy?",
     cta: "Poproś o wycenę swojego wariantu",
-    lead: "Żeby porównać koszt strony firmowej, poproś o ten sam zakres w dwóch ofertach. Wpisz kwoty netto w PLN do tabeli poniżej i sprawdź, ile zapłacisz na starcie oraz w kolejnym roku.",
+    lead: "W notByte strona firmowa do pięciu podstron zaczyna się od 4 900 zł netto. Wariant dwujęzyczny z gotowymi tłumaczeniami to orientacyjnie 7 000 zł, a strona z CRM 8 900 zł. To trzy osobne warianty. Poniżej porównasz też koszt utrzymania dwóch ofert.",
     sections: [
       {
         heading: "Jakiego zakresu potrzebujesz?",
@@ -84,7 +84,7 @@ export const guides = [
         subtitle: "Lista zadań i liczba powtórzeń",
         paragraphs: [
           "W skrzynce zapisz czas wyszukania zamówienia i przygotowania odpowiedzi. Przy fakturze policz przepisanie danych i sprawdzenie numeru zamówienia. Przy raporcie uwzględnij połączenie plików i korekty.",
-          "W poniższym przykładzie faktury pochłaniają najwięcej czasu, ale to raport może być najprostszą próbą. Pliki mają stały układ, sumę można sprawdzić, a raport przed wysłaniem obejrzy jedna osoba.",
+          "W przykładowym tygodniu z tabeli faktury pochłaniają najwięcej czasu, ale to raport może być najprostszą próbą. Pliki mają stały układ, sumę można sprawdzić, a raport przed wysłaniem obejrzy jedna osoba.",
         ],
       },
       {
@@ -130,7 +130,7 @@ export const guides = [
     description: "Porównaj makietę, próbę techniczną i pierwszą wersję produktu na przykładzie rezerwacji. Zobacz, do jakiej decyzji prowadzi każdy z tych testów.",
     heading: "Proof of concept a MVP. Jak wybrać właściwy test?",
     cta: "Dobierz zakres testu",
-    lead: "PoC odpowiada na pytanie, czy rozwiązanie jest wykonalne. MVP sprawdza, czy klient z niego skorzysta. Gdy problemem jest sam układ ekranu, zacznij od prototypu.",
+    lead: "Proof of concept (PoC) sprawdza, czy pomysł da się zrealizować. MVP (minimum viable product) to najprostsza wersja produktu, z której klient może naprawdę skorzystać. Jeśli chcesz tylko sprawdzić, czy poradzi sobie na ekranie, zacznij od klikalnego prototypu.",
     sections: [
       {
         heading: "Co trzeba sprawdzić?",
@@ -192,20 +192,20 @@ export const guides = [
             {
                 heading: "Kiedy wdrożenie się zwróci?",
                 paragraphs: [
-                    "Załóżmy, że uruchomienie kosztuje 3 600 zł, a licencje i utrzymanie 200 zł miesięcznie. Po odjęciu opłat zostaje 300 zł korzyści miesięcznie. Podziel 3 600 zł przez 300 zł, a otrzymasz okres zwrotu równy 12 miesiącom.",
+                    "Załóżmy, że uruchomienie kosztuje 3 600 zł, a licencje i utrzymanie 200 zł miesięcznie. Wartość czasu po opłatach to 300 zł miesięcznie. Przy założeniu, że każda godzina zastępuje płatne nadgodziny, wydatek zwróci się po 12 miesiącach.",
                 ],
             },
             {
-                heading: "Co oznacza 100% ROI po dwóch latach?",
+                heading: "Jak policzyć ROI po dwóch latach?",
                 paragraphs: [
-                    "Liczymy prosty zwrot z początkowej inwestycji. Od sumy miesięcznych korzyści po opłatach odejmij koszt uruchomienia. Wynik podziel przez koszt uruchomienia i pomnóż przez 100%.",
-                    "Po roku 12 × 300 zł pokrywa koszt wdrożenia, więc ROI wynosi 0%. Po dwóch latach zostaje 24 × 300 zł − 3 600 zł = 3 600 zł. To 100% zwrotu z początkowej kwoty w ciągu dwóch lat.",
+                    "Policz wszystkie koszty w tym samym okresie. Od wartości odzyskanego czasu odejmij wdrożenie i opłaty. Wynik podziel przez sumę tych kosztów i pomnóż przez 100%. Tak samo liczy kalkulator.",
+                    "Po roku wpływ na gotówkę wynosi 0 zł. Po dwóch latach odzyskany czas jest wart 12 000 zł. Koszty to 3 600 zł + 24 × 200 zł = 8 400 zł. Zostaje 3 600 zł, czyli 42,86% ROI. Jeśli firma nie ograniczy żadnych wydatków, sam zwrot gotówkowy wyniesie −100%, choć zespół nadal zyska czas.",
                 ],
             },
             {
                 heading: "Co zmieni spadek liczby raportów?",
                 paragraphs: [
-                    "Przy dziesięciu raportach miesięcznie wartość czasu spada do 250 zł. Po opłatach zostaje 50 zł, więc zwrot zajmie 72 miesiące. Oba warianty zakładają stałe koszty i wykorzystanie całego odzyskanego czasu. Jeśli stała pensja się nie zmieni, wskaż, jakie zadanie pracownik przejmie w wolnych godzinach.",
+                    "Przy dziesięciu raportach miesięcznie wartość czasu spada do 250 zł. Po opłatach zostaje 50 zł, więc zwrot według wartości czasu zajmie 72 miesiące. Zwrot w gotówce nastąpi w tym samym terminie tylko wtedy, gdy wszystkie te godziny zastąpią płatną pracę.",
                 ],
             },
         ],
@@ -218,7 +218,7 @@ export const guides = [
         ],
         example: {
             path: "/#sales-reporting",
-            name: "Odłącz sklep i sprawdź, co wstrzymuje wysyłkę raportu",
+            name: "Podłącz brakujący sklep i sprawdź, kiedy raport trafi do wysyłki",
         },
         services: ["/automatyzacja-procesow"],
         path: "/poradniki/zwrot-z-automatyzacji" as const,
@@ -227,7 +227,7 @@ export const guides = [
         title: "Jak sprawdzić skuteczność agenta AI?",
         topic: "AI",
         description:
-            "Przetestuj agenta AI na pytaniach o dostawę. Zobacz, jak ocenić 20 odpowiedzi, wykryć pomyłki w numerach zamówień i ustalić warunki pilotażu.",
+            "Oceń 20 odpowiedzi agenta AI na pytania klientów. Sprawdź, co przekazać konsultantowi, jak zmierzyć czas korekty i kiedy wstrzymać pilotaż.",
         lead: "Klient pyta o swoją paczkę. W systemie są dwa podobne numery zamówień, a w wiadomości brakuje jednej cyfry. Kiedy agent może przygotować odpowiedź, a kiedy powinien poprosić konsultanta o pomoc?",
         sections: [
             {
@@ -240,7 +240,7 @@ export const guides = [
             {
                 heading: "Zachowaj osobny zestaw pytań",
                 paragraphs: [
-                    "Użyj fikcyjnych danych i zachowaj relacje między kontami a przesyłkami. Warianty jednej rozmowy trzymaj w tym samym zestawie, żeby po zmianie instrukcji ocenić agenta na nowych sytuacjach. Zapisz oczekiwany status paczki na chwilę testu.",
+                    "Użyj fikcyjnych danych. Warianty jednej rozmowy trzymaj w tym samym zestawie, żeby po zmianie instrukcji ocenić agenta na nowych sytuacjach. Zmierz też czas weryfikacji i poprawiania odpowiedzi. Porównaj go z przygotowaniem odpowiedzi od zera.",
                 ],
             },
             {
@@ -260,7 +260,7 @@ export const guides = [
         ],
         example: {
             path: "/#order-lookup",
-            name: "Usuń numer zamówienia i sprawdź, kiedy sprawę przejmuje konsultant",
+            name: "Dodaj numer zamówienia i sprawdź, co zmieni się w odpowiedzi",
         },
         services: ["/agenci-ai"],
         path: "/poradniki/ocena-agenta-ai" as const,
@@ -302,7 +302,7 @@ export const guides = [
         ],
         example: {
             path: "/#crm",
-            name: "Powiel wpis w CRM i sprawdź, kto wybiera właściwą firmę",
+            name: "Wybierz właściwą firmę spośród dwóch wpisów w CRM",
         },
         services: ["/integracje-systemow"],
         path: "/poradniki/synchronizacja-erp-crm" as const,
@@ -344,95 +344,165 @@ export const guides = [
         ],
         example: {
             path: "/#invoice-validation",
-            name: "Zmień kwotę na fakturze i sprawdź, co zobaczy księgowość",
+            name: "Popraw kwotę na fakturze i sprawdź, co trafi do rejestru",
         },
         services: ["/integracje-systemow"],
         path: "/poradniki/api-czy-robot" as const,
     },
-    {
-        title: "Jak sprawdzić kod wygenerowany przez AI?",
-        topic: "Code review",
-        description:
-            "Sprawdź kod wygenerowany przez AI na przykładzie wyniku meczu. Odtwórz błąd w punktacji gości i zobacz, jak udokumentować poprawkę.",
-        lead: "Oficjalny wynik to 82–76, a w szkicu relacji widnieje 82–78. Zwycięzca się zgadza, punkty gospodarzy też. Jak wykazać, że kod wygenerowany przez AI przepuszcza właśnie taki błąd?",
-        sections: [
-            {
-                heading: "Zapisz regułę językiem redaktora",
-                paragraphs: [
-                    "Redaktor może zatwierdzić wpis, gdy punkty obu drużyn zgadzają się z oficjalnym protokołem tego meczu. Jeśli organizator jeszcze nie zatwierdził wyniku, szkic powinien poczekać. Te dwa warunki dają recenzentowi punkt odniesienia do oceny kodu i testów.",
-                ],
-            },
-            {
-                heading: "Najpierw pokaż, że test zawodzi",
-                paragraphs: [
-                    "W kontrolowanej próbie uruchom wersję sprawdzającą wyłącznie punkty gospodarzy. Podaj protokół 82–76 i szkic 82–78. Test ma wymagać zablokowania szkicu. Jeśli program dopuszcza go do akceptacji, test powinien zgłosić błąd.",
-                    "Sprawdź komunikat. Awaria podczas wczytywania protokołu również przerwie test, ale nie pokaże, czy program porównał punkty gości. W raporcie powinny znaleźć się obie pary liczb oraz oczekiwana i faktyczna decyzja.",
-                ],
-            },
-            {
-                heading: "Zmień tylko jedną rzecz naraz",
-                paragraphs: [
-                    "Po poprawce powtórz próbę i sprawdź jeszcze 83–76. W tym przypadku różnią się wyłącznie punkty gospodarzy. Podaj też prawidłowe 82–76, żeby wykluczyć rozwiązanie blokujące każdy wpis.",
-                    "Na koniec wycofaj oficjalny wynik. Redaktor powinien zobaczyć, że czeka na potwierdzenie. Przed połączeniem zmian przejrzyj, czy poprawka pozostawia protokół bez zmian i czy testy korzystają z niezależnie zapisanych oczekiwań.",
-                ],
-            },
+  {
+    path: "/poradniki/koszt-obslugi-faktury" as const,
+    services: ["/automatyzacja-obiegu-faktur", "/automatyzacja-procesow", "/integracje-systemow"],
+    title: "Ile kosztuje obsługa jednej faktury?",
+    topic: "Faktury",
+    description: "Porównaj koszt pracy i opłat za OCR dla 300 faktur. Zobacz, jak duplikaty, brak numeru zamówienia i mniejsza liczba dokumentów zmieniają opłacalność.",
+    lead: "W przykładowym zespole ręczna obsługa jednej faktury kosztuje 10,67 zł czasu pracy. Po zmianie wychodzi 6 zł z opłatami bieżącymi. Ile z tej różnicy zostanie na koncie firmy, zależy od tego, za które godziny przestaniesz płacić.",
+    cta: "Omów obieg faktur",
+    sections: [
+      {
+        heading: "Co policzyć od wpływu faktury do akceptacji?",
+        paragraphs: [
+          "Weź dokumenty z pełnego miesiąca. Policz unikalne faktury i zaznacz powtórki, które przyszły inną drogą. Duplikat oznacza dodatkową pracę, ale nie kolejną fakturę w mianowniku. Gdy OCR rozlicza strony, zanotuj też liczbę przetworzonych stron.",
+          "W kilku zwykłych i trudniejszych sprawach zmierz czas wpisywania danych, szukania zamówienia, korespondencji i zatwierdzenia. Czekanie na odpowiedź kupca wydłuża obieg, choć w tym czasie księgowa może pracować nad inną fakturą. Zapisz te dwa czasy osobno."
+        ]
+      },
+      {
+        heading: "Ile pracy zostaje przy 300 fakturach?",
+        paragraphs: [
+          "Załóżmy 8 minut pracy na fakturę i 80 zł za godzinę. Miesięcznie wychodzi 40 godzin, czyli 3 200 zł. Po automatyzacji każda faktura wymaga 2,5 minuty kontroli. Przy 60 dokumentach brakuje numeru zamówienia albo nie zgadza się kwota. Wyjaśnienie zajmuje po 5 dodatkowych minut.",
+          "Kontrola to 12,5 godziny, wyjątki kolejne 5 godzin, a nadzór nad obiegiem 2 godziny. Praca kosztuje 1 560 zł. Dodaj 180 zł abonamentu i średnio 20 gr za dokument. Razem 1 800 zł, czyli 6 zł na fakturę przed kosztem wdrożenia."
+        ]
+      },
+      {
+        heading: "Czy oszczędność pokryje wdrożenie?",
+        paragraphs: [
+          "W przykładzie połowa z 20,5 odzyskanych godzin zastępuje płatne nadgodziny. To 820 zł mniej na liście płac. Po odjęciu 240 zł opłat pozostaje 580 zł miesięcznie. Przy wdrożeniu za 5 000 zł netto bilans po roku wynosi 1 960 zł.",
+          "Jeśli przyjdzie 240 faktur, a wyjątki wzrosną z 20% do 30%, roczny bilans spada do −1 016 zł. Jeśli pensje i nadgodziny w ogóle się nie zmienią, koszt gotówkowy pierwszego wariantu wyniesie 7 880 zł w pierwszym roku. Zespół zyska czas na uzgadnianie płatności."
+        ]
+      }
+    ],
+    comparison: {
+      caption: "Dwa warianty przy tym samym koszcie wdrożenia",
+      columns: [
+        "Przykładowy miesiąc",
+        "300 faktur",
+        "240 faktur"
+      ],
+      rows: [
+        [
+          "Dodatkowego sprawdzenia wymaga",
+          "60 (20%)",
+          "72 (30%)"
         ],
-        takeaway: "Co dołączyć do przeglądu kodu?",
-        checklist: [
-            "Przykład 82–78 z opisem błędnej decyzji przed poprawką.",
-            "Wynik prób 82–78 i 83–76 po zmianie, z blokadą obu szkiców.",
-            "Potwierdzenie, że zgodny wpis 82–76 trafia do redaktora.",
-            "Osobny wynik próby bez zatwierdzonego protokołu.",
+        [
+          "Odzyskane godziny",
+          "20,5 h",
+          "14 h"
         ],
-        example: {
-            path: "/how-we-build#test",
-            name: "Zobacz, jak test wykrywa błąd wyniku",
-        },
-        services: ["/tworzenie-aplikacji"],
-        path: "/poradniki/kontrola-kodu-ai" as const,
+        [
+          "Opłaty miesięczne",
+          "240 zł",
+          "228 zł"
+        ],
+        [
+          "Bilans po roku",
+          "+1 960 zł",
+          "−1 016 zł"
+        ]
+      ]
     },
-    {
-        title: "Czym jest harness testowy?",
-        topic: "Test harness",
-        description:
-            "Harness testowy pozwala powtarzać próby na kontrolowanych danych. Zobacz, jak sprawdzić akceptację wpisu i liczbę wysyłek bez publikacji w sieci.",
-        lead: "Harness testowy to zestaw narzędzi, który przygotowuje dane, uruchamia sprawdzany fragment aplikacji i porównuje jego zachowanie z oczekiwaniami. Przydaje się, gdy każda prawdziwa próba wysłałaby wiadomość lub opublikowała wpis.",
-        sections: [
-            {
-                heading: "Jak przygotować próbę publikacji?",
-                paragraphs: [
-                    "Załóżmy, że redakcja chce sprawdzać relacje z meczów. Przygotuj kopię protokołu z wynikiem 82–76, treść szkicu i informację o decyzji redaktora. W miejsce usługi publikacji podłącz lokalną funkcję, która zapisuje każde wywołanie i przekazaną treść.",
-                    "Przed każdą próbą wyczyść historię wywołań i odtwórz początkowy stan szkicu. Jeśli zmiana kolejności testów wpływa na wynik, sprawdź, czy poprzednia próba zostawiła zapisaną akceptację.",
-                ],
-            },
-            {
-                heading: "Jakiego śladu szukać po próbie?",
-                paragraphs: [
-                    "Dla błędnego szkicu 82–78 historia ma być pusta. Prawidłowy szkic również czeka na zgodę redaktora. Dopiero po zatwierdzeniu wpisu oczekujesz jednego wywołania z odpowiednią treścią i identyfikatorem meczu.",
-                    "Spróbuj kliknąć akceptację drugi raz. Przy jednym zatwierdzonym wpisie licznik powinien nadal wskazywać jeden. Taki test wykryje podwójną wysyłkę nawet wtedy, gdy ekran pokazuje poprawny komunikat.",
-                ],
-            },
-            {
-                heading: "Co pozostaje do sprawdzenia?",
-                paragraphs: [
-                    "Lokalna funkcja potwierdza zamiar wysyłki. Żeby sprawdzić, czy zewnętrzny serwis przyjmie dane, wykonaj osobną próbę integracyjną w jego środowisku testowym. Uwzględnij odmowę przyjęcia wpisu i sprawdź, czy redaktor widzi przyczynę.",
-                ],
-            },
-        ],
-        takeaway: "Po czym poznać powtarzalny test?",
-        checklist: [
-            "Dane początkowe można odtworzyć bez ręcznego ustawiania aplikacji.",
-            "Historia wysyłek jest pusta przed każdą próbą.",
-            "Raport pokazuje liczbę wywołań i przekazaną treść.",
-            "Zmiana kolejności prób nie zmienia ich wyników.",
-        ],
-        example: {
-            path: "/how-we-build#test",
-            name: "Zobacz, jak trzeci test wykrywa błąd w punktach gości",
-        },
-        services: ["/mvp-prototypy"],
-        path: "/poradniki/harness-testowy" as const,
-    },
+    takeaway: "Co zebrać z księgowości?",
+    checklist: [
+      "Liczbę faktur, stron i powtórek z jednego miesiąca.",
+      "Udział wyjątków oraz czas potrzebny na ich wyjaśnienie.",
+      "Koszt abonamentu, limit stron i cenę po przekroczeniu limitu.",
+      "Kwotę nadgodzin lub pracy zewnętrznej, z której można zrezygnować."
+    ],
+    example: {
+      path: "/automatyzacja-obiegu-faktur#demo",
+      name: "Sprawdź duplikat i fakturę bez numeru zamówienia"
+    }
+  },
+  {
+    path: "/poradniki/kontrola-kodu-ai" as const,
+    services: ["/tworzenie-aplikacji", "/automatyzacja-procesow"],
+    title: "Jak sprawdzić kod wygenerowany przez AI?",
+    topic: "Odbiór oprogramowania",
+    description: "Odbierasz aplikację tworzoną z AI? Sprawdź, jak poprosić wykonawcę o dowód poprawki, test waluty faktury i listę zmian przed wdrożeniem.",
+    lead: "Poproś wykonawcę o pokazanie jednej rzeczy, której aplikacja ma odmówić. Jeśli zamówienie opiewa na 820 zł, faktura na 820 euro powinna trafić do wyjaśnienia. Obie kwoty wyglądają poprawnie, dopóki ktoś nie sprawdzi waluty.",
+    sections: [
+      {
+        heading: "Co uzgodnić przed odbiorem?",
+        paragraphs: [
+          "Opisz decyzję językiem osoby, która będzie korzystać z systemu. W tym przykładzie zgodny numer zamówienia, kwota i waluta pozwalają przekazać dokument do zatwierdzenia. Rozbieżność trafia do księgowości. Zapis dokumentu i wykonanie płatności to osobne czynności."
+        ]
+      },
+      {
+        heading: "O co poprosić na pokazie poprawki?",
+        paragraphs: [
+          "Uruchomcie próbę na kopii danych. Najpierw niech wykonawca pokaże, że wcześniejsza wersja przepuszczała 820 EUR. Po poprawce to samo wejście ma zatrzymać dokument i wyjaśnić przyczynę. Na koniec sprawdźcie zgodne 820 PLN, żeby wykluczyć blokowanie każdej faktury.",
+          "Ktoś z zespołu technicznego powinien sprawdzić zmienione pliki i założenia testu. Jeśli AI przygotowało i zmianę, i test, porównajcie oczekiwany wynik z regułą podaną przez księgowość."
+        ]
+      },
+      {
+        heading: "Czy AI obniżyło koszt zmiany?",
+        paragraphs: [
+          "Porównaj podobne zadania od zgłoszenia do odbioru. Do czasu pisania kodu dodaj przegląd, poprawki i zgłoszenia po wdrożeniu. Przy cenie stałej sprawdź, czy umowa uwzględnia poprawę błędu ujawnionego po odbiorze."
+        ]
+      }
+    ],
+    takeaway: "Jakie dowody zachować?",
+    checklist: [
+      "Przykład błędu przed zmianą i poprawną decyzję po niej.",
+      "Zgodny dokument, który nadal można zatwierdzić.",
+      "Nazwisko osoby, która sprawdziła kod, oraz wynik prób.",
+      "Sposób cofnięcia zmiany i kontakt w razie problemu."
+    ],
+    example: {
+      path: "/how-we-build#test",
+      name: "Jak sprawdzamy poprawki z Twoim zespołem"
+    }
+  },
+  {
+    path: "/poradniki/harness-testowy" as const,
+    services: ["/tworzenie-aplikacji", "/mvp-prototypy", "/integracje-systemow"],
+    title: "Testy regresji. Jak uniknąć podwójnego zamówienia?",
+    topic: "Testy regresji",
+    description: "Jak sprawdzić, czy aktualizacja nie zepsuje zamówień? Zobacz, do czego służy harness testowy i o jaki raport poprosić przed wdrożeniem.",
+    lead: "Po aktualizacji klient dwa razy klika „Zamawiam”. Ekran pokazuje jedno potwierdzenie. Ile zleceń dostał magazyn? Test regresji pozwala sprawdzać to przy każdej zmianie, zanim ktoś spakuje dwie paczki.",
+    sections: [
+      {
+        heading: "Które przypadki sprawdzać za każdym razem?",
+        paragraphs: [
+          "Zacznij od błędów, których usunięcie kosztuje najwięcej. Poproś obsługę o ostatni przykład podwójnej wysyłki, błędnej faktury lub zgubionego zwrotu. Ustal, jaki ślad ma zostać w obu systemach po prawidłowej operacji."
+        ]
+      },
+      {
+        heading: "Czym jest harness testowy?",
+        paragraphs: [
+          "To zestaw narzędzi do powtarzania tej samej próby. Podstawia fikcyjne zamówienie, uruchamia obsługę zgłoszenia i zapisuje, co aplikacja przekazałaby magazynowi. Przed każdą próbą przywraca stan początkowy.",
+          "Porównaj pojedyncze i podwójne kliknięcie. W obu przypadkach oczekuj jednego zlecenia. Potem sprawdź dwa niezależne zamówienia na identyczny produkt. Oba muszą dojść do magazynu."
+        ]
+      },
+      {
+        heading: "O co zapytać przed publikacją?",
+        paragraphs: [
+          "Próba z atrapą magazynu pokazuje, co wysłała aplikacja. Poproś jeszcze o sprawdzenie w testowej wersji systemu magazynowego. Gdy potwierdzenie nie dotrze, ponowienie może oznaczać drugie połączenie, ale w magazynie powinno pozostać jedno zlecenie.",
+          "Zapisz czas ręcznej próby, częstotliwość zmian i koszt utrzymania automatu. Przy pojedynczym wdrożeniu kontrola ręczna może być tańsza. Przy częstych wydaniach porównaj te koszty za cały rok."
+        ]
+      }
+    ],
+    takeaway: "Czego szukać w raporcie?",
+    checklist: [
+      "Jedno zlecenie po podwójnym kliknięciu.",
+      "Dwa zlecenia po dwóch niezależnych zakupach.",
+      "Zgodność numerów po utracie potwierdzenia i ponowieniu.",
+      "Wynik próby z magazynem i nazwisko osoby odpowiedzialnej za dalsze działanie."
+    ],
+    example: {
+      path: "/how-we-build#fix",
+      name: "Jak wracamy do problemu po poprawce"
+    }
+  },
 ] satisfies Guide[];
 
 type GuideCopy = Omit<Guide, "path" | "services" | "example"> & { example: string };
@@ -443,6 +513,10 @@ export function getGuides(lang: Locale): (Guide & { path: keyof GuideDictionary 
   const dictionary = { en, de }[lang];
   return guides.map(({ path, services, example }) => {
     const copy = dictionary[path];
+    // The German edition has the invoice demo on the homepage and no separate invoice offer.
+    if (lang === "de" && path === "/poradniki/koszt-obslugi-faktury") {
+      return { ...copy, path, services: services.slice(1), example: { path: "/#invoice-validation", name: copy.example } };
+    }
     return { ...copy, path, services, example: { path: example.path, name: copy.example } };
   });
 }

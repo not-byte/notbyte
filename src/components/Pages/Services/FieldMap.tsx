@@ -1,11 +1,14 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { Check, CircleAlert, GitCompare } from "lucide-react";
 import { ComparisonTable } from "../ComparisonTable";
+import TimeExample from "./TimeExample";
 import styles from "./topic.module.css";
 
 export default function FieldMap({ lang }: { lang: "pl" | "en" }) {
+  const hydrated = useHydrated();
   const [field, pick] = useState(2);
   const [phase, change] = useState<"conflict" | "offline" | "synced">("conflict");
   const t = (pl: string, en: string) => lang === "pl" ? pl : en;
@@ -42,7 +45,7 @@ export default function FieldMap({ lang }: { lang: "pl" | "en" }) {
       <ComparisonTable caption={t("Porównaj wartości przed wysyłką", "Check the records before dispatch")}
         columns={[t("Pole", "Field"), "CRM", "ERP"]}
         rowControl={(name, i) => (
-          <button type="button" className={styles.pick} key={name} onClick={() => pick(i)} aria-pressed={field === i}>{name}</button>
+          <button disabled={!hydrated} type="button" className={styles.pick} key={name} onClick={() => pick(i)} aria-pressed={field === i}>{name}</button>
         )}
         rows={fields.map(([name, crm, erp]) => [
           name,
@@ -55,14 +58,17 @@ export default function FieldMap({ lang }: { lang: "pl" | "en" }) {
       </div>
       <p className={styles.note} role="status">{done ? <Check size={18} aria-hidden /> : <CircleAlert size={18} aria-hidden />}{status[phase]}</p>
       <div className={styles.controls}>
-        {phase === "conflict" && <button type="button" onClick={() => change("offline")}>
+        {phase === "conflict" && <button disabled={!hydrated} type="button" onClick={() => change("offline")}>
           {t("Symuluj awarię", "Simulate outage")}
         </button>}
-        <button type="button" onClick={() => change(done ? "conflict" : "synced")}>
+        <button disabled={!hydrated} type="button" onClick={() => change(done ? "conflict" : "synced")}>
           {done ? t("Od początku", "Start over") : phase === "offline"
             ? t("Przywróć API i ponów", "Restore API and retry") : t("Zastosuj reguły", "Apply rules")}
         </button>
       </div>
+      <TimeExample lang={lang} basis="/integracja-crm-z-erp" exception={!done} note={done
+        ? t("Przy zgodnych danych wystarczy kontrola statusu.", "Once the records agree, staff just check the status.")
+        : t("Konflikt wymaga decyzji człowieka. Wliczamy też ponowną kontrolę.", "A conflict needs a decision. We include the time to recheck the record.")} />
     </div>
   );
 }

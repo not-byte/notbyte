@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
@@ -15,6 +16,7 @@ const [home, away] = score.split("–");
 
 export function MatchExample() {
   const lang = useLocale();
+  const hydrated = useHydrated();
   const [recorded, setRecorded] = useState(false);
 
   return (
@@ -51,7 +53,7 @@ export function MatchExample() {
             ? <><Check size={17} aria-hidden="true" /> {textFor(lang, "Zapisano w historii", "Saved to game log", "Ergebnis gespeichert")}</>
             : textFor(lang, "Wynik końcowy", "Final score", "Endstand")}
         </span>
-        <button type="button" className={styles.action} onClick={() => setRecorded(!recorded)}>
+        <button type="button" disabled={!hydrated} className={styles.action} onClick={() => setRecorded(!recorded)}>
           {recorded
             ? <><RotateCcw size={15} aria-hidden="true" /> {textFor(lang, "Od początku", "Start over", "Zurücksetzen")}</>
             : textFor(lang, `Zapisz ${score}`, `Save ${score}`, `${score} speichern`)}

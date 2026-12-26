@@ -3,6 +3,7 @@ import { describe, expect, it } from "@jest/globals";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { menuPanels } from "./MenuPanel";
 import { solutionList } from "@/lib/data/servicePricing";
+import { guideDirectory } from "@/lib/data/guideDirectory";
 import { getServices } from "@/lib/data/services";
 import { locales, localize } from "@/lib/i18n";
 import Providers from "@/lib/providers";
@@ -30,7 +31,13 @@ describe("Navigation dropdowns", () => {
       localize(lang, "/uslugi"), localize(lang, "/#pricing"),
     ]));
     expect(screen.getByText(navigation[lang].projects).getAttribute("href")).toBe(localize(lang, "/realizacje"));
-    expect(openPanel(guides).map(link => link.getAttribute("href"))).toContain(localize(lang, "/poradniki"));
+    const guideLinks = openPanel(guides).map(link => link.getAttribute("href"));
+    const directory = guideDirectory(lang);
+    expect(guideLinks.slice(0, 5)).toEqual([
+      localize(lang, "/poradniki"), ...directory[0].guides.map(item => localize(lang, item.path)), localize(lang, "/poradniki#tools"),
+    ]);
+    const articles = directory.flatMap(group => group.guides.map(item => localize(lang, item.path)));
+    expect(guideLinks.filter(link => link && articles.includes(link))).toEqual(articles);
     expect(services.closest("details")?.open).toBe(false);
     fireEvent.click(guides);
     expect(guides.closest("details")?.open).toBe(false);
