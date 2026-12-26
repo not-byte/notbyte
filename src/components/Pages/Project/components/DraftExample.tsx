@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/components/Pages/useHydrated";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
@@ -14,6 +15,7 @@ const channels = [
 
 export function DraftExample() {
   const lang = useLocale();
+  const hydrated = useHydrated();
   const [text, setText] = useState(textFor(lang,
     "W sobotę wracamy na boisko. Pierwszy mecz zaczyna się o 10.00!",
     "We’re back on the court this Saturday. The first game starts at 10 am!",
@@ -53,7 +55,7 @@ export function DraftExample() {
           </div>
         ) : (
           <>
-            <fieldset className={styles.channels}>
+            <fieldset disabled={!hydrated} className={styles.channels}>
               <legend className="sr-only">{textFor(lang, "Wybierz kanały", "Choose channels", "Kanäle auswählen")}</legend>
               {channels.map(({ name, Icon }) => {
                 const on = selected.includes(name);
@@ -73,6 +75,7 @@ export function DraftExample() {
               })}
             </fieldset>
             <textarea
+              disabled={!hydrated}
               aria-label={textFor(lang, "Treść posta", "Post text", "Beitragstext")}
               className={styles.input}
               rows={3}
@@ -91,7 +94,7 @@ export function DraftExample() {
           type="button"
           className={styles.action}
           onClick={() => setPreview(!preview)}
-          disabled={empty}
+          disabled={!hydrated || empty}
         >
           {preview
             ? <><ArrowLeft size={16} aria-hidden="true" /> {textFor(lang, "Edytuj szkic", "Edit draft", "Entwurf bearbeiten")}</>
