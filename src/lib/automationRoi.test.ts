@@ -86,3 +86,30 @@ it("finds the first non-loss-making volume even when released hours have zero ca
   expect(automationRoi({ ...free, rate: 0 })!.breakEvenCases).toBe(1);
   expect(automationRoi({ ...free, unitCost: 0.01 })!.breakEvenCases).toBeNull();
 });
+
+it("includes a whole case count at exact payback but keeps a real one-cent shortfall", () => {
+  const closeMargin = {
+    ...batch, cases: 20300, before: 2.5, after: 0.2, exceptions: 0,
+    oversight: 2, fees: 180, unitCost: 1.5,
+  };
+  expect(automationRoi(closeMargin)).toMatchObject({
+    breakEvenCases: 20300, cashBalance: 0, cashRoi: 0,
+  });
+  const oneCentMore = automationRoi({ ...closeMargin, setup: 5000.01 })!;
+  expect(oneCentMore.breakEvenCases).toBe(20301);
+  expect(oneCentMore.cashBalance).toBeCloseTo(-0.01, 6);
+  expect(automationRoi({ ...closeMargin, cases: 20299 })!.cashBalance).toBeLessThan(0);
+});
+
+it("does not turn a decimal rounding residue into cash or a viable payback", () => {
+  const noMargin = {
+    ...batch, before: 3.1, after: 3, rate: 60, cashShare: 100, exceptions: 0,
+    oversight: 0, fees: 0, unitCost: 0.1,
+  };
+  expect(automationRoi(noMargin)).toMatchObject({
+    monthlyCash: 0, payback: null, breakEvenCases: null, maxSetup: 0,
+  });
+  expect(automationRoi({ ...noMargin, setup: 0 })).toMatchObject({
+    breakEvenCases: 1, cashBalance: 0, cashBalance24: 0,
+  });
+});

@@ -168,7 +168,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
           <div>
             <span>{t("Wariant ostrożny", "Cautious case", "Vorsichtige Variante")}</span>
             <strong>{fmt(cautious.cashBalance, currency)}</strong>
-            <p>{fmt(smaller.cases, "").trim()} {t("spraw w miesiącu", "cases a month", "Vorgänge im Monat")} · {fmt(smaller.exceptions, "%")} {t("wyjątków", "exceptions", "Ausnahmen")}</p>
+            <p>{fields.cases} · {fmt(smaller.cases, "").trim()}<br />{t("Wyjątki", "Exceptions", "Ausnahmen")} · {fmt(smaller.exceptions, "%")}</p>
           </div>
         </div>}
         {result && result.requiredHours !== 0 && <p className="mb-3">
