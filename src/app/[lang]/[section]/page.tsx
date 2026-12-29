@@ -11,12 +11,14 @@ import ServicePage from "@/components/Pages/ServicePage";
 import PortfolioPage from "@/components/Pages/PortfolioPage";
 import GuidesPage from "@/components/Pages/GuidesPage";
 import ProcessPage from "@/components/Pages/ProcessPage";
+import LabsPage from "@/components/Pages/Labs";
 
 type Props = { params: Promise<{ lang: Locale; section: string }> };
 
 function sections(lang: Locale) {
-  const { guidesPage, processPage, portfolioPage, servicesPage } = getSite(lang);
+  const { guidesPage, processPage, portfolioPage, servicesPage, labsPage } = getSite(lang);
   return [
+    { page: labsPage, render: () => <LabsPage lang={lang} /> },
     { page: servicesPage, render: () => <ServicesPage lang={lang} /> },
     { page: guidesPage, render: () => <GuidesPage lang={lang} /> },
     { page: processPage, render: () => <ProcessPage lang={lang} /> },

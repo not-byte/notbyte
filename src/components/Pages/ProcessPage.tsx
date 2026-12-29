@@ -38,6 +38,9 @@ export default function ProcessPage({ lang }: { lang: Locale }) {
           <div>
             <h2>{t("O czym chcesz porozmawiać?", "What would you like to change?", "Worüber möchten Sie sprechen?")}</h2>
             <div className={styles.links}>
+              <Link href={localize(lang, "/labs#inside")} prefetch={false}>
+                {t("Wewnątrz notByte Labs", "Inside notByte Labs", "Einblick in notByte Labs")} <ArrowUpRight size={16} aria-hidden />
+              </Link>
               <Link href={localize(lang, "/uslugi")}>
                 {t("Usługi i ceny", "Services and prices", "Leistungen und Preise")} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>

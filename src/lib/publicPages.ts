@@ -8,7 +8,7 @@ import { projectPage, type PageInfo } from "./metadata";
 import type { ProjectData } from "./model/project";
 
 type Entry =
-  | { kind: "homepage" | "processPage" | "portfolioPage" | "guidesPage" | "servicesPage"; page: PageInfo }
+  | { kind: "homepage" | "processPage" | "portfolioPage" | "guidesPage" | "servicesPage" | "labsPage"; page: PageInfo }
   | { kind: "project"; page: PageInfo; project: ProjectData }
   | { kind: "service"; page: LocalizedService }
   | { kind: "guide"; page: Guide }
@@ -17,9 +17,10 @@ type Entry =
 export type PublicPage = Entry & { lang: Locale; pathname: string };
 
 function entries(lang: Locale): Entry[] {
-  const { homepage, guidesPage, portfolioPage, processPage, servicesPage } = getSite(lang);
+  const { homepage, guidesPage, portfolioPage, processPage, servicesPage, labsPage } = getSite(lang);
   return [
     { kind: "homepage", page: homepage },
+    { kind: "labsPage", page: labsPage },
     { kind: "servicesPage", page: servicesPage },
     ...getServices(lang).map(page => ({ kind: "service" as const, page })),
     ...getTopics(lang).map(page => ({ kind: "topic" as const, page })),

@@ -87,6 +87,7 @@ export default function Footer({ lang }: { lang: Locale }) {
       title: data.resources,
       links: [
         { path: "/realizacje", name: text.projects },
+        { path: "/labs", name: "notByte Labs" },
         { path: "/#automation", name: text.demo },
         { path: "/poradniki", name: text.guides },
         { path: lang === "de" ? "/poradniki/automatyzacja-w-malej-firmie#roi" : "/kalkulator-roi-automatyzacji", name: { en: "ROI calculator", pl: "Kalkulator ROI", de: "ROI-Rechner" }[lang] },

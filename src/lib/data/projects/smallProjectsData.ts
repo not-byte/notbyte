@@ -3,6 +3,10 @@ import type { SmallProject } from "@/lib/model/project";
 
 export { tournamentPhoto } from "./media";
 
+export function isClientProject({ id }: SmallProject) {
+  return id === "tournament" || id === "eureka";
+}
+
 export function getSmallProjects(lang: Locale): SmallProject[] {
   return [
     {

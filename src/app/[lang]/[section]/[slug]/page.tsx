@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { ExampleText } from "@/components/shared/ExampleLabel";
 import { Byline } from "@/components/Pages/Byline";
 import { Workbook } from "@/components/Pages/Workbook";
 import { ComparisonTable } from "@/components/Pages/ComparisonTable";
@@ -77,7 +78,7 @@ export default async function GuidePage(props: Props) {
               <div className={styles.topic}>{guide.topic} · {minutes} {t("min czytania", "min read", "Min. Lesezeit")}</div>
               <h1>{guide.heading ?? guide.title}</h1>
               <Byline lang={lang} path={guide.path} />
-              <p className={`${styles.lead} ${styles.answer}`}>{guide.lead}</p>
+              <p className={`${styles.lead} ${styles.answer}`}><ExampleText text={guide.lead} /></p>
               <a className={`${styles.link} mt-4`} href="#checklist">
                 {textFor(lang, "Przejdź do listy kontrolnej", "Jump to the checklist", "Zur Checkliste")}
                 <ArrowDown size={16} aria-hidden="true" />
@@ -108,7 +109,7 @@ export default async function GuidePage(props: Props) {
                 <h2>{heading}</h2>
                 <div className={styles.prose}>
                   {subtitle && <h3>{subtitle}</h3>}
-                  {paragraphs.map(text => <p key={text}>{text}</p>)}
+                  {paragraphs.map(text => <p key={text}><ExampleText text={text} /></p>)}
                 </div>
                 {website && index === 2 && (
                   <div className={styles.worksheet}><GuideWorksheet lang={lang} /></div>
@@ -117,7 +118,7 @@ export default async function GuidePage(props: Props) {
             ))}
           </div>
         </div>
-        {guide.comparison && <div className={`site-frame ${styles.comparison}`} id="comparison">
+        {guide.comparison && <div className={`site-frame ${styles.comparison}`} id="comparison" data-nosnippet={guide.comparison.caption.startsWith("[EXAMPLE] ") || undefined}>
           <ComparisonTable {...guide.comparison} />
         </div>}
         <ResearchNote lang={lang} path={guide.path} />

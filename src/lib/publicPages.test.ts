@@ -23,7 +23,7 @@ it("keeps all public formats in sync without inventing regional translations", (
     expect(meta.openGraph?.images).toEqual([expect.objectContaining({ url: ogUrl(pathname), width: 1200, height: 630 })]);
     for (const match of markdown.matchAll(/\]\(https:\/\/notbyte\.com(\/[^)]*)\)/g)) {
       const url = new URL(match[1], origin);
-      if (!/\.(?:pdf|csv|xlsx)$/.test(url.pathname)) expect(paths).toContain(url.pathname);
+      if (url.pathname !== "/sitemap.xml" && !/\.(?:pdf|csv|xlsx)$/.test(url.pathname)) expect(paths).toContain(url.pathname);
     }
   }
   expect(index).not.toContain("/de/ai-email-automation");
@@ -34,7 +34,7 @@ it("keeps all public formats in sync without inventing regional translations", (
 it("resolves every generated asset while keeping project-specific image routes", () => {
   for (const ext of [".md", ".png"] as const) {
     const params = assetParams(ext);
-    expect(params).toHaveLength(ext === ".md" ? 84 : 75);
+    expect(params).toHaveLength(ext === ".md" ? 87 : 78);
     for (const { slug } of params) {
       expect(assetPage(slug, ext)?.pathname + ext).toBe("/" + slug.join("/"));
     }
@@ -55,4 +55,22 @@ it("distinguishes sample scenarios, prices and approved scope when read without 
   expect(text("/en/projects/eureka")).toContain("Delivered");
   expect(text("/en/projects/tournament")).toContain("Delivered");
   expect(text("/en/projects/post_manager")).toContain("In development");
+  expect(text("/en")).toContain("/en/projects/tournament");
+  expect(text("/en")).toContain("/en/projects/eureka");
+  expect(text("/en")).not.toContain("/en/projects/post_manager");
+  expect(text("/en/work")).toContain("/en/projects/post_manager");
+});
+
+it("labels numerical walkthroughs in each guide translation and keeps evidence separate", () => {
+  const examples = publicPages.filter(entry => entry.kind === "guide" &&
+    ["/poradniki/zwrot-z-automatyzacji", "/poradniki/koszt-obslugi-faktury"].includes(entry.page.path));
+  expect(examples).toHaveLength(6);
+  for (const entry of examples) {
+    if (entry.kind !== "guide") continue;
+    expect(entry.page.lead).toMatch(/^\[EXAMPLE\] /);
+    const text = asMarkdown(entry);
+    expect(text).toContain(entry.page.lead);
+    expect(text.match(/\[EXAMPLE\] /g)?.length).toBeGreaterThanOrEqual(5);
+    expect(entry.page.description).not.toContain("[EXAMPLE]");
+  }
 });

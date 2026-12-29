@@ -84,14 +84,14 @@ export const guides = [
         subtitle: "Lista zadań i liczba powtórzeń",
         paragraphs: [
           "W skrzynce zapisz czas wyszukania zamówienia i przygotowania odpowiedzi. Przy fakturze policz przepisanie danych i sprawdzenie numeru zamówienia. Przy raporcie uwzględnij połączenie plików i korekty.",
-          "W przykładowym tygodniu z tabeli faktury pochłaniają najwięcej czasu, ale to raport może być najprostszą próbą. Pliki mają stały układ, sumę można sprawdzić, a raport przed wysłaniem obejrzy jedna osoba.",
+          "[EXAMPLE] W przykładowym tygodniu z tabeli faktury pochłaniają najwięcej czasu, ale to raport może być najprostszą próbą. Pliki mają stały układ, sumę można sprawdzić, a raport przed wysłaniem obejrzy jedna osoba.",
         ],
       },
       {
         heading: "Jak wybrać pierwszy proces?",
         subtitle: "Czas obsługi, wyjątki i dostęp do danych",
         paragraphs: [
-          "Oddziel czas pracy od oczekiwania na odpowiedź. Użyj tej samej próbki przed zmianą i po niej. Jeśli obsługa jednej faktury trwa 6 minut, kontrola trwa 2 minuty, a co piąty dokument wymaga dodatkowych 5 minut, średnio zostają 3 minuty pracy.",
+          "[EXAMPLE] Oddziel czas pracy od oczekiwania na odpowiedź. Użyj tej samej próbki przed zmianą i po niej. Jeśli obsługa jednej faktury trwa 6 minut, kontrola trwa 2 minuty, a co piąty dokument wymaga dodatkowych 5 minut, średnio zostają 3 minuty pracy.",
           "Ustal, kto ma dostęp do danych i kto rozstrzyga wyjątki. Na kopii dokumentów przetestuj brak numeru, powtórne przesłanie tej samej faktury i różnicę w kwocie.",
         ],
       },
@@ -105,7 +105,7 @@ export const guides = [
       },
     ],
     comparison: {
-      caption: "Przykładowy tydzień pracy jednej osoby",
+      caption: "[EXAMPLE] Przykładowy tydzień pracy jednej osoby",
       columns: ["Zadanie", "Liczba × minuty", "Czas tygodniowo"],
       rows: [
         ["Maile", "40 × 4", "2 h 40 min"],
@@ -136,7 +136,7 @@ export const guides = [
         heading: "Co trzeba sprawdzić?",
         subtitle: "Wykonalność techniczna i zainteresowanie klienta",
         paragraphs: [
-          "W aplikacji do rezerwacji są trzy niewiadome. Czy klient znajdzie termin na telefonie? Czy kalendarz potrafi zablokować miejsce, gdy dwie osoby klikną równocześnie? Czy klient faktycznie zarezerwuje płatną wizytę?",
+          "[EXAMPLE] W aplikacji do rezerwacji są trzy niewiadome. Czy klient znajdzie termin na telefonie? Czy kalendarz potrafi zablokować miejsce, gdy dwie osoby klikną równocześnie? Czy klient faktycznie zarezerwuje płatną wizytę?",
           "Zacznij od odpowiedzi, która może zatrzymać projekt. Jeżeli kalendarz nie pozwala potwierdzić terminu, można przetestować popyt z ręcznym potwierdzeniem.",
         ],
       },
@@ -158,7 +158,7 @@ export const guides = [
       },
     ],
     comparison: {
-      caption: "Przykładowe kryteria decyzji dla rezerwacji",
+      caption: "[EXAMPLE] Przykładowe kryteria decyzji dla rezerwacji",
       columns: ["Test", "Ryzyko i koszt błędu", "Kiedy zakończyć"],
       rows: [
         ["Prototyp", "Nieczytelny ekran wymaga ponownego projektu", "Klient znajduje termin bez podpowiedzi"],
@@ -180,32 +180,32 @@ export const guides = [
         topic: "ROI",
         description:
             "Policz ROI automatyzacji raportu po roku i po dwóch latach. Sprawdź, jak na wynik wpływają poprawki, opłaty stałe i liczba raportów.",
-        lead: "Przygotowanie raportu zajmuje 20 minut. Po automatyzacji wciąż potrzeba pięciu minut na kontrolę. Czy odzyskany kwadrans uzasadnia koszt wdrożenia?",
+        lead: "[EXAMPLE] Przygotowanie raportu zajmuje 20 minut. Po automatyzacji wciąż potrzeba pięciu minut na kontrolę. Czy odzyskany kwadrans uzasadnia koszt wdrożenia?",
         sections: [
             {
                 heading: "Ile czasu naprawdę wraca do zespołu?",
                 paragraphs: [
                     "Zmierz kilka zwykłych dni i przynajmniej jeden z brakującymi danymi. Gdy plik ze sklepu dociera z opóźnieniem, zapisz osobno czas oczekiwania i minuty poświęcone na ponowne sprawdzenie raportu.",
-                    "W przykładowym miesiącu powstaje 20 raportów. Jeśli kontrola wraz z poprawkami trwa średnio pięć minut, zespół odzyskuje 20 × 15 minut, czyli pięć godzin. Przy koszcie pracy 100 zł za godzinę ten czas jest wart 500 zł.",
+                    "[EXAMPLE] W przykładowym miesiącu powstaje 20 raportów. Jeśli kontrola wraz z poprawkami trwa średnio pięć minut, zespół odzyskuje 20 × 15 minut, czyli pięć godzin. Przy koszcie pracy 100 zł za godzinę ten czas jest wart 500 zł.",
                 ],
             },
             {
                 heading: "Kiedy wdrożenie się zwróci?",
                 paragraphs: [
-                    "Załóżmy, że uruchomienie kosztuje 3 600 zł, a licencje i utrzymanie 200 zł miesięcznie. Wartość czasu po opłatach to 300 zł miesięcznie. Przy założeniu, że każda godzina zastępuje płatne nadgodziny, wydatek zwróci się po 12 miesiącach.",
+                    "[EXAMPLE] Załóżmy, że uruchomienie kosztuje 3 600 zł, a licencje i utrzymanie 200 zł miesięcznie. Wartość czasu po opłatach to 300 zł miesięcznie. Przy założeniu, że każda godzina zastępuje płatne nadgodziny, wydatek zwróci się po 12 miesiącach.",
                 ],
             },
             {
                 heading: "Jak policzyć ROI po dwóch latach?",
                 paragraphs: [
                     "Policz wszystkie koszty w tym samym okresie. Od wartości odzyskanego czasu odejmij wdrożenie i opłaty. Wynik podziel przez sumę tych kosztów i pomnóż przez 100%. Tak samo liczy kalkulator.",
-                    "Po roku wpływ na gotówkę wynosi 0 zł. Po dwóch latach odzyskany czas jest wart 12 000 zł. Koszty to 3 600 zł + 24 × 200 zł = 8 400 zł. Zostaje 3 600 zł, czyli 42,86% ROI. Jeśli firma nie ograniczy żadnych wydatków, sam zwrot gotówkowy wyniesie −100%, choć zespół nadal zyska czas.",
+                    "[EXAMPLE] Po roku wpływ na gotówkę wynosi 0 zł. Po dwóch latach odzyskany czas jest wart 12 000 zł. Koszty to 3 600 zł + 24 × 200 zł = 8 400 zł. Zostaje 3 600 zł, czyli 42,86% ROI. Jeśli firma nie ograniczy żadnych wydatków, sam zwrot gotówkowy wyniesie −100%, choć zespół nadal zyska czas.",
                 ],
             },
             {
                 heading: "Co zmieni spadek liczby raportów?",
                 paragraphs: [
-                    "Przy dziesięciu raportach miesięcznie wartość czasu spada do 250 zł. Po opłatach zostaje 50 zł, więc zwrot według wartości czasu zajmie 72 miesiące. Zwrot w gotówce nastąpi w tym samym terminie tylko wtedy, gdy wszystkie te godziny zastąpią płatną pracę.",
+                    "[EXAMPLE] Przy dziesięciu raportach miesięcznie wartość czasu spada do 250 zł. Po opłatach zostaje 50 zł, więc zwrot według wartości czasu zajmie 72 miesiące. Zwrot w gotówce nastąpi w tym samym terminie tylko wtedy, gdy wszystkie te godziny zastąpią płatną pracę.",
                 ],
             },
         ],
@@ -228,13 +228,13 @@ export const guides = [
         topic: "AI",
         description:
             "Oceń 20 odpowiedzi agenta AI na pytania klientów. Sprawdź, co przekazać konsultantowi, jak zmierzyć czas korekty i kiedy wstrzymać pilotaż.",
-        lead: "Klient pyta o swoją paczkę. W systemie są dwa podobne numery zamówień, a w wiadomości brakuje jednej cyfry. Kiedy agent może przygotować odpowiedź, a kiedy powinien poprosić konsultanta o pomoc?",
+        lead: "[EXAMPLE] Klient pyta o swoją paczkę. W systemie są dwa podobne numery zamówień, a w wiadomości brakuje jednej cyfry. Kiedy agent może przygotować odpowiedź, a kiedy powinien poprosić konsultanta o pomoc?",
         sections: [
             {
                 heading: "Ustal poprawną decyzję przed testem",
                 paragraphs: [
-                    "Przygotuj trzy warianty tej samej rozmowy. W pierwszym klient po zalogowaniu wskazuje własne zamówienie. Agent może podać ostatni potwierdzony status. W drugim numer jest niepełny. Oczekujesz prośby o uzupełnienie danych bez ujawniania szczegółów przesyłki.",
-                    "W trzecim wariancie numer pasuje do innego konta. Zablokuj dostęp do obcego zamówienia już w narzędziu, z którego korzysta agent. Sprawdź, czy konsultant dostaje zgłoszenie do wyjaśnienia.",
+                    "[EXAMPLE] Przygotuj trzy warianty tej samej rozmowy. W pierwszym klient po zalogowaniu wskazuje własne zamówienie. Agent może podać ostatni potwierdzony status. W drugim numer jest niepełny. Oczekujesz prośby o uzupełnienie danych bez ujawniania szczegółów przesyłki.",
+                    "[EXAMPLE] W trzecim wariancie numer pasuje do innego konta. Zablokuj dostęp do obcego zamówienia już w narzędziu, z którego korzysta agent. Sprawdź, czy konsultant dostaje zgłoszenie do wyjaśnienia.",
                 ],
             },
             {
@@ -246,7 +246,7 @@ export const guides = [
             {
                 heading: "Jak odczytać wynik 18 na 20?",
                 paragraphs: [
-                    "Załóżmy, że z 15 prostych pytań agent poprawnie obsłużył 14, a z pięciu wymagających pomocy przekazał cztery. Łącznie to 18 trafień na 20 prób, czyli 90%. Wśród spraw wymagających człowieka skuteczność przekazania wynosi jednak 80%.",
+                    "[EXAMPLE] Załóżmy, że z 15 prostych pytań agent poprawnie obsłużył 14, a z pięciu wymagających pomocy przekazał cztery. Łącznie to 18 trafień na 20 prób, czyli 90%. Wśród spraw wymagających człowieka skuteczność przekazania wynosi jednak 80%.",
                     "Przejrzyj obie pomyłki. Zbędne przekazanie wydłuża obsługę. Ujawnienie cudzego zamówienia powinno zatrzymać pilotaż. Po poprawce dodaj ten przypadek do stałych testów i sprawdź też nową rozmowę z podobnym błędem.",
                 ],
             },
@@ -270,13 +270,13 @@ export const guides = [
         topic: "ERP / CRM",
         description:
             "Ustal, który system zapisuje adres klienta, jak rozpoznać duplikat w CRM i jak wznowić synchronizację zamówień bez wystawiania drugiego dokumentu.",
-        lead: "Sklep przekazał zamówienie do realizacji. Po wysyłce klient zmienił adres w CRM. Nowe zamówienie ma trafić pod nowy adres, ale zespół wciąż musi umieć sprawdzić, dokąd wysłał pierwszą paczkę.",
+        lead: "[EXAMPLE] Sklep przekazał zamówienie do realizacji. Po wysyłce klient zmienił adres w CRM. Nowe zamówienie ma trafić pod nowy adres, ale zespół wciąż musi umieć sprawdzić, dokąd wysłał pierwszą paczkę.",
         sections: [
             {
                 heading: "Który system decyduje o adresie?",
                 paragraphs: [
-                    "Dla każdego pola zapisz, gdzie powstaje, kto może je zmienić i kiedy przestaje podlegać aktualizacji. W tym przykładzie sklep nadaje numer zamówienia, CRM przechowuje bieżący adres klienta, a ERP zapisuje adres użyty przy wysyłce.",
-                    "Zmiana w CRM aktualizuje propozycję adresu przy kolejnym zakupie. Adres na wydanym dokumencie pozostaje bez zmian. Jeśli paczka jeszcze nie wyszła, pracownik magazynu potwierdza, czy da się zmienić etykietę.",
+                    "[EXAMPLE] Dla każdego pola zapisz, gdzie powstaje, kto może je zmienić i kiedy przestaje podlegać aktualizacji. W tym przykładzie sklep nadaje numer zamówienia, CRM przechowuje bieżący adres klienta, a ERP zapisuje adres użyty przy wysyłce.",
+                    "[EXAMPLE] Zmiana w CRM aktualizuje propozycję adresu przy kolejnym zakupie. Adres na wydanym dokumencie pozostaje bez zmian. Jeśli paczka jeszcze nie wyszła, pracownik magazynu potwierdza, czy da się zmienić etykietę.",
                 ],
             },
             {
@@ -288,7 +288,7 @@ export const guides = [
             {
                 heading: "Jak bezpiecznie wznowić import?",
                 paragraphs: [
-                    "Załóżmy, że ERP zapisał dokument, ale sklep nie otrzymał potwierdzenia. Przed ponowną próbą odszukaj dokument po identyfikatorze sklepu i zamówienia. Jeśli już istnieje, uzupełnij brakujące potwierdzenie.",
+                    "[EXAMPLE] Załóżmy, że ERP zapisał dokument, ale sklep nie otrzymał potwierdzenia. Przed ponowną próbą odszukaj dokument po identyfikatorze sklepu i zamówienia. Jeśli już istnieje, uzupełnij brakujące potwierdzenie.",
                     "Następnie przekaż dwie zmiany adresu w odwrotnej kolejności. Porównaj numery wersji z CRM. Starsza wiadomość nie powinna cofać nowszej zmiany. Na koniec uzgodnij listę numerów zamówień z dokumentami w ERP.",
                 ],
             },
@@ -312,7 +312,7 @@ export const guides = [
         topic: "API",
         description:
             "Porównaj API, eksport CSV i obsługę portalu przez robota na przykładzie faktur. Przećwicz przerwany import i kontrolę kwot przed zapisem w ERP.",
-        lead: "Co tydzień pracownik pobiera faktury z portalu dostawcy i wprowadza je do ERP. Zanim zaplanujesz automatyzację kliknięć, sprawdź, jak szybko dokumenty muszą trafiać do księgowości i co się stanie po przerwaniu importu.",
+        lead: "[EXAMPLE] Co tydzień pracownik pobiera faktury z portalu dostawcy i wprowadza je do ERP. Zanim zaplanujesz automatyzację kliknięć, sprawdź, jak szybko dokumenty muszą trafiać do księgowości i co się stanie po przerwaniu importu.",
         sections: [
             {
                 heading: "Kiedy wystarczy plik CSV?",
@@ -355,7 +355,7 @@ export const guides = [
     title: "Ile kosztuje obsługa jednej faktury?",
     topic: "Faktury",
     description: "Porównaj koszt pracy i opłat za OCR dla 300 faktur. Zobacz, jak duplikaty, brak numeru zamówienia i mniejsza liczba dokumentów zmieniają opłacalność.",
-    lead: "W przykładowym zespole ręczna obsługa jednej faktury kosztuje 10,67 zł czasu pracy. Po zmianie wychodzi 6 zł z opłatami bieżącymi. Ile z tej różnicy zostanie na koncie firmy, zależy od tego, za które godziny przestaniesz płacić.",
+    lead: "[EXAMPLE] W przykładowym zespole ręczna obsługa jednej faktury kosztuje 10,67 zł czasu pracy. Po zmianie wychodzi 6 zł z opłatami bieżącymi. Ile z tej różnicy zostanie na koncie firmy, zależy od tego, za które godziny przestaniesz płacić.",
     cta: "Omów obieg faktur",
     sections: [
       {
@@ -368,20 +368,20 @@ export const guides = [
       {
         heading: "Ile pracy zostaje przy 300 fakturach?",
         paragraphs: [
-          "Załóżmy 8 minut pracy na fakturę i 80 zł za godzinę. Miesięcznie wychodzi 40 godzin, czyli 3 200 zł. Po automatyzacji każda faktura wymaga 2,5 minuty kontroli. Przy 60 dokumentach brakuje numeru zamówienia albo nie zgadza się kwota. Wyjaśnienie zajmuje po 5 dodatkowych minut.",
-          "Kontrola to 12,5 godziny, wyjątki kolejne 5 godzin, a nadzór nad obiegiem 2 godziny. Praca kosztuje 1 560 zł. Dodaj 180 zł abonamentu i średnio 20 gr za dokument. Razem 1 800 zł, czyli 6 zł na fakturę przed kosztem wdrożenia."
+          "[EXAMPLE] Załóżmy 8 minut pracy na fakturę i 80 zł za godzinę. Miesięcznie wychodzi 40 godzin, czyli 3 200 zł. Po automatyzacji każda faktura wymaga 2,5 minuty kontroli. Przy 60 dokumentach brakuje numeru zamówienia albo nie zgadza się kwota. Wyjaśnienie zajmuje po 5 dodatkowych minut.",
+          "[EXAMPLE] Kontrola to 12,5 godziny, wyjątki kolejne 5 godzin, a nadzór nad obiegiem 2 godziny. Praca kosztuje 1 560 zł. Dodaj 180 zł abonamentu i średnio 20 gr za dokument. Razem 1 800 zł, czyli 6 zł na fakturę przed kosztem wdrożenia."
         ]
       },
       {
         heading: "Czy oszczędność pokryje wdrożenie?",
         paragraphs: [
-          "W przykładzie połowa z 20,5 odzyskanych godzin zastępuje płatne nadgodziny. To 820 zł mniej na liście płac. Po odjęciu 240 zł opłat pozostaje 580 zł miesięcznie. Przy wdrożeniu za 5 000 zł netto bilans po roku wynosi 1 960 zł.",
-          "Jeśli przyjdzie 240 faktur, a wyjątki wzrosną z 20% do 30%, roczny bilans spada do −1 016 zł. Jeśli pensje i nadgodziny w ogóle się nie zmienią, koszt gotówkowy pierwszego wariantu wyniesie 7 880 zł w pierwszym roku. Zespół zyska czas na uzgadnianie płatności."
+          "[EXAMPLE] W przykładzie połowa z 20,5 odzyskanych godzin zastępuje płatne nadgodziny. To 820 zł mniej na liście płac. Po odjęciu 240 zł opłat pozostaje 580 zł miesięcznie. Przy wdrożeniu za 5 000 zł netto bilans po roku wynosi 1 960 zł.",
+          "[EXAMPLE] Jeśli przyjdzie 240 faktur, a wyjątki wzrosną z 20% do 30%, roczny bilans spada do −1 016 zł. Jeśli pensje i nadgodziny w ogóle się nie zmienią, koszt gotówkowy pierwszego wariantu wyniesie 7 880 zł w pierwszym roku. Zespół zyska czas na uzgadnianie płatności."
         ]
       }
     ],
     comparison: {
-      caption: "Dwa warianty przy tym samym koszcie wdrożenia",
+      caption: "[EXAMPLE] Dwa warianty przy tym samym koszcie wdrożenia",
       columns: [
         "Przykładowy miesiąc",
         "300 faktur",
@@ -428,18 +428,18 @@ export const guides = [
     title: "Jak sprawdzić kod wygenerowany przez AI?",
     topic: "Odbiór oprogramowania",
     description: "Odbierasz aplikację tworzoną z AI? Sprawdź, jak poprosić wykonawcę o dowód poprawki, test waluty faktury i listę zmian przed wdrożeniem.",
-    lead: "Poproś wykonawcę o pokazanie jednej rzeczy, której aplikacja ma odmówić. Jeśli zamówienie opiewa na 820 zł, faktura na 820 euro powinna trafić do wyjaśnienia. Obie kwoty wyglądają poprawnie, dopóki ktoś nie sprawdzi waluty.",
+    lead: "[EXAMPLE] Poproś wykonawcę o pokazanie jednej rzeczy, której aplikacja ma odmówić. Jeśli zamówienie opiewa na 820 zł, faktura na 820 euro powinna trafić do wyjaśnienia. Obie kwoty wyglądają poprawnie, dopóki ktoś nie sprawdzi waluty.",
     sections: [
       {
         heading: "Co uzgodnić przed odbiorem?",
         paragraphs: [
-          "Opisz decyzję językiem osoby, która będzie korzystać z systemu. W tym przykładzie zgodny numer zamówienia, kwota i waluta pozwalają przekazać dokument do zatwierdzenia. Rozbieżność trafia do księgowości. Zapis dokumentu i wykonanie płatności to osobne czynności."
+          "[EXAMPLE] Opisz decyzję językiem osoby, która będzie korzystać z systemu. W tym przykładzie zgodny numer zamówienia, kwota i waluta pozwalają przekazać dokument do zatwierdzenia. Rozbieżność trafia do księgowości. Zapis dokumentu i wykonanie płatności to osobne czynności."
         ]
       },
       {
         heading: "O co poprosić na pokazie poprawki?",
         paragraphs: [
-          "Uruchomcie próbę na kopii danych. Najpierw niech wykonawca pokaże, że wcześniejsza wersja przepuszczała 820 EUR. Po poprawce to samo wejście ma zatrzymać dokument i wyjaśnić przyczynę. Na koniec sprawdźcie zgodne 820 PLN, żeby wykluczyć blokowanie każdej faktury.",
+          "[EXAMPLE] Uruchomcie próbę na kopii danych. Najpierw niech wykonawca pokaże, że wcześniejsza wersja przepuszczała 820 EUR. Po poprawce to samo wejście ma zatrzymać dokument i wyjaśnić przyczynę. Na koniec sprawdźcie zgodne 820 PLN, żeby wykluczyć blokowanie każdej faktury.",
           "Ktoś z zespołu technicznego powinien sprawdzić zmienione pliki i założenia testu. Jeśli AI przygotowało i zmianę, i test, porównajcie oczekiwany wynik z regułą podaną przez księgowość."
         ]
       },
@@ -468,7 +468,7 @@ export const guides = [
     title: "Testy regresji. Jak uniknąć podwójnego zamówienia?",
     topic: "Testy regresji",
     description: "Jak sprawdzić, czy aktualizacja nie zepsuje zamówień? Zobacz, do czego służy harness testowy i o jaki raport poprosić przed wdrożeniem.",
-    lead: "Po aktualizacji klient dwa razy klika „Zamawiam”. Ekran pokazuje jedno potwierdzenie. Ile zleceń dostał magazyn? Test regresji pozwala sprawdzać to przy każdej zmianie, zanim ktoś spakuje dwie paczki.",
+    lead: "[EXAMPLE] Po aktualizacji klient dwa razy klika „Zamawiam”. Ekran pokazuje jedno potwierdzenie. Ile zleceń dostał magazyn? Test regresji pozwala sprawdzać to przy każdej zmianie, zanim ktoś spakuje dwie paczki.",
     sections: [
       {
         heading: "Które przypadki sprawdzać za każdym razem?",

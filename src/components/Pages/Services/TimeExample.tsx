@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import { scenarios, type WorkflowKey } from "@/lib/data/roiScenarios";
 import styles from "./offer.module.css";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 
 type Props = {
   lang: Locale;
@@ -19,9 +20,9 @@ export default function TimeExample({ lang, basis, note, exception, manual, alte
   const after = manual ? model.before : alternative ?? model.after + (exception && "minutes" in model ? model.minutes : 0);
   const minutes = (n: number) => n.toLocaleString(regionalLocale[lang]) + " min";
   return (
-    <div className={styles.timeExample} aria-live="polite">
+    <div className={styles.timeExample} aria-live="polite" data-nosnippet>
       <div>
-        <span>{t("Przykładowy czas pracy", "Example staff time", "Beispiel für Arbeitszeit")}</span>
+        <span><ExampleLabel />{t("Czas pracy", "Staff time", "Arbeitszeit")}</span>
         {manual ? <strong>{t("Ręcznie", "Manual", "Manuell")} · {minutes(model.before)}</strong>
           : after === 0 ? <strong>{t("Bez dodatkowej pracy", "No extra work", "Kein Mehraufwand")}</strong>
           : after === model.before ? <strong>{minutes(after)} · {t("bez zmian", "unchanged", "unverändert")}</strong>

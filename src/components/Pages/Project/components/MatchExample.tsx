@@ -1,6 +1,7 @@
 "use client";
 
 import { useHydrated } from "@/components/Pages/useHydrated";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import Image from "next/image";
 import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
@@ -33,7 +34,7 @@ export function MatchExample() {
         />
         <GlitchSweep surface="project" />
       </span>
-      <figcaption className={styles.label}>{textFor(lang, "Demo · Fikcyjne drużyny", "Demo · Fictional teams", "Demo · Fiktive Teams")}</figcaption>
+      <figcaption className={styles.label}><ExampleLabel />{textFor(lang, "Fikcyjne drużyny", "Fictional teams", "Fiktive Teams")}</figcaption>
       {recorded ? (
         <div className={styles.history}>
           <div className={styles.label}>{textFor(lang, "Historia meczów", "Game log", "Ergebnisliste")}</div>

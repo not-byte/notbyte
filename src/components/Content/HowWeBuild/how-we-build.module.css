@@ -263,7 +263,7 @@
   .switch span { padding-inline: 4px; }
 
   .steps {
-    gap: 24px;
+    gap: 20px;
   }
 
   .steps li {
@@ -272,7 +272,7 @@
   }
 
   .stageLink {
-    grid-template-columns: minmax(0, 1fr) min(22vw, 92px);
+    grid-template-columns: minmax(0, 1fr) min(20vw, 76px);
     align-items: center;
   }
 
@@ -286,5 +286,8 @@
   }
 
   .copy { margin-bottom: 6px; }
+  .copy p + p { margin-top: 9px; }
+  .copy p { gap: 6px; }
+  .intro { font-size: 15px; }
   .action { margin-top: 12px; }
 }

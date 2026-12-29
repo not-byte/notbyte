@@ -4,10 +4,8 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Automation from "@/components/Content/Automation";
 import HowWeBuild from "@/components/Content/HowWeBuild";
-import About from "@/components/Content/Plans";
 import FaqSection from "@/components/Content/FAQ";
-import { Pricing, Reading } from "@/components/Content/Directories";
-import { AiAdoption } from "@/components/Pages/Services/OfferSections";
+import { Pricing } from "@/components/Content/Directories";
 import ProjectSection from "@/components/Content/Projects";
 import ContactLink from "@/components/shared/ContactLink";
 import { Contact } from "@/components/shared/Contact";
@@ -47,13 +45,13 @@ export default async function Home(props: Props) {
           <ContactLink className="mt-7 px-5 text-sm" href={`/${lang}#kontakt`}
             label={textFor(lang, "Opowiedz o jednym zadaniu", "Tell us about a task", "Eine Aufgabe besprechen")} />
           <a
-            href="#work"
+            href="#automation"
             className={styles.scroll}
             aria-label={textFor(
               lang,
-              "Przewiń do realizacji",
-              "Scroll to our work",
-              "Zu den Projekten scrollen",
+              "Zobacz, jak działa automatyzacja",
+              "See how automation works",
+              "Automatisierung in Aktion sehen",
             )}
           >
             <ArrowDown aria-hidden="true" size={24} strokeWidth={1.6} />
@@ -62,12 +60,9 @@ export default async function Home(props: Props) {
       </section>
       <Automation examples={getExamples(lang)} />
       <Pricing lang={lang} />
-      <AiAdoption lang={lang} />
-      <ProjectSection lang={lang} />
       <HowWeBuild lang={lang} />
-      <Reading lang={lang} />
+      <ProjectSection lang={lang} />
       <FaqSection lang={lang} />
-      <About lang={lang} />
       <section
         id="kontakt"
         aria-labelledby="contact-title"
@@ -81,17 +76,17 @@ export default async function Home(props: Props) {
             >
               {textFor(
                 lang,
-                "Omów swój projekt",
-                "Discuss your project",
-                "Ihr Projekt besprechen",
+                "Co dziś robisz ręcznie?",
+                "Which task would you hand over?",
+                "Was erledigen Sie noch von Hand?",
               )}
             </h2>
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed">
               {textFor(
                 lang,
-                "Co Twój zespół przepisuje ręcznie? Podaj dwa narzędzia i liczbę spraw w tygodniu. Zaproponujemy, od czego zacząć.",
-                "What does your team copy by hand? Tell us which tools you use and how often the task comes up. We’ll suggest a first step.",
-                "Was kostet Ihr Team heute am meisten Zeit? Schildern Sie uns ein Beispiel und wir schlagen einen ersten Schritt vor.",
+                "Podaj narzędzia i liczbę spraw w tygodniu. Inżynier zaproponuje pierwszy test i wstępny budżet. Pomiń dane klientów.",
+                "Tell us which tools you use and how often the task comes up. An engineer will suggest a first test and a budget range. Leave out client data.",
+                "Nennen Sie die Tools und die Zahl der Vorgänge pro Woche. Sie erhalten einen Testvorschlag und einen Kostenrahmen direkt vom Entwicklungsteam. Bitte ohne Kundendaten.",
               )}
             </p>
             <address className="mt-7 grid justify-items-start gap-2 not-italic">
@@ -116,9 +111,9 @@ export default async function Home(props: Props) {
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed">
               {textFor(
                 lang,
-                "Pracujemy z firmami z Zabrza, Gliwic, Katowic i całego Śląska. Zdalnie obsługujemy firmy z Polski i pozostałych krajów UE.",
-                "Our team works from Zabrze, near Gliwice and Katowice. We work remotely with businesses in Poland and across the EU. You can discuss the scope, review a prototype and sign off in English.",
-                "Wir betreuen Unternehmen in Zabrze, Gliwice und ganz Schlesien. In anderen Regionen Polens arbeiten wir online mit Ihnen zusammen.",
+                "Zabrze, Gliwice, Katowice i cały Śląsk. Zdalnie w Polsce i UE.",
+                "Based in Zabrze, near Gliwice and Katowice. Available remotely across Poland and the EU.",
+                "Vor Ort in Zabrze, Gliwice und Kattowitz. Online in Polen und der EU.",
               )}
             </p>
           </div>

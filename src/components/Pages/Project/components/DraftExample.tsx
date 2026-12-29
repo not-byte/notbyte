@@ -1,6 +1,7 @@
 "use client";
 
 import { useHydrated } from "@/components/Pages/useHydrated";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
@@ -41,7 +42,7 @@ export function DraftExample() {
   return (
     <figure className={styles.panel}>
       <figcaption className={styles.label}>
-        {textFor(lang, "Demo edytora · Bez publikacji", "Editor demo · Nothing gets published", "Editor-Demo · Ohne Veröffentlichung")}
+        <ExampleLabel />{textFor(lang, "Bez publikacji", "Nothing gets published", "Ohne Veröffentlichung")}
       </figcaption>
       <div className={styles.draft}>
         {preview ? (

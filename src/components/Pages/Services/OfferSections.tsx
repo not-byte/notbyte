@@ -4,6 +4,7 @@ import { localize, regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import { sampleChange } from "@/lib/data/offerExamples";
 import { money, offerScope, priceTerms, projectOptions, solutionList, startingPrice, type OfferKey } from "@/lib/data/servicePricing";
 import ImpactEstimate from "./ImpactEstimate";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import styles from "./offer.module.css";
 
 type Props = { path: OfferKey; lang: Locale };
@@ -59,8 +60,8 @@ export function Impact({ lang, path }: Props) {
       <div>
         <h2>{t("Ile czasu może odzyskać Twój zespół?", "How much time could you get back?", "Wie viel Zeit könnte Ihr Team gewinnen?")}</h2>
         <dl className={styles.change}>
-          <div><dt>{t("Dzisiaj", "Today", "Heute")}</dt><dd>{before}</dd></div>
-          <div><dt>{t("Po wdrożeniu", "After setup", "Nach der Einführung")}</dt><dd>{after}</dd></div>
+          <div data-nosnippet><dt>{t("Dzisiaj", "Today", "Heute")}</dt><dd><ExampleLabel />{before}</dd></div>
+          <div data-nosnippet><dt>{t("Po wdrożeniu", "After setup", "Nach der Einführung")}</dt><dd><ExampleLabel />{after}</dd></div>
         </dl>
       </div>
       <ImpactEstimate lang={lang} path={path} {...sample} />

@@ -176,7 +176,7 @@ export const topics: Topic[] = [
     heading: "Automatyzacja raportów sprzedaży w Excelu",
     lead: "Połącz eksport zamówień ze zwrotami. Zanim raport trafi do zespołu, sprawdź, czy każdy zwrot ma odpowiednik w sprzedaży.",
     sections: [
-      ["Z jakich źródeł powstaje raport?", "Eksport z CRM i plik z zamówieniami", "W przykładzie pierwszy plik zawiera identyfikatory zamówień i kwoty sprzedaży. Drugi to eksport zwrotów z CRM. Uzgadniamy format dat, walutę oraz sposób przypisania zwrotu do okresu. Łączenie po numerze wiersza zawiedzie po zmianie kolejności danych."],
+      ["Z jakich źródeł powstaje raport?", "Eksport z CRM i plik z zamówieniami", "[EXAMPLE] Pierwszy plik zawiera identyfikatory zamówień i kwoty sprzedaży. Drugi to eksport zwrotów z CRM. Uzgadniamy format dat, walutę oraz sposób przypisania zwrotu do okresu. Łączenie po numerze wiersza zawiedzie po zmianie kolejności danych."],
       ["Co zrobić, jeśli brakuje pliku?", "Kontrola sum i wstrzymanie wysyłki", "Jeśli nie ma eksportu lub zwrot wskazuje nieznane zamówienie, raport czeka. Osoba odpowiedzialna widzi nazwę pliku i błędny identyfikator. Po korekcie sprawdzamy sumę zamówień i zwrotów z plikami źródłowymi i dopiero wtedy wznawiamy wysyłkę."],
       ["Kiedy Excel wystarcza?", "Odświeżanie danych a aplikacja z rolami", "Jeżeli jeden zespół tylko odświeża raport w stałym układzie, często wystarczy zapytanie w Excelu. Kiedy kilka działów koryguje rekordy równolegle, przydają się osobne role, historia zmian i zatwierdzanie w aplikacji."],
     ],

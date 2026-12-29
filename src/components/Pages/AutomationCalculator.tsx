@@ -1,8 +1,10 @@
 "use client";
 
 import { useHydrated } from "@/components/Pages/useHydrated";
+import { useExampleFields } from "./useExampleFields";
 import { ComparisonTable } from "./ComparisonTable";
 import { CopyText } from "./CopyText";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import { roiMethod } from "@/lib/data/roiMethod";
 import { Calculator } from "lucide-react";
 import { automationRoi, stressTest, type RoiInput } from "@/lib/automationRoi";
@@ -50,14 +52,15 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
     ? Object.fromEntries(keys.map(key => [key, String(preset.input[key])])) as typeof blank
     : sample;
   const [values, setValues] = useState(preset ? example : blank);
+  const exampleFields = useExampleFields(preset ? keys : []);
   const method = roiMethod(lang);
-  const showingSample = keys.every(key => values[key] === example[key]);
+  const showingSample = exampleFields.active && keys.every(key => values[key] === example[key]);
   const untouched = keys.every(key => values[key] === blank[key]);
   const input = Object.fromEntries(keys.map(key => [key, Number(values[key])])) as Record<keyof RoiInput, number>;
   const result = keys.every(key => values[key] !== "") ? automationRoi(input) : null;
   const smaller = result ? stressTest(input) : null;
   const cautious = smaller && automationRoi(smaller);
-  const [saved, save] = useState<{ result: NonNullable<typeof result>; cautious: typeof cautious; values: typeof values } | null>(null);
+  const [saved, save] = useState<{ result: NonNullable<typeof result>; cautious: typeof cautious; values: typeof values; example: boolean } | null>(null);
   const number = new Intl.NumberFormat(regionalLocale[lang], { maximumFractionDigits: 2 });
   const fmt = (v: number | null | undefined, unit: string) => v == null ? "—" : number.format(v) + " " + unit;
   const money = t("Waluta", "Currency", "Währung");
@@ -87,19 +90,19 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
   const current = [...metrics(result), ...sensitivity(result, cautious)];
   const now = t("Teraz", "Current", "Aktuell");
   const kept = t("Zapisane", "Saved", "Vorher");
-  const report = (inputs: typeof values, rows: [string, string][]) => [
-    currency,
+  const report = (inputs: typeof values, rows: [string, string][], usesExample: boolean) => [
+    (usesExample ? "[EXAMPLE] " : "") + currency,
     ...keys.map(k => fields[k] + " — " + inputs[k]),
     "",
     ...rows.map(([label, value]) => label + " — " + value),
     method.lines[method.lines.length - 1],
   ].join("\n");
   const summary = saved
-    ? [kept, report(saved.values, previous), "", now, report(values, current)].join("\n")
-    : report(values, current);
+    ? [kept, report(saved.values, previous, saved.example), "", now, report(values, current, exampleFields.active)].join("\n")
+    : report(values, current, exampleFields.active);
   return (
     <div className={styles.board} data-quote-summary={result
-      ? [fields.cases + " " + values.cases, ...[current[0], current[1]].map(row => row.join(" "))].join(" · ")
+      ? (exampleFields.active ? "[EXAMPLE] " : "") + [fields.cases + " " + values.cases, ...[current[0], current[1]].map(row => row.join(" "))].join(" · ")
       : undefined}>
       <div className={styles.top}><Calculator aria-hidden />{money}
         <select disabled={!hydrated} className="ml-auto bg-[var(--panel)] p-2" aria-label={money} value={currency}
@@ -117,12 +120,20 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
           <summary>{method.title}</summary>
           {method.lines.map(line => <p key={line}>{line}</p>)}
         </details>
-        {(untouched || showingSample) && <button disabled={!hydrated} type="button" onClick={() => { setValues(showingSample ? blank : example); save(null); }}>
+        {(untouched || showingSample) && <button disabled={!hydrated} type="button" onClick={() => {
+          exampleFields.load(showingSample ? [] : keys);
+          setValues(showingSample ? blank : example);
+          save(null);
+        }}>
           {showingSample ? t("Wyczyść przykład", "Clear example", "Beispiel löschen")
             : t("Wstaw fikcyjny przykład", "Load fictional example", "Fiktives Beispiel laden")}
         </button>}
       </div>
-      {showingSample && <p className={styles.demoNote}>{preset?.reports ? t(
+      {exampleFields.active && <p className={styles.demoNote}><ExampleLabel />{!showingSample ? t(
+        "Część pól nadal zawiera przykładowe wartości. Sprawdź je przed użyciem wyniku.",
+        "Some fields still use example figures. Check them before using this estimate.",
+        "Einige Felder enthalten noch Beispielwerte. Prüfen Sie diese vor der Auswertung.",
+      ) : preset?.reports ? t(
         "Wczytano 20 raportów z poradnika. Pięć minut kontroli obejmuje poprawki. Sprawdź, co się zmieni, gdy tylko część czasu zastąpi płatne nadgodziny.",
         "The 20 reports from the guide are loaded. The five minutes of review include corrections. Try reducing the share of hours that replace paid overtime.",
         "Die 20 Berichte aus dem Ratgeber sind geladen. Die fünf Minuten Prüfzeit enthalten Korrekturen. Prüfen Sie, wie sich ein geringerer Anteil ersetzter Überstunden auswirkt."
@@ -140,7 +151,10 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
           <label key={key}>{fields[key]}
             <input disabled={!hydrated} type="number" min={key === "cases" ? 1 : 0} step={key === "cases" ? 1 : "any"}
               max={key === "exceptions" || key === "cashShare" ? 100 : 1e9}
-              value={values[key]} onChange={event => setValues({ ...values, [key]: event.target.value })} />
+              value={values[key]} onChange={event => {
+                exampleFields.edit(key);
+                setValues({ ...values, [key]: event.target.value });
+              }} />
           </label>
         ))}
         <p className={styles.help}>{t(
@@ -159,7 +173,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
       <div aria-live="polite">
         {result && smaller && cautious && <div className={styles.outlook}>
           <div>
-            <span>{t("Bilans po 12 miesiącach", "Cash after 12 months", "Bilanz nach 12 Monaten")}</span>
+            <span>{exampleFields.active && <ExampleLabel />}{t("Bilans po 12 miesiącach", "Cash after 12 months", "Bilanz nach 12 Monaten")}</span>
             <strong>{fmt(result.cashBalance, currency)}</strong>
             <p>{result.cashBalance >= 0
               ? t("Wdrożenie pokrywa się z oszczędności w pierwszym roku.", "Cash savings cover the project in year one.", "Die Einsparungen decken das Projekt im ersten Jahr.")
@@ -184,7 +198,8 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
         </p>}
         <p className={styles.help}>{method.lines[method.lines.length - 1]}</p>
         <ComparisonTable numeric caption={t("Zwrot z automatyzacji", "Return on automation", "Rendite der Automatisierung")}
-          columns={[t("Wskaźnik", "Measure", "Kennzahl"), ...(saved ? [kept] : []), now]}
+          columns={[t("Wskaźnik", "Measure", "Kennzahl"), ...(saved ? [(saved.example ? "[EXAMPLE] " : "") + kept] : []),
+            (exampleFields.active ? "[EXAMPLE] " : "") + now]}
           rows={current.map(([name, value], i) => [name, ...(saved ? [previous[i][1]] : []), value])} />
       </div>
       <p className={styles.help}>{t(
@@ -193,7 +208,7 @@ function CalculatorForm({ lang, preset }: { lang: Locale; preset?: ReturnType<ty
         "Die Schwelle setzt konstante monatliche Kosten und eine feste Ausnahmequote voraus. Ohne Kosten im ersten Jahr ist der ROI nicht definiert."
       )}</p>
       <div className={`mt-4 ${styles.controls}`}>
-        <button type="button" disabled={!hydrated || (!saved && !result)} onClick={() => save(saved || !result ? null : { result, values, cautious })}>
+        <button type="button" disabled={!hydrated || (!saved && !result)} onClick={() => save(saved || !result ? null : { result, values, cautious, example: exampleFields.active })}>
           {saved ? t("Zakończ porównanie", "End comparison", "Vergleich beenden")
             : t("Zachowaj wynik i zmień dane", "Keep result and edit inputs", "Ergebnis merken und Werte ändern")}
         </button>

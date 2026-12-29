@@ -1,4 +1,5 @@
 import { guideDirectory, guideTools } from "./data/guideDirectory";
+import { experiments, internalWork, labCopy, labEstimate, labIds, labModels, siteCheck } from "./data/labs";
 import { evidenceFor } from "./data/guideEvidence";
 import { getExamples } from "@/components/Content/Automation/examples";
 import { getDelivery } from "./data/delivery";
@@ -7,6 +8,7 @@ import { revision } from "./data/editorial";
 import { getFaqs } from "./data/FAQ";
 import { relatedContent } from "./data/relatedContent";
 import { orderMap } from "./data/orderMap";
+import { isClientProject } from "./data/projects/smallProjectsData";
 import { roiMethod } from "./data/roiMethod";
 import { isSolution, money, offerScope, projectOptions, roiPath, startingPrice, type OfferKey } from "./data/servicePricing";
 import { automationRoi } from "./automationRoi";
@@ -46,20 +48,21 @@ export function asMarkdown(entry: PublicPage) {
       const result = automationRoi(input)!;
       const number = (n: number) => Number(n.toFixed(2)).toLocaleString(lang);
       sections.push("## " + t("Przykładowa zmiana", "Example workflow", "Beispielablauf"),
-        sample.before, sample.after,
-        t("Symulacja", "Fictional example", "Rechenbeispiel") + " · " + sample.volumeLabel + " " + input.cases +
+        "[EXAMPLE] " + sample.before, "[EXAMPLE] " + sample.after,
+        "[EXAMPLE] " + t("Symulacja", "Fictional example", "Rechenbeispiel") + " · " + sample.volumeLabel + " " + input.cases +
           " · " + number(input.before) + " → " + number(input.after) + " min · " + input.exceptions + "% " +
           t("wyjątków", "exceptions", "Ausnahmen") + " (+" + input.minutes + " min) · " + input.oversight + " h " +
           t("nadzoru", "oversight", "Kontrolle"),
-        t("Koszt godziny", "Hourly cost", "Stundensatz") + " " + input.rate + " PLN · " + input.cashShare + "% " +
+        "[EXAMPLE] " + t("Koszt godziny", "Hourly cost", "Stundensatz") + " " + input.rate + " PLN · " + input.cashShare + "% " +
           t("czasu obniża wydatki", "of freed time cuts spending", "der Zeit senken die Ausgaben") + " · " +
           number(result.recurring) + " PLN " + t("opłat miesięcznie", "monthly fees", "Monatskosten"),
-        t("Odzyskany czas", "Time saved", "Zeitgewinn") + " " + number(result.hours) + " h · " +
+        "[EXAMPLE] " + t("Odzyskany czas", "Time saved", "Zeitgewinn") + " " + number(result.hours) + " h · " +
           t("Bilans roku 1", "First-year cash balance", "Bilanz im ersten Jahr") + " " + number(result.cashBalance) + " PLN",
         direct(t("Policz ROI", "Calculate ROI", "ROI berechnen"), estimateHref(lang, key)));
     }
   }
   const heading = entry.kind === "homepage" ? getIntro(lang).heading
+    : entry.kind === "labsPage" ? labCopy(lang).heading
     : entry.kind === "project" ? entry.project.heading ?? entry.project.title
     : "heading" in entry.page ? entry.page.heading ?? title : title;
   const dates = revision(lang, path);
@@ -69,9 +72,30 @@ export function asMarkdown(entry: PublicPage) {
   sections.push(entry.kind === "homepage" ? getIntro(lang).lead : "lead" in entry.page ? entry.page.lead : description);
 
   const walkthrough = demoNotes(lang, path);
-  if (walkthrough) sections.push("## " + t("Przykład na fikcyjnych danych", "Example using fictional data", "Beispiel mit fiktiven Daten"), walkthrough);
+  if (walkthrough) sections.push("## " + t("Przykład na fikcyjnych danych", "Example using fictional data", "Beispiel mit fiktiven Daten"), "[EXAMPLE] " + walkthrough);
 
   switch (entry.kind) {
+  case "labsPage": {
+    const copy = labCopy(lang);
+    const trials = experiments(lang);
+    sections.push(copy.lead, copy.disclaimer);
+    for (const id of labIds) {
+      const item = trials[id];
+      const model = labEstimate(lang, id, item.volume);
+      sections.push("## " + link(item.name, "/labs#" + id), "[EXAMPLE] " + item.project, "[EXAMPLE] " + item.scenario, "[EXAMPLE] " + item.rule,
+        "[EXAMPLE] " + [model.title, model.setup, ...model.metrics.map(pair => pair.join(" · "))].join(" / "),
+        "[EXAMPLE] " + model.assumptions, "[EXAMPLE] " + model.note,
+        direct(t("Przelicz ROI", "Calculate ROI", "ROI berechnen"), model.url),
+        link(t("Zakres i cena", "Scope and pricing", "Umfang und Preis"), labModels[id]));
+    }
+    const check = siteCheck(lang, publicPages.length);
+    sections.push("## " + copy.own, "### " + check.title, check.detail, direct(check.link, "/sitemap.xml"), copy.ownLead);
+    for (const item of internalWork(lang)) {
+      sections.push("### [EXAMPLE] " + item.title, "[EXAMPLE] " + item.detail + " " + item.before + " → " + item.after + " min " + item.unit);
+    }
+    sections.push("## " + link(copy.pilot, "/labs#pilot"), copy.pilotLead, "[EXAMPLE] " + copy.pilotTerms, copy.pilotNote);
+    break;
+  }
   case "service": {
     const service = entry.page;
     if (path === "/integracje-systemow") {
@@ -151,6 +175,7 @@ export function asMarkdown(entry: PublicPage) {
     break;
   }
   case "processPage":
+    sections.push(link(labCopy(lang).own, "/labs#inside"));
     for (const stage of getDelivery(lang)) {
       sections.push((stage.phase === stage.slug ? "## " : "### ") + stage.heading, stage.body, stage.decision);
     }
@@ -167,13 +192,14 @@ export function asMarkdown(entry: PublicPage) {
     break;
   case "homepage":
   case "servicesPage":
-
   case "portfolioPage": {
+    sections.push(link("notByte Labs", "/labs"), link(labCopy(lang).pilot, "/labs#pilot"));
     const children = publicPages.filter(item => {
       if (item.lang !== lang || item.pathname === pathname) return false;
       if (entry.kind === "servicesPage") return item.kind === "service" || (item.kind === "topic" && !item.page.path.startsWith("/poradniki/"));
       if (entry.kind === "portfolioPage") return item.kind === "project";
-      return item.kind === "servicesPage" || item.kind === "service" || item.kind === "project" || item.kind === "guidesPage" || item.kind === "processPage";
+      if (item.kind === "project") return isClientProject(item.project);
+      return item.kind === "servicesPage" || item.kind === "service" || item.kind === "guidesPage" || item.kind === "processPage";
     });
     for (const child of children) {
       sections.push("## " + link(child.page.title, child.page.path), child.page.description);
@@ -182,12 +208,19 @@ export function asMarkdown(entry: PublicPage) {
       if (child.kind === "project") sections.push(child.project.kind + " · " + child.project.status);
     }
     if (entry.kind === "homepage") {
+      sections.push(link(t("Wszystkie projekty", "View all projects", "Alle Projekte"), "/realizacje"));
       sections.push("## " + t("Symulacje na fikcyjnych danych", "Demos using fictional data", "Demos mit fiktiven Daten"));
       for (const example of getExamples(lang)) {
-        sections.push("### " + example.area, example.result, example.exception);
+        sections.push("### " + example.area, "[EXAMPLE] " + example.result, "[EXAMPLE] " + example.exception);
       }
       sections.push("## FAQ");
       for (const faq of getFaqs(lang)) sections.push("### " + faq.question, faq.answer);
+    } else if (entry.kind === "portfolioPage") {
+      const trials = experiments(lang);
+      sections.push("## notByte Labs", labCopy(lang).disclaimer);
+      for (const id of labIds) {
+        sections.push("### " + link(trials[id].name, "/labs#" + id), "[EXAMPLE] " + trials[id].project);
+      }
     }
     break;
   }
@@ -219,6 +252,7 @@ export function llmsIndex() {
     "# notByte",
     "> Business process automation, AI pilots, system integration, custom software, MVPs and websites. Based in Zabrze, Poland, working with teams in Poland and the EU.",
     "Examples use fictional data unless identified as a delivered project. Cost calculators use the visitor’s own assumptions. Pricing is indicative.",
+    "[EXAMPLE] marks fictional scenarios, figures and proposed pilot terms. notByte Labs is an interactive demo, not a client reference.",
     `Contact [${company.email}](mailto:${company.email}) · [Sitemap](${origin}/sitemap.xml)`,
   ];
   for (const [locale, name] of Object.entries({ pl: "Polski", en: "English", de: "Deutsch" })) {

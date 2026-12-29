@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ExampleText } from "@/components/shared/ExampleLabel";
 import styles from "./comparison.module.css";
 
 type Props = {
@@ -14,7 +15,7 @@ export function ComparisonTable({ caption, columns, rows, numeric = false, rowCo
   return (
     <div className={styles.wrap} data-numeric={numeric} data-descriptions={descriptions}>
       <table>
-        <caption>{caption}</caption>
+        <caption><ExampleText text={caption} /></caption>
         <thead>
           <tr>{columns.map(label => <th key={label} scope="col">{label}</th>)}</tr>
         </thead>
