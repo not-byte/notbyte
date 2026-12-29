@@ -4,9 +4,9 @@ import type { Faq } from "../model/FAQ";
 const faqs = [
   {
     id: "faq-cost-and-delivery",
-    question: "Ile kosztuje wykonanie projektu?",
-    answer: "Koszt zależy od liczby funkcji, integracji i wyjątków, które trzeba obsłużyć. Po rozmowie rozpisujemy zakres pierwszej wersji. Osobno pokazujemy opcje rozbudowy i koszty stałe, takie jak hosting i licencje.",
-    example: { href: "/poradniki/ile-kosztuje-strona-internetowa", label: "Jak porównać wyceny stron internetowych?" },
+    question: "Jak sprawdzić, czy automatyzacja się opłaci?",
+    answer: "Porównamy czas pracy nad tymi samymi sprawami przed próbą i po niej. Doliczymy kontrolę wyjątków, utrzymanie i opłaty. Sprawdzimy, czy odzyskany czas zmniejszy wydatki, czy pozwoli obsłużyć więcej klientów.",
+    example: { href: "/labs#pilot", label: "Jak wygląda pilotaż?" },
   },
   {
     id: "faq-time",
@@ -26,14 +26,14 @@ const faqs = [
   },
   {
     id: "faq-technology",
-    question: "Jak dobieracie technologię?",
-    answer: "Bierzemy pod uwagę sposób pracy użytkowników, istniejące systemy i to, kto będzie utrzymywać kod. W Tournament połączyliśmy Nuxt i Go, a tę stronę zbudowaliśmy w Next.js.",
-    example: { href: "/realizacje", label: "Zobacz przykłady i technologie" },
+    question: "Co, jeśli zabraknie danych albo system przestanie działać?",
+    answer: "Ustalamy, które operacje trzeba zatrzymać i kto dostanie powiadomienie. Na próbie sprawdzamy ręczne przejęcie zadania i wznowienie pracy bez powielania wpisów.",
+    example: { href: "/labs#reports", label: "Sprawdź sprzeczne dane w raporcie" },
   },
   {
     id: "faq-code-ownership",
     question: "Kto będzie miał dostęp do kodu i danych?",
-    answer: "Przed rozpoczęciem prac uzgadniamy prawa do kodu, sposób jego przekazania i poziomy dostępu. Do testów w pierwszej kolejności wykorzystujemy przykładowe dane.",
+    answer: "Na pierwszą rozmowę wystarczy fikcyjny przykład. Zanim podłączymy systemy, uzgodnimy dostęp do odczytu i zapisu, zakres danych wysyłanych do usług zewnętrznych oraz zasady przekazania kodu.",
   },
   {
     id: "faq-support-after-launch",
@@ -46,9 +46,9 @@ type Questions = Record<(typeof faqs)[number]["id"], [question: string, answer: 
 
 const en: Questions = {
   "faq-cost-and-delivery": [
-    "How much will the project cost?",
-    "The main factors are the features, integrations and exceptions we need to handle. After our first conversation we outline the first release. We list optional additions and recurring costs such as hosting and licences separately.",
-    "How to compare website quotes",
+    "How can we tell if automation will pay off?",
+    "We time the same cases before and after the trial, including manual checks, then factor in support and fees. We separate savings that reduce your bills from time you can use to serve more customers.",
+    "How a pilot works",
   ],
   "faq-time": [
     "When can we see a first version?",
@@ -64,13 +64,13 @@ const en: Questions = {
     "How we connect your systems",
   ],
   "faq-technology": [
-    "How do you choose the technology?",
-    "We look at how people work, the tools you already use and who will maintain the code. We used Nuxt and Go for Tournament and built this site with Next.js.",
-    "Explore projects and technologies",
+    "What happens if data is missing or a system goes offline?",
+    "We agree on which steps must stop and who gets the alert. During the pilot we test taking over manually and restarting without creating duplicates.",
+    "Try conflicting records in a sales report",
   ],
   "faq-code-ownership": [
     "Who will have access to our code and data?",
-    "Before work begins, we agree on ownership of the code, how to hand it over and who has access. We start testing with sample data wherever possible.",
+    "A fictional example is enough for our first call. Before connecting any tools, we agree on read and write permissions, what data external services can see and how we hand over the code.",
   ],
   "faq-support-after-launch": [
     "What happens after launch?",
@@ -80,9 +80,9 @@ const en: Questions = {
 
 const de: Questions = {
   "faq-cost-and-delivery": [
-    "Was kostet ein Projekt?",
-    "Der Preis hängt von den Funktionen, Schnittstellen und Sonderfällen ab. Nach unserem Gespräch beschreiben wir den Umfang der ersten Version. Erweiterungen und laufende Kosten für Hosting und Lizenzen weisen wir gesondert aus.",
-    "Angebote für Websites vergleichen",
+    "Wie prüfen wir, ob sich die Automatisierung lohnt?",
+    "Wir messen dieselben Fälle vor und nach dem Test, einschließlich manueller Kontrollen. Wir berücksichtigen Betreuung und Gebühren und unterscheiden zwischen geringeren Ausgaben und Zeit für zusätzliche Kunden.",
+    "Ablauf eines Pilotprojekts",
   ],
   "faq-time": [
     "Wann können wir die erste Version sehen?",
@@ -98,13 +98,13 @@ const de: Questions = {
     "So verbinden wir Ihre Systeme",
   ],
   "faq-technology": [
-    "Wie wählen Sie die Technologie aus?",
-    "Wir berücksichtigen die Arbeitsweise Ihres Teams, Ihre Systeme und die spätere Wartung. Für Tournament haben wir Nuxt und Go kombiniert. Diese Website läuft mit Next.js.",
-    "Projekte und Technologien ansehen",
+    "Was passiert, wenn Daten fehlen oder ein System ausfällt?",
+    "Wir legen fest, welche Schritte stoppen und wer informiert wird. Im Pilotprojekt testen wir die manuelle Übernahme und den Neustart ohne doppelte Einträge.",
+    "Widersprüchliche Daten im Bericht testen",
   ],
   "faq-code-ownership": [
     "Wer hat Zugang zum Quellcode und zu unseren Daten?",
-    "Vor Projektbeginn vereinbaren wir die Rechte am Code, die Übergabe und die Zugriffsrechte. Für erste Tests verwenden wir nach Möglichkeit Beispieldaten.",
+    "Für das erste Gespräch reicht ein fiktives Beispiel. Vor der Anbindung klären wir Lese- und Schreibrechte, Daten für externe Dienste und die Übergabe des Codes.",
   ],
   "faq-support-after-launch": [
     "Was passiert nach dem Start?",

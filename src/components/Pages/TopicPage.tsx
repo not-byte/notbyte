@@ -1,5 +1,6 @@
 import { ResearchNote } from "./ResearchNote";
 import { DemoNotes } from "./DemoNotes";
+import { ExampleLabel, ExampleText } from "@/components/shared/ExampleLabel";
 import { Workbook } from "./Workbook";
 import { Byline } from "./Byline";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
@@ -39,6 +40,7 @@ export default function TopicPage({ page }: { page: Topic }) {
             </div>
           </div>
           <div className={styles.column}>
+            {isSolution(page.path) && <p className="mb-2 text-[13px] text-[color:var(--muted)]"><ExampleLabel />{pl ? "Dane fikcyjne" : "Fictional data"}</p>}
             <section id="demo" className={styles.preview} aria-label={pl ? "Interaktywny przykład" : "Interactive example"}>
               {kind === "roi" ? <AutomationCalculator lang={lang} />
                 : kind === "agentCost" || kind === "mvpCost" ? <CostComparison agent={kind === "agentCost"} />
@@ -55,7 +57,7 @@ export default function TopicPage({ page }: { page: Topic }) {
             <section key={title}>
               <h2>{title}</h2>
               <h3>{subtitle}</h3>
-              <p>{copy}</p>
+              <p><ExampleText text={copy} /></p>
             </section>
           ))}
         </div>

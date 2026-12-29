@@ -21,7 +21,7 @@ export function ProjectLink({ lang, project }: { lang: Locale; project: SmallPro
           <ResponsiveImage
             src={tournamentPhoto}
             alt=""
-            sizes="(min-width: 1500px) 672px, (min-width: 920px) 46vw, calc(90vw - 28px)"
+            sizes="(min-width: 1500px) 620px, (min-width: 680px) 43vw, calc(90vw - 28px)"
           />
         </div>
       ) : (

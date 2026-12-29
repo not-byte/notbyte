@@ -6,11 +6,13 @@ import type { Locale } from "../i18n";
 interface Revision { modified: string; published?: string }
 const decemberUpdate: Revision = { modified: "2026-12-22" };
 const offerUpdate = { modified: "2026-12-26" };
+const labsUpdate = { modified: "2026-12-29" };
 const shared = {
   "/uslugi": { modified: "2026-12-23" },
-  "/realizacje": offerUpdate,
+  "/realizacje": labsUpdate,
+  "/labs": labsUpdate,
   "/poradniki": offerUpdate,
-  "/": offerUpdate,
+  "/": labsUpdate,
   "/agenci-ai": offerUpdate,
   "/automatyzacja-procesow": offerUpdate,
   "/integracje-systemow": offerUpdate,
@@ -23,7 +25,7 @@ const shared = {
   "/agent-ai-do-obslugi-maili": offerUpdate,
   "/integracja-crm-z-erp": offerUpdate,
   "/kalkulator-roi-automatyzacji": offerUpdate,
-  "/how-we-build": offerUpdate,
+  "/how-we-build": labsUpdate,
   "/poradniki/koszt-obslugi-faktury": offerUpdate,
   "/poradniki/ile-kosztuje-strona-internetowa": offerUpdate,
   "/poradniki/automatyzacja-w-malej-firmie": offerUpdate,

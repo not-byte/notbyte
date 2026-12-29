@@ -49,6 +49,9 @@ export default function ServicesPage({ lang }: { lang: Locale }) {
         <aside className={styles.aside}>
           <div>
             <h2>{t("Zobacz, jak to działa", "Try a workflow", "Beispiele testen")}</h2>
+            <Link href={localize(lang, "/labs")} prefetch={false}>
+              <span>notByte Labs<small>{t("Interaktywne symulacje", "Interactive simulations", "Interaktive Simulationen")}</small></span><ArrowUpRight size={18} aria-hidden />
+            </Link>
             {solutionList(lang).map(({ path, name, locale }) => (
               <Link key={path} href={localize(locale, path)} hrefLang={locale} prefetch={false}>
                 <span>{name}{locale !== lang && " (EN)"}<small>{startingPrice(lang, path)}</small></span><ArrowUpRight size={18} aria-hidden />

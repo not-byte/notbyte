@@ -9,8 +9,8 @@ import { navigation } from "./copy";
 import type { MenuPanels } from "./MenuPanel";
 import styles from "./menu.module.css";
 
-const order = ["services", "projects", "process", "guides", "contact"] as const;
-const links = { projects: "/realizacje", process: "/how-we-build", contact: "/#kontakt" };
+const order = ["services", "labs", "projects", "process", "guides", "contact"] as const;
+const links = { labs: "/labs", projects: "/realizacje", process: "/how-we-build", contact: "/#kontakt" };
 
 export default function NavigationMenu({ panels }: { panels: MenuPanels }) {
   const lang = useLocale();

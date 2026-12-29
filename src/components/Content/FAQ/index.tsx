@@ -1,4 +1,7 @@
-import { textFor, type Locale } from "@/lib/i18n";
+import { localize, textFor, type Locale } from "@/lib/i18n";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { roiPath } from "@/lib/data/servicePricing";
 import { brand } from "@/lib/constants/brand";
 import { getFaqs } from "@/lib/data/FAQ";
 import { FAQItem } from "./FAQItem";
@@ -39,13 +42,20 @@ const FaqSection = ({ lang }: { lang: Locale }) => {
               </svg>
             </span>
           </h2>
-          <p className="mt-6 max-w-[35ch] text-sm leading-relaxed text-[color:var(--muted)]">
-            {textFor(lang, "Jak przygotować się do rozmowy, co wpływa na wycenę i jak wygląda wsparcie po wdrożeniu?", "What to prepare for our first conversation, how estimates work and what happens after launch.", "Was Sie für das erste Gespräch brauchen, wie wir die Kosten berechnen und wie wir Sie nach dem Start unterstützen.")}
-          </p>
+          <div id="guides" className="mt-4 flex flex-wrap gap-x-6 text-sm font-medium md:flex-col md:items-start">
+            <Link prefetch={false} href={localize(lang, roiPath(lang))} className="inline-flex min-h-11 items-center gap-2 hover:underline">
+              {textFor(lang, "Kalkulator ROI automatyzacji", "Automation ROI calculator", "ROI-Rechner für Automatisierung")}
+              <ArrowUpRight size={16} aria-hidden className="text-[var(--icon)]" />
+            </Link>
+            <Link prefetch={false} href={localize(lang, "/poradniki")} className="inline-flex min-h-11 items-center gap-2 hover:underline">
+              {textFor(lang, "Wszystkie poradniki", "All guides", "Alle Ratgeber")}
+              <ArrowUpRight size={16} aria-hidden className="text-[var(--icon)]" />
+            </Link>
+          </div>
         </div>
         <div className="divide-y divide-[var(--line)] border-t border-[var(--line)] md:-my-4 md:border-t-0">
-          {faqs.map((faq, index) => (
-            <FAQItem key={faq.id} faq={faq} lang={lang} defaultOpen={index === 0} />
+          {faqs.map(faq => (
+            <FAQItem key={faq.id} faq={faq} lang={lang} />
           ))}
         </div>
       </div>

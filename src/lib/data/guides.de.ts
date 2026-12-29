@@ -47,15 +47,15 @@ const de: GuideDictionary = {
       {
         heading: "Erfassen Sie eine Woche lang auch die Korrekturen",
         paragraphs: [
-          "Ein Mitarbeiter öffnet die Dateien der Filialen, vereinheitlicht die Spaltennamen, zieht Retouren ab, prüft die Summen und verschickt den Bericht. Am Mittwoch fehlt eine Datei. Am Nachmittag nimmt er die Arbeit wieder auf. Erfassen Sie die Arbeitszeit für beide Durchgänge und die reine Wartezeit getrennt.",
+          "[EXAMPLE] Ein Mitarbeiter öffnet die Dateien der Filialen, vereinheitlicht die Spaltennamen, zieht Retouren ab, prüft die Summen und verschickt den Bericht. Am Mittwoch fehlt eine Datei. Am Nachmittag nimmt er die Arbeit wieder auf. Erfassen Sie die Arbeitszeit für beide Durchgänge und die reine Wartezeit getrennt.",
           "Unterscheiden Sie zwischen festen Regeln und Entscheidungen, die eine Rücksprache erfordern. Die Software kann prüfen, ob alle Dateien eingetroffen sind. Die Leitung entscheidet, ob ausnahmsweise ein unvollständiger Bericht verschickt wird.",
         ],
       },
       {
         heading: "Schätzen Sie den verbleibenden Aufwand",
         paragraphs: [
-          "Angenommen, Ihr Team erstellt monatlich 20 Berichte. Bei 30 Minuten pro Bericht sind das zehn Arbeitsstunden. Bleiben nach der Automatisierung fünf Minuten für die Prüfung jedes Berichts und zusätzlich 20 Minuten im Monat für Sonderfälle, sind es noch zwei Stunden.",
-          "Die Differenz beträgt in diesem Beispiel acht Stunden pro Monat. Multiplizieren Sie diese Zeit mit Ihren Personalkosten pro Stunde und ziehen Sie die Kosten für Software und Wartung ab. Ist der Vorteil gering, probieren Sie zunächst eine gemeinsame Dateivorlage aus und messen Sie erneut.",
+          "[EXAMPLE] Angenommen, Ihr Team erstellt monatlich 20 Berichte. Bei 30 Minuten pro Bericht sind das zehn Arbeitsstunden. Bleiben nach der Automatisierung fünf Minuten für die Prüfung jedes Berichts und zusätzlich 20 Minuten im Monat für Sonderfälle, sind es noch zwei Stunden.",
+          "[EXAMPLE] Die Differenz beträgt in diesem Beispiel acht Stunden pro Monat. Multiplizieren Sie diese Zeit mit Ihren Personalkosten pro Stunde und ziehen Sie die Kosten für Software und Wartung ab. Ist der Vorteil gering, probieren Sie zunächst eine gemeinsame Dateivorlage aus und messen Sie erneut.",
         ],
       },
       {
@@ -84,7 +84,7 @@ const de: GuideDictionary = {
       {
         heading: "Welche Frage könnte das Projekt stoppen?",
         paragraphs: [
-          "Bei einer Terminbuchung sind drei Fragen offen. Finden Kunden auf dem Smartphone einen Termin? Kann der Kalender eine Doppelbuchung verhindern? Wird jemand die gebuchte Leistung tatsächlich bezahlen?",
+          "[EXAMPLE] Bei einer Terminbuchung sind drei Fragen offen. Finden Kunden auf dem Smartphone einen Termin? Kann der Kalender eine Doppelbuchung verhindern? Wird jemand die gebuchte Leistung tatsächlich bezahlen?",
           "Prüfen Sie zuerst, welche Antwort die weitere Investition beeinflusst. Lässt sich der Kalender noch nicht anbinden, können Sie Termine vorerst von Hand bestätigen.",
         ],
       },
@@ -104,7 +104,7 @@ const de: GuideDictionary = {
       },
     ],
     comparison: {
-      caption: "Beispiel für eine Terminbuchung",
+      caption: "[EXAMPLE] Beispiel für eine Terminbuchung",
       columns: ["Test", "Risiko", "Erstes Signal"],
       rows: [
         ["Prototyp", "Unklare Bedienung", "Terminauswahl ohne Hilfe"],
@@ -125,32 +125,32 @@ const de: GuideDictionary = {
         topic: "ROI",
         description:
             "Berechnen Sie den ROI eines automatisierten Berichts nach einem und zwei Jahren. So wirken sich Prüfzeit, laufende Kosten und weniger Berichte aus.",
-        lead: "Ein täglicher Bericht dauert von Hand 20 Minuten. Auch nach der Automatisierung braucht die Prüfung noch fünf Minuten. Lohnt sich die Investition für die gewonnene Viertelstunde?",
+        lead: "[EXAMPLE] Ein täglicher Bericht dauert von Hand 20 Minuten. Auch nach der Automatisierung braucht die Prüfung noch fünf Minuten. Lohnt sich die Investition für die gewonnene Viertelstunde?",
         sections: [
             {
                 heading: "Wie viel Arbeitszeit wird tatsächlich frei?",
                 paragraphs: [
                     "Messen Sie den Aufwand an einigen normalen Tagen und an einem Tag, an dem Daten fehlen. Wenn eine Filiale ihre Datei verspätet schickt, erfassen Sie die Wartezeit getrennt vom Aufwand für Rückfragen und die erneute Prüfung.",
-                    "Angenommen, Ihr Team erstellt 20 Berichte pro Monat. Dauert die Kontrolle einschließlich Korrekturen im Schnitt fünf Minuten, werden jeden Monat 20 × 15 Minuten frei, also fünf Stunden. Bei einem Stundensatz von 40 Euro entspricht das einem Gegenwert von 200 Euro.",
+                    "[EXAMPLE] Angenommen, Ihr Team erstellt 20 Berichte pro Monat. Dauert die Kontrolle einschließlich Korrekturen im Schnitt fünf Minuten, werden jeden Monat 20 × 15 Minuten frei, also fünf Stunden. Bei einem Stundensatz von 40 Euro entspricht das einem Gegenwert von 200 Euro.",
                 ],
             },
             {
                 heading: "Wann hat sich die Investition amortisiert?",
                 paragraphs: [
-                    "Die Einrichtung kostet einmalig 1.440 Euro, Lizenzen und Wartung 80 Euro im Monat. Der verbleibende Zeitwert beträgt 120 Euro im Monat. Ersetzen alle fünf Stunden bezahlte Überstunden, amortisiert sich die Investition nach zwölf Monaten.",
+                    "[EXAMPLE] Die Einrichtung kostet einmalig 1.440 Euro, Lizenzen und Wartung 80 Euro im Monat. Der verbleibende Zeitwert beträgt 120 Euro im Monat. Ersetzen alle fünf Stunden bezahlte Überstunden, amortisiert sich die Investition nach zwölf Monaten.",
                 ],
             },
             {
                 heading: "Wie hoch ist der ROI nach zwei Jahren?",
                 paragraphs: [
                     "Ziehen Sie vom Zeitwert die Einrichtungskosten und alle laufenden Kosten desselben Zeitraums ab. Teilen Sie das Ergebnis durch die Gesamtkosten und multiplizieren Sie mit 100. So rechnet auch der ROI-Rechner.",
-                    "Nach zwölf Monaten sind die Kosten gedeckt. Nach 24 Monaten beträgt der Zeitwert 4.800 Euro. Die Kosten liegen bei 1.440 Euro + 24 × 80 Euro = 3.360 Euro. Die Differenz von 1.440 Euro entspricht einem ROI von 42,86 %. Sinken keine Ausgaben, beträgt der finanzielle ROI trotz Zeitgewinn −100 %.",
+                    "[EXAMPLE] Nach zwölf Monaten sind die Kosten gedeckt. Nach 24 Monaten beträgt der Zeitwert 4.800 Euro. Die Kosten liegen bei 1.440 Euro + 24 × 80 Euro = 3.360 Euro. Die Differenz von 1.440 Euro entspricht einem ROI von 42,86 %. Sinken keine Ausgaben, beträgt der finanzielle ROI trotz Zeitgewinn −100 %.",
                 ],
             },
             {
                 heading: "Was passiert bei halb so vielen Berichten?",
                 paragraphs: [
-                    "Bei zehn Berichten im Monat ist die gewonnene Zeit noch 100 Euro wert. Nach den laufenden Kosten bleiben 20 Euro pro Monat. Gemessen am Zeitwert steigt die Amortisationszeit auf 72 Monate. Beide Rechnungen setzen konstante Kosten und eine volle Nutzung der freien Stunden voraus. Bleiben die Gehälter gleich, klären Sie, welche Arbeit das Team in dieser Zeit übernehmen kann.",
+                    "[EXAMPLE] Bei zehn Berichten im Monat ist die gewonnene Zeit noch 100 Euro wert. Nach den laufenden Kosten bleiben 20 Euro pro Monat. Gemessen am Zeitwert steigt die Amortisationszeit auf 72 Monate. Beide Rechnungen setzen konstante Kosten und eine volle Nutzung der freien Stunden voraus. Bleiben die Gehälter gleich, klären Sie, welche Arbeit das Team in dieser Zeit übernehmen kann.",
                 ],
             },
         ],
@@ -168,13 +168,13 @@ const de: GuideDictionary = {
         topic: "KI",
         description:
             "Testen Sie einen KI-Agenten mit 20 Kundenfragen. Bewerten Sie Antworten und Übergaben getrennt und erkennen Sie Fehler, die einen Pilotbetrieb ausschließen.",
-        lead: "Ein Kunde fragt nach seinem Paket. Zwei Bestellnummern ähneln sich und in der Anfrage fehlt eine Ziffer. Wann darf die KI eine Antwort entwerfen und wann sollte der Kundenservice übernehmen?",
+        lead: "[EXAMPLE] Ein Kunde fragt nach seinem Paket. Zwei Bestellnummern ähneln sich und in der Anfrage fehlt eine Ziffer. Wann darf die KI eine Antwort entwerfen und wann sollte der Kundenservice übernehmen?",
         sections: [
             {
                 heading: "Legen Sie die richtige Entscheidung vorab fest",
                 paragraphs: [
-                    "Spielen Sie drei Varianten einer Anfrage durch. Zuerst wählt ein angemeldeter Kunde seine eigene Bestellung aus. Die Antwort darf den letzten bestätigten Versandstatus enthalten. Dann gibt er eine unvollständige Nummer an. Der Agent soll nachfragen, ohne Details zur Sendung preiszugeben.",
-                    "Im dritten Fall gehört die Nummer zu einem anderen Konto. Bereits die Bestellsuche muss den Zugriff auf fremde Daten verweigern. Prüfen Sie, ob der Kundenservice die Anfrage zur Klärung erhält.",
+                    "[EXAMPLE] Spielen Sie drei Varianten einer Anfrage durch. Zuerst wählt ein angemeldeter Kunde seine eigene Bestellung aus. Die Antwort darf den letzten bestätigten Versandstatus enthalten. Dann gibt er eine unvollständige Nummer an. Der Agent soll nachfragen, ohne Details zur Sendung preiszugeben.",
+                    "[EXAMPLE] Im dritten Fall gehört die Nummer zu einem anderen Konto. Bereits die Bestellsuche muss den Zugriff auf fremde Daten verweigern. Prüfen Sie, ob der Kundenservice die Anfrage zur Klärung erhält.",
                 ],
             },
             {
@@ -187,7 +187,7 @@ const de: GuideDictionary = {
             {
                 heading: "Was sagen 18 Treffer bei 20 Versuchen aus?",
                 paragraphs: [
-                    "Angenommen, der Agent bearbeitet 14 von 15 einfachen Anfragen richtig und übergibt vier von fünf unklaren Fällen an das Team. Insgesamt sind das 18 von 20 richtigen Entscheidungen, also 90 %. Bei den nötigen Übergaben erreicht der Agent jedoch nur 80 %.",
+                    "[EXAMPLE] Angenommen, der Agent bearbeitet 14 von 15 einfachen Anfragen richtig und übergibt vier von fünf unklaren Fällen an das Team. Insgesamt sind das 18 von 20 richtigen Entscheidungen, also 90 %. Bei den nötigen Übergaben erreicht der Agent jedoch nur 80 %.",
                     "Sehen Sie sich beide Fehler an. Eine unnötige Übergabe kostet Arbeitszeit. Eine Auskunft über eine fremde Bestellung sollte den Pilotbetrieb stoppen. Nehmen Sie den Fehler nach der Korrektur in die regelmäßigen Tests auf und prüfen Sie eine weitere Anfrage mit einer ähnlichen Unklarheit.",
                 ],
             },
@@ -206,13 +206,13 @@ const de: GuideDictionary = {
         topic: "ERP / CRM",
         description:
             "Regeln Sie, welches System die Adresse verwaltet, wie Sie doppelte CRM-Einträge klären und wie ein erneuter Import ohne zweiten Lieferschein gelingt.",
-        lead: "Nach dem Versand ändert ein Kunde seine Adresse im CRM. Die nächste Bestellung soll an die neue Anschrift gehen. Das Team muss aber weiterhin nachvollziehen können, wohin das erste Paket ging.",
+        lead: "[EXAMPLE] Nach dem Versand ändert ein Kunde seine Adresse im CRM. Die nächste Bestellung soll an die neue Anschrift gehen. Das Team muss aber weiterhin nachvollziehen können, wohin das erste Paket ging.",
         sections: [
             {
                 heading: "Welche Adresse gehört in welches System?",
                 paragraphs: [
-                    "Halten Sie für jedes Feld fest, wo es entsteht, wer es ändern darf und ab wann der Wert feststeht. In diesem Beispiel vergibt der Shop die Bestellnummer, das CRM führt die aktuelle Kundenanschrift und das ERP speichert die Adresse zum Versandzeitpunkt.",
-                    "Beim nächsten Einkauf schlägt der Shop die neue Adresse aus dem CRM vor. Der ursprüngliche Lieferschein bleibt unverändert. Liegt das Paket noch im Lager, prüft das Versandteam, ob sich das Etikett rechtzeitig austauschen lässt.",
+                    "[EXAMPLE] Halten Sie für jedes Feld fest, wo es entsteht, wer es ändern darf und ab wann der Wert feststeht. In diesem Beispiel vergibt der Shop die Bestellnummer, das CRM führt die aktuelle Kundenanschrift und das ERP speichert die Adresse zum Versandzeitpunkt.",
+                    "[EXAMPLE] Beim nächsten Einkauf schlägt der Shop die neue Adresse aus dem CRM vor. Der ursprüngliche Lieferschein bleibt unverändert. Liegt das Paket noch im Lager, prüft das Versandteam, ob sich das Etikett rechtzeitig austauschen lässt.",
                 ],
             },
             {
@@ -224,7 +224,7 @@ const de: GuideDictionary = {
             {
                 heading: "Wie lässt sich der Import fortsetzen?",
                 paragraphs: [
-                    "Das ERP hat den Lieferschein gespeichert, doch die Bestätigung ist im Shop ausgeblieben. Suchen Sie vor dem nächsten Versuch anhand der Shop-ID und der Bestellnummer nach dem Beleg. Existiert er bereits, holen Sie die Bestätigung nach.",
+                    "[EXAMPLE] Das ERP hat den Lieferschein gespeichert, doch die Bestätigung ist im Shop ausgeblieben. Suchen Sie vor dem nächsten Versuch anhand der Shop-ID und der Bestellnummer nach dem Beleg. Existiert er bereits, holen Sie die Bestätigung nach.",
                     "Übermitteln Sie nun zwei Adressänderungen in umgekehrter Reihenfolge. Vergleichen Sie die Versionsnummern aus dem CRM. Die ältere Nachricht darf die aktuelle Anschrift nicht überschreiben. Gleichen Sie abschließend die Bestellnummern aus dem Shop mit den Belegen im ERP ab.",
                 ],
             },
@@ -243,7 +243,7 @@ const de: GuideDictionary = {
         topic: "API",
         description:
             "Vergleichen Sie API, CSV-Export und Browserautomatisierung beim Rechnungsabruf. Testen Sie den Neustart und die Betragsprüfung vor der Buchung im ERP.",
-        lead: "Jede Woche lädt jemand Rechnungen aus dem Lieferantenportal herunter und erfasst sie im ERP. Klären Sie vor der Automatisierung, wie schnell die Buchhaltung die Belege braucht und wie sich ein unterbrochener Import fortsetzen lässt.",
+        lead: "[EXAMPLE] Jede Woche lädt jemand Rechnungen aus dem Lieferantenportal herunter und erfasst sie im ERP. Klären Sie vor der Automatisierung, wie schnell die Buchhaltung die Belege braucht und wie sich ein unterbrochener Import fortsetzen lässt.",
         sections: [
             {
                 heading: "Wann reicht eine CSV-Datei?",
@@ -279,7 +279,7 @@ const de: GuideDictionary = {
     title: "Was kostet die Bearbeitung einer Rechnung?",
     topic: "Rechnungen",
     description: "Berechnen Sie die Kosten pro Rechnung für 300 Belege. Berücksichtigen Sie OCR-Gebühren, Prüfungen und fehlende Bestellnummern im ersten Jahr.",
-    lead: "In diesem Beispiel kostet die manuelle Bearbeitung 10,67 PLN Arbeitszeit je Rechnung. Nach der Umstellung liegen die laufenden Kosten inklusive Software bei 6 PLN. Wie viel Geld übrig bleibt, hängt davon ab, welche bezahlten Stunden tatsächlich wegfallen.",
+    lead: "[EXAMPLE] In diesem Beispiel kostet die manuelle Bearbeitung 10,67 PLN Arbeitszeit je Rechnung. Nach der Umstellung liegen die laufenden Kosten inklusive Software bei 6 PLN. Wie viel Geld übrig bleibt, hängt davon ab, welche bezahlten Stunden tatsächlich wegfallen.",
     cta: "Rechnungsablauf besprechen",
     sections: [
       {
@@ -292,20 +292,20 @@ const de: GuideDictionary = {
       {
         heading: "Was bleibt bei 300 Rechnungen zu tun?",
         paragraphs: [
-          "Bei acht Minuten pro Rechnung und 80 PLN je Stunde ergeben sich 40 Stunden oder 3.200 PLN im Monat. Nach der Umstellung dauert die Prüfung je Rechnung 2,5 Minuten. Bei 60 Belegen fehlt die Bestellnummer oder der Betrag weicht ab. Dafür fallen je fünf weitere Minuten an.",
-          "Die Prüfungen dauern 12,5 Stunden. Dazu kommen fünf Stunden für Sonderfälle und zwei für die Überwachung. Die Arbeitszeit kostet 1.560 PLN. Mit 180 PLN Grundgebühr und durchschnittlich 0,20 PLN pro Beleg ergeben sich 1.800 PLN oder 6 PLN pro Rechnung vor Einrichtungskosten."
+          "[EXAMPLE] Bei acht Minuten pro Rechnung und 80 PLN je Stunde ergeben sich 40 Stunden oder 3.200 PLN im Monat. Nach der Umstellung dauert die Prüfung je Rechnung 2,5 Minuten. Bei 60 Belegen fehlt die Bestellnummer oder der Betrag weicht ab. Dafür fallen je fünf weitere Minuten an.",
+          "[EXAMPLE] Die Prüfungen dauern 12,5 Stunden. Dazu kommen fünf Stunden für Sonderfälle und zwei für die Überwachung. Die Arbeitszeit kostet 1.560 PLN. Mit 180 PLN Grundgebühr und durchschnittlich 0,20 PLN pro Beleg ergeben sich 1.800 PLN oder 6 PLN pro Rechnung vor Einrichtungskosten."
         ]
       },
       {
         heading: "Decken die Einsparungen die Einrichtung?",
         paragraphs: [
-          "Angenommen, die Hälfte der 20,5 gewonnenen Stunden ersetzt bezahlte Überstunden. Das spart 820 PLN. Nach 240 PLN Gebühren bleiben 580 PLN im Monat. Bei 5.000 PLN Einrichtungskosten ergibt sich im ersten Jahr ein Plus von 1.960 PLN. Alle Beträge sind netto.",
-          "Bei 240 Rechnungen und 30 % statt 20 % Sonderfällen endet das Jahr mit einem Minus von 1.016 PLN. Bleiben die Personalkosten im ersten Beispiel unverändert, zahlen Sie im ersten Jahr 7.880 PLN zusätzlich und gewinnen Zeit für den Zahlungsabgleich."
+          "[EXAMPLE] Angenommen, die Hälfte der 20,5 gewonnenen Stunden ersetzt bezahlte Überstunden. Das spart 820 PLN. Nach 240 PLN Gebühren bleiben 580 PLN im Monat. Bei 5.000 PLN Einrichtungskosten ergibt sich im ersten Jahr ein Plus von 1.960 PLN. Alle Beträge sind netto.",
+          "[EXAMPLE] Bei 240 Rechnungen und 30 % statt 20 % Sonderfällen endet das Jahr mit einem Minus von 1.016 PLN. Bleiben die Personalkosten im ersten Beispiel unverändert, zahlen Sie im ersten Jahr 7.880 PLN zusätzlich und gewinnen Zeit für den Zahlungsabgleich."
         ]
       }
     ],
     comparison: {
-      caption: "Zwei Varianten mit gleichen Einrichtungskosten",
+      caption: "[EXAMPLE] Zwei Varianten mit gleichen Einrichtungskosten",
       columns: [
         "Beispielmonat",
         "300 Rechnungen",
@@ -347,18 +347,18 @@ const de: GuideDictionary = {
     title: "Wie prüfen Sie KI-generierten Code vor dem Start?",
     topic: "Softwareabnahme",
     description: "Prüfen Sie eine Korrektur anhand zweier Rechnungen. Diese Fragen helfen bei der Abnahme, bei der Codeprüfung und beim Vergleich der tatsächlichen Kosten.",
-    lead: "Bitten Sie den Anbieter, Ihnen einen Vorgang zu zeigen, den die Software ablehnen soll. Eine Bestellung über 820 PLN und eine Rechnung über 820 EUR enthalten denselben Zahlenwert. Ohne Währungsprüfung könnte die falsche Rechnung zur Freigabe gelangen.",
+    lead: "[EXAMPLE] Bitten Sie den Anbieter, Ihnen einen Vorgang zu zeigen, den die Software ablehnen soll. Eine Bestellung über 820 PLN und eine Rechnung über 820 EUR enthalten denselben Zahlenwert. Ohne Währungsprüfung könnte die falsche Rechnung zur Freigabe gelangen.",
     sections: [
       {
         heading: "Welche Entscheidung erwarten Sie?",
         paragraphs: [
-          "Halten Sie die Regel mit der zuständigen Person fest. In diesem Beispiel müssen Bestellnummer, Betrag und Währung übereinstimmen, bevor die Rechnung zur Freigabe gelangt. Abweichungen klärt die Buchhaltung. Erfassung und Zahlung sind getrennte Schritte."
+          "[EXAMPLE] Halten Sie die Regel mit der zuständigen Person fest. In diesem Beispiel müssen Bestellnummer, Betrag und Währung übereinstimmen, bevor die Rechnung zur Freigabe gelangt. Abweichungen klärt die Buchhaltung. Erfassung und Zahlung sind getrennte Schritte."
         ]
       },
       {
         heading: "Was sollte der Anbieter vorführen?",
         paragraphs: [
-          "Verwenden Sie Testdaten. Lassen Sie sich zeigen, wie die alte Version 820 EUR durchlässt. Nach der Korrektur muss dieselbe Rechnung mit einer Begründung gestoppt werden. Testen Sie auch 820 PLN, damit eine pauschale Sperre auffällt.",
+          "[EXAMPLE] Verwenden Sie Testdaten. Lassen Sie sich zeigen, wie die alte Version 820 EUR durchlässt. Nach der Korrektur muss dieselbe Rechnung mit einer Begründung gestoppt werden. Testen Sie auch 820 PLN, damit eine pauschale Sperre auffällt.",
           "Eine Fachperson sollte den geänderten Code und die Annahmen im Test prüfen. Hat KI beides entworfen, vergleichen Sie das erwartete Ergebnis mit der Regel aus der Buchhaltung."
         ]
       },
@@ -382,7 +382,7 @@ const de: GuideDictionary = {
     title: "Regressionstests. Verhindert das Update Doppelbestellungen?",
     topic: "Regressionstests",
     description: "Wie schützt ein Test-Harness vor doppelten Aufträgen? So prüfen Sie mit Ihrem Anbieter, ob ein Update die Bestellabwicklung verändert hat.",
-    lead: "Ein Kunde klickt zweimal auf „Bestellen“. Auf dem Bildschirm erscheint eine Bestätigung. Wie viele Aufträge sind im Lager angekommen? Ein Regressionstest prüft nach jeder Änderung, ob der gewohnte Ablauf noch funktioniert.",
+    lead: "[EXAMPLE] Ein Kunde klickt zweimal auf „Bestellen“. Auf dem Bildschirm erscheint eine Bestätigung. Wie viele Aufträge sind im Lager angekommen? Ein Regressionstest prüft nach jeder Änderung, ob der gewohnte Ablauf noch funktioniert.",
     sections: [
       {
         heading: "Welche Fälle sollten Sie wiederholen?",

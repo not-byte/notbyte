@@ -67,6 +67,12 @@ export function PageGraph({ page, lang }: { page: PageInfo; lang: Locale }) {
   } : undefined;
   function mainEntity() {
     if (home) return organization;
+    if (page.path === "/labs") return {
+      "@type": "WebApplication", "@id": url + "#experiments",
+      url: url + "#experiments", name: "notByte Labs", description: page.description,
+      applicationCategory: "BusinessApplication", operatingSystem: "Web", isAccessibleForFree: true,
+      publisher: organization, inLanguage: regionalLocale[lang],
+    };
     if (collection) return {
       "@type": "ItemList",
       itemListElement: collection.map(({ title, path }, index) => ({

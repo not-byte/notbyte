@@ -27,6 +27,7 @@ it("keeps a cash and time comparison private and provides a copy fallback", asyn
   expect(row("First-year cash balance")).toEqual(["37,000PLN", "-8,600PLN"]);
   fireEvent.click(screen.getByText("Copy inputs and results"));
   const text = await screen.findByRole("textbox") as HTMLTextAreaElement;
+  expect(text.value.match(/\[EXAMPLE\] PLN/g)).toHaveLength(2);
   expect(text.value).toContain("Cash payback — No payback");
   expect(text.value).toContain("430.23 %");
   fireEvent.change(screen.getByLabelText("Currency"), { target: { value: "EUR" } });
@@ -43,6 +44,41 @@ it("does not publish incomplete or invalid calculator values", () => {
   fireEvent.change(screen.getByLabelText("Wyjątki (%)"), { target: { value: "20" } });
   expect(row("ROI gotówkowe / rok 1")).toEqual(["430,23%"]);
   expect(row("Próg w roku 1 (sprawy / mies.)")).toEqual(["138"]);
+});
+
+it("keeps the sample label on partial edits and removes it once all inputs are replaced", () => {
+  const { container } = render(<AutomationCalculator lang="en" />);
+  const summary = () => container.querySelector("[data-quote-summary]")?.getAttribute("data-quote-summary");
+  fireEvent.click(screen.getByText("Load fictional example"));
+  fireEvent.change(screen.getByLabelText("Cases per month"), { target: { value: "700" } });
+  expect(summary()).toMatch(/^\[EXAMPLE\] /);
+  expect(screen.getByText(/Some fields still use example figures/)).toBeTruthy();
+  enter([800, 14, 2, 60, 3500, 100, 25, 4, 6, 70, .5]);
+  expect(summary()).toContain("800");
+  expect(summary()).not.toContain("[EXAMPLE]");
+  expect(container.textContent).not.toContain("[EXAMPLE]");
+});
+
+it("labels fictional supplier quotes and their export after editing a single amount", async () => {
+  const { container } = render(<Providers lang="en"><GuideWorksheet lang="en" /></Providers>);
+  fireEvent.click(screen.getByText("Try two example quotes"));
+  fireEvent.change(screen.getAllByRole("spinbutton")[0], { target: { value: "4200" } });
+  expect(container.textContent).toContain("[EXAMPLE]");
+  fireEvent.click(screen.getByText("Copy to spreadsheet"));
+  const text = await screen.findByRole("textbox") as HTMLTextAreaElement;
+  expect(text.value).toMatch(/^\[EXAMPLE\] /);
+  fireEvent.click(screen.getByText("Clear table"));
+  expect(container.textContent).not.toContain("[EXAMPLE]");
+});
+
+it("retains the sample cost label in exported booking comparisons", async () => {
+  const { container } = render(<Providers lang="en"><CostComparison agent={false} /></Providers>);
+  fireEvent.click(screen.getByText("Load example costs"));
+  fireEvent.change(screen.getByLabelText("Base build (PLN)"), { target: { value: "31000" } });
+  expect(container.textContent).toContain("[EXAMPLE]");
+  fireEvent.click(screen.getByText("Copy comparison"));
+  const text = await screen.findByRole("textbox") as HTMLTextAreaElement;
+  expect(text.value).toMatch(/^\[EXAMPLE\] /);
 });
 
 it("separates infrastructure, service fees and model usage in both variants", () => {

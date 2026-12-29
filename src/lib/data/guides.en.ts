@@ -65,14 +65,14 @@ const en: GuideDictionary = {
         subtitle: "A short time log for your team",
         paragraphs: [
           "For email, time the order lookup and the reply. For invoices, include matching the purchase order. For reports, count the time spent combining files and fixing totals.",
-          "Imagine a team in Poland answering in English and Polish. Keep the two languages separate in your sample. A short Polish message with an order number might need less review than an English request with two attachments. Check both before expanding the trial.",
+          "[EXAMPLE] Imagine a team in Poland answering in English and Polish. Keep the two languages separate in your sample. A short Polish message with an order number might need less review than an English request with two attachments. Check both before expanding the trial.",
         ],
       },
       {
         heading: "What can you safely automate?",
         subtitle: "Stable inputs, exceptions and review time",
         paragraphs: [
-          "Set waiting time aside. If an invoice takes six minutes and the new check takes two, allow for exceptions. One in five invoices needing five extra minutes brings the average to three minutes per invoice.",
+          "[EXAMPLE] Set waiting time aside. If an invoice takes six minutes and the new check takes two, allow for exceptions. One in five invoices needing five extra minutes brings the average to three minutes per invoice.",
           "Try a duplicate, a missing order and a currency mismatch on a copy of the data. Agree who has access to each system and who can approve a correction.",
         ],
       },
@@ -86,7 +86,7 @@ const en: GuideDictionary = {
       },
     ],
     comparison: {
-      caption: "Example time log for one person",
+      caption: "[EXAMPLE] Example time log for one person",
       columns: ["Task", "Cases × minutes", "Weekly time"],
       rows: [
         ["Emails", "40 × 4", "2 h 40 min"],
@@ -115,7 +115,7 @@ const en: GuideDictionary = {
         heading: "What could invalidate your idea?",
         subtitle: "Feasibility, usability or demand",
         paragraphs: [
-          "Consider an appointment service. Can people find a time on mobile? Can the calendar prevent two confirmations for the same slot? Will anyone actually book and pay?",
+          "[EXAMPLE] Consider an appointment service. Can people find a time on mobile? Can the calendar prevent two confirmations for the same slot? Will anyone actually book and pay?",
           "Test the uncertainty that could change your next investment. You can try manual confirmation to test demand while the calendar integration remains unresolved.",
         ],
       },
@@ -137,7 +137,7 @@ const en: GuideDictionary = {
       },
     ],
     comparison: {
-      caption: "Example booking decisions",
+      caption: "[EXAMPLE] Example booking decisions",
       columns: ["Test", "Risk and cost of a mistake", "Decision point"],
       rows: [
         ["Prototype", "An unclear screen means redesign work", "A customer finds a slot without help"],
@@ -158,32 +158,32 @@ const en: GuideDictionary = {
         topic: "ROI",
         description:
             "Calculate the return on a reporting workflow after 12 and 24 months. See how review time, support fees and a drop in volume affect payback.",
-        lead: "A daily report takes 20 minutes to prepare by hand. Someone still needs five minutes to check the automated version. Are those 15 minutes worth the cost of building it?",
+        lead: "[EXAMPLE] A daily report takes 20 minutes to prepare by hand. Someone still needs five minutes to check the automated version. Are those 15 minutes worth the cost of building it?",
         sections: [
             {
                 heading: "How much time can the team reuse?",
                 paragraphs: [
                     "Time a few ordinary reports and one with missing figures. If a store sends its file late, record the wait separately from the time an analyst spends chasing the file and checking the totals again.",
-                    "Suppose the team produces 20 reports a month. If reviews and corrections average five minutes each, that frees up 20 × 15 minutes, or five hours. At €40 per hour, the team can use €200 worth of staff time elsewhere.",
+                    "[EXAMPLE] Suppose the team produces 20 reports a month. If reviews and corrections average five minutes each, that frees up 20 × 15 minutes, or five hours. At €40 per hour, the team can use €200 worth of staff time elsewhere.",
                 ],
             },
             {
                 heading: "When does the project pay for itself?",
                 paragraphs: [
-                    "Suppose setup costs €1,440 and licences and support come to €80 per month. That leaves €120 a month in time value after fees. If all five hours replace paid overtime, it takes 12 months to get your money back.",
+                    "[EXAMPLE] Suppose setup costs €1,440 and licences and support come to €80 per month. That leaves €120 a month in time value after fees. If all five hours replace paid overtime, it takes 12 months to get your money back.",
                 ],
             },
             {
                 heading: "What is the return after two years?",
                 paragraphs: [
                     "Use the same period for benefits and all costs. Subtract setup and running costs from the value of time released, divide by the total cost and multiply by 100%. The calculator uses the same denominator.",
-                    "After 12 months you break even. After 24 months the time saved is worth €4,800. Costs total €1,440 + 24 × €80 = €3,360. That leaves €1,440, or a 42.86% return. If no spending falls, cash ROI is −100% even though the team has more time.",
+                    "[EXAMPLE] After 12 months you break even. After 24 months the time saved is worth €4,800. Costs total €1,440 + 24 × €80 = €3,360. That leaves €1,440, or a 42.86% return. If no spending falls, cash ROI is −100% even though the team has more time.",
                 ],
             },
             {
                 heading: "What if volume halves?",
                 paragraphs: [
-                    "With ten reports a month the time saved is worth €100. After fees only €20 remains. Payback based on that time stretches to 72 months. Cash payback takes just as long only if all the hours saved replace paid work.",
+                    "[EXAMPLE] With ten reports a month the time saved is worth €100. After fees only €20 remains. Payback based on that time stretches to 72 months. Cash payback takes just as long only if all the hours saved replace paid work.",
                 ],
             },
         ],
@@ -201,13 +201,13 @@ const en: GuideDictionary = {
         topic: "AI",
         description:
             "Test an AI agent on 20 customer questions. Check when a person should take over, how much editing the drafts need and what should stop a pilot.",
-        lead: "A customer wants to know where their parcel is. Two order numbers look alike and the message is missing a digit. When should the AI draft a reply, and when should a support specialist step in?",
+        lead: "[EXAMPLE] A customer wants to know where their parcel is. Two order numbers look alike and the message is missing a digit. When should the AI draft a reply, and when should a support specialist step in?",
         sections: [
             {
                 heading: "Write down the right decision first",
                 paragraphs: [
-                    "Try three versions of one conversation. In the first, a signed-in customer selects their own order. The draft can include the last confirmed tracking update. In the second, the customer gives an incomplete order number. Expect a request for clarification that discloses no delivery details.",
-                    "In the third, the number belongs to another account. The order lookup tool should deny access even if the agent tries to retrieve the record. Check that the support team receives the enquiry for review.",
+                    "[EXAMPLE] Try three versions of one conversation. In the first, a signed-in customer selects their own order. The draft can include the last confirmed tracking update. In the second, the customer gives an incomplete order number. Expect a request for clarification that discloses no delivery details.",
+                    "[EXAMPLE] In the third, the number belongs to another account. The order lookup tool should deny access even if the agent tries to retrieve the record. Check that the support team receives the enquiry for review.",
                 ],
             },
             {
@@ -219,7 +219,7 @@ const en: GuideDictionary = {
             {
                 heading: "What does 18 out of 20 tell you?",
                 paragraphs: [
-                    "Suppose the agent handles 14 of 15 routine enquiries correctly and escalates four of the five cases that need a person. Overall accuracy is 18 out of 20, or 90%. The agent caught only 80% of the cases that required a handover.",
+                    "[EXAMPLE] Suppose the agent handles 14 of 15 routine enquiries correctly and escalates four of the five cases that need a person. Overall accuracy is 18 out of 20, or 90%. The agent caught only 80% of the cases that required a handover.",
                     "Read both mistakes. An unnecessary escalation costs staff time. Revealing another customer’s order should stop the pilot. After a fix, keep the failed example as a regression test and try a fresh enquiry with a similar ambiguity.",
                 ],
             },
@@ -238,13 +238,13 @@ const en: GuideDictionary = {
         topic: "ERP / CRM",
         description:
             "Decide which system owns each address, resolve duplicate CRM records and resume an order import without creating a second shipping document.",
-        lead: "A customer updates their CRM address after an order ships. Their next delivery should go to the new address. The team still needs to know where the first parcel went.",
+        lead: "[EXAMPLE] A customer updates their CRM address after an order ships. Their next delivery should go to the new address. The team still needs to know where the first parcel went.",
         sections: [
             {
                 heading: "Which address should each system hold?",
                 paragraphs: [
-                    "For every field, record where it comes from, who may change it and when updates should stop. In this example the shop issues the order number, the CRM keeps the current customer address and the ERP records the address used at dispatch.",
-                    "A CRM update changes the suggested address at the next checkout. The original delivery note stays intact. If the parcel is still in the warehouse, a member of staff confirms whether there is time to replace the label.",
+                    "[EXAMPLE] For every field, record where it comes from, who may change it and when updates should stop. In this example the shop issues the order number, the CRM keeps the current customer address and the ERP records the address used at dispatch.",
+                    "[EXAMPLE] A CRM update changes the suggested address at the next checkout. The original delivery note stays intact. If the parcel is still in the warehouse, a member of staff confirms whether there is time to replace the label.",
                 ],
             },
             {
@@ -256,7 +256,7 @@ const en: GuideDictionary = {
             {
                 heading: "How do you resume an interrupted import?",
                 paragraphs: [
-                    "Suppose the ERP saves a shipping document but the shop misses the confirmation. Before retrying, look up the document using the shop ID and order number. If it exists, send the missing confirmation.",
+                    "[EXAMPLE] Suppose the ERP saves a shipping document but the shop misses the confirmation. Before retrying, look up the document using the shop ID and order number. If it exists, send the missing confirmation.",
                     "Now deliver two address updates in reverse order. Compare the version numbers assigned by the CRM. The older message should leave the latest address intact. Finally, match the shop’s order numbers against the documents in the ERP.",
                 ],
             },
@@ -275,7 +275,7 @@ const en: GuideDictionary = {
         topic: "API",
         description:
             "Compare API access, CSV exports and browser automation for invoices. Test an interrupted download and check totals before the ERP records an entry.",
-        lead: "Every week someone downloads invoices from a supplier portal and enters them into the ERP. Before recording a sequence of clicks, find out how soon the accounts team needs each invoice and what happens if an import stops halfway through.",
+        lead: "[EXAMPLE] Every week someone downloads invoices from a supplier portal and enters them into the ERP. Before recording a sequence of clicks, find out how soon the accounts team needs each invoice and what happens if an import stops halfway through.",
         sections: [
             {
                 heading: "When is a CSV export enough?",
@@ -311,7 +311,7 @@ const en: GuideDictionary = {
     title: "How much does it cost to process one invoice?",
     topic: "Invoice processing",
     description: "Work out cost per invoice for a batch of 300. Include OCR fees, checks and missing orders, then see when the first year of automation pays for itself.",
-    lead: "In this example, manual processing takes PLN 10.67 of staff time per invoice. With automation the ongoing cost is PLN 6, including software. How much ends up in the bank depends on which hours you can stop paying for.",
+    lead: "[EXAMPLE] In this example, manual processing takes PLN 10.67 of staff time per invoice. With automation the ongoing cost is PLN 6, including software. How much ends up in the bank depends on which hours you can stop paying for.",
     cta: "Discuss your invoice workflow",
     sections: [
       {
@@ -324,20 +324,20 @@ const en: GuideDictionary = {
       {
         heading: "How much work is left on 300 invoices?",
         paragraphs: [
-          "At eight minutes per invoice and PLN 80 an hour, the team spends 40 hours a month, worth PLN 3,200. Now assume every invoice needs a 2.5-minute check. On 60 of them the purchase order is missing or the amounts differ. Each takes five more minutes to resolve.",
-          "The regular checks take 12.5 hours, exceptions add five and oversight adds two. That makes PLN 1,560 in staff time. Add a PLN 180 subscription and PLN 0.20 per invoice on average. The total is PLN 1,800, or PLN 6 per invoice before setup."
+          "[EXAMPLE] At eight minutes per invoice and PLN 80 an hour, the team spends 40 hours a month, worth PLN 3,200. Now assume every invoice needs a 2.5-minute check. On 60 of them the purchase order is missing or the amounts differ. Each takes five more minutes to resolve.",
+          "[EXAMPLE] The regular checks take 12.5 hours, exceptions add five and oversight adds two. That makes PLN 1,560 in staff time. Add a PLN 180 subscription and PLN 0.20 per invoice on average. The total is PLN 1,800, or PLN 6 per invoice before setup."
         ]
       },
       {
         heading: "Does the saving cover setup?",
         paragraphs: [
-          "Suppose half the 20.5 hours released replace paid overtime. Payroll drops by PLN 820. After PLN 240 of monthly fees, that leaves PLN 580 a month. A PLN 5,000 setup leaves a positive cash balance of PLN 1,960 in year one. All figures exclude VAT.",
-          "With 240 invoices and an exception rate of 30% instead of 20%, year one ends PLN 1,016 down. If payroll stays flat in the first scenario, you spend PLN 7,880 in year one and free up time for work such as reconciling payments."
+          "[EXAMPLE] Suppose half the 20.5 hours released replace paid overtime. Payroll drops by PLN 820. After PLN 240 of monthly fees, that leaves PLN 580 a month. A PLN 5,000 setup leaves a positive cash balance of PLN 1,960 in year one. All figures exclude VAT.",
+          "[EXAMPLE] With 240 invoices and an exception rate of 30% instead of 20%, year one ends PLN 1,016 down. If payroll stays flat in the first scenario, you spend PLN 7,880 in year one and free up time for work such as reconciling payments."
         ]
       }
     ],
     comparison: {
-      caption: "Two months with the same setup cost",
+      caption: "[EXAMPLE] Two months with the same setup cost",
       columns: [
         "Sample month",
         "300 invoices",
@@ -379,18 +379,18 @@ const en: GuideDictionary = {
     title: "How to review AI-generated code before launch",
     topic: "Accepting software",
     description: "Ask your software supplier for evidence that a fix works. Use two invoices to check a currency mismatch, review time and the cost of corrections.",
-    lead: "Ask the developer to show you one action the software should refuse. An order for PLN 820 and an invoice for EUR 820 have the same number on the screen. A check that ignores the currency could send the wrong invoice for approval.",
+    lead: "[EXAMPLE] Ask the developer to show you one action the software should refuse. An order for PLN 820 and an invoice for EUR 820 have the same number on the screen. A check that ignores the currency could send the wrong invoice for approval.",
     sections: [
       {
         heading: "What should the software do?",
         paragraphs: [
-          "Write down the decision with the person who makes it today. In this example the order reference, amount and currency must match before the document goes for approval. Finance investigates mismatches. Recording an invoice and paying it are separate actions."
+          "[EXAMPLE] Write down the decision with the person who makes it today. In this example the order reference, amount and currency must match before the document goes for approval. Finance investigates mismatches. Recording an invoice and paying it are separate actions."
         ]
       },
       {
         heading: "What should the developer show you?",
         paragraphs: [
-          "Use sample records. Start with the earlier version letting EUR 820 through. Try the same data after the fix. The invoice should stop with a clear reason. Try PLN 820 as well, so you know the new rule doesn’t block every invoice.",
+          "[EXAMPLE] Use sample records. Start with the earlier version letting EUR 820 through. Try the same data after the fix. The invoice should stop with a clear reason. Try PLN 820 as well, so you know the new rule doesn’t block every invoice.",
           "A developer should review the changed files and the test assumptions. If AI drafted both the change and its tests, check the expected outcome against the rule finance gave you."
         ]
       },
@@ -414,7 +414,7 @@ const en: GuideDictionary = {
     title: "Regression testing. Will an update duplicate orders?",
     topic: "Regression testing",
     description: "Find out what a test harness checks, how to spot duplicate orders and which evidence to ask your supplier for before releasing a software update.",
-    lead: "A customer clicks Place order twice. The screen shows one confirmation. How many picking requests did the warehouse get? A regression test checks that familiar tasks still work after an update, before anyone packs a second parcel.",
+    lead: "[EXAMPLE] A customer clicks Place order twice. The screen shows one confirmation. How many picking requests did the warehouse get? A regression test checks that familiar tasks still work after an update, before anyone packs a second parcel.",
     sections: [
       {
         heading: "Which cases are worth repeating?",

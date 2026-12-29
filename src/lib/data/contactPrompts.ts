@@ -4,6 +4,10 @@ import { logicalPath, textFor, type Locale } from "../i18n";
 export function contactPrompt(pathname: string, lang: Locale) {
   const t = textFor.bind(null, lang);
   switch (logicalPath(pathname)) {
+  case "/labs":
+    return t("Co robicie ręcznie i ile razy w tygodniu? Podaj nazwy narzędzi. Pomiń dane klientów i treść wiadomości.",
+      "Which task do you repeat and how often? Name the tools involved. Leave out client details and actual messages.",
+      "Welche Aufgabe wiederholt sich wie oft? Nennen Sie die Tools. Bitte keine Kundendaten oder Nachrichteninhalte angeben.");
   case "/agent-ai-do-obslugi-maili":
     return t("W jakim języku przychodzą zapytania i jakich danych zwykle brakuje? Wystarczy fikcyjny przykład bez treści korespondencji.",
       "Which languages arrive in the inbox and what information is usually missing? Use an invented example. Leave out actual emails.",
@@ -61,6 +65,12 @@ export function enquiryOptions(pathname: string, lang: Locale) {
   const monthly = t("Faktury w miesiącu", "Monthly invoices", "Rechnungen im Monat");
   const area = t("Obszar", "Area", "Bereich");
   switch (logicalPath(pathname)) {
+  case "/labs":
+    return {
+      heading: t("Co chcesz sprawdzić w pilotażu?", "What would you like to pilot?", "Was möchten Sie im Pilotprojekt testen?"),
+      legend: t("Pilotaż", "Pilot", "Pilotprojekt"),
+      options: [t("Poczta", "Inbox", "E-Mail"), t("Faktury", "Invoices", "Rechnungen"), t("Raporty", "Reports", "Berichte"), t("Zapytania", "Leads", "Anfragen")],
+    };
   case "/automatyzacja-obiegu-faktur":
     return {
       heading: t("Usprawnij obieg faktur", "Simplify invoice processing", "Rechnungen schneller bearbeiten"),

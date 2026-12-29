@@ -109,8 +109,9 @@ async function checkAsset(src, kind) {
 }
 
 const directories = { pl: "uslugi", en: "services", de: "leistungen" };
+const labIds = ["inbox", "invoices", "reports", "leads"];
 function pageType(path) {
-    if (/\/(automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path))
+    if (/^\/(pl|en|de)\/(labs|automation-roi-calculator|kalkulator-roi-automatyzacji)$/.test(path))
         return "WebApplication";
     if (/^\/(pl|en|de)\/(poradniki|guides|ratgeber)\//.test(path))
         return "Article";
@@ -205,6 +206,13 @@ function inspect(url, response, entry, expected) {
     )
         fail("Missing or unresolved Organization / WebSite reference");
     const type = pageType(path);
+    if (path === "/" + locale + "/labs") {
+        for (const id of labIds) {
+            const panel = $("#experiments #" + id + " article");
+            if (!panel.find("h2 + [data-nosnippet]").text().trimStart().startsWith("[EXAMPLE]"))
+                fail("Missing Labs example or disclosure for " + id);
+        }
+    }
     const directory = production + "/" + locale + "/" + directories[locale];
     const article = type === "Article";
     if (article && !$("main header svg, main header picture, main header #demo").length)
@@ -374,7 +382,7 @@ function inspect(url, response, entry, expected) {
     if (tool?.["@type"] === "WebApplication") {
         const target = new URL(tool.url);
         if (!target.hash || target.pathname !== path || !$(target.hash).length)
-            fail("Calculator anchor is missing from the page");
+            fail("Web application anchor is missing from the page");
     }
     pages.set(url, alternates);
 
@@ -501,6 +509,12 @@ async function audit() {
             documents.set(production + mdPath, doc.text.trim());
             if (!sources.every((source) => doc.text.includes(source)))
                 throw Error("Article references are missing from Markdown");
+            if (key.endsWith("--labs")) {
+                for (const id of labIds) {
+                    if (!doc.text.includes(url + "#" + id + ")\n\n[EXAMPLE]"))
+                        throw Error("Missing Labs disclosure in Markdown for " + id);
+                }
+            }
             if (
                 doc.status !== 200 ||
                 !doc.headers.get("content-type")?.startsWith("text/markdown") ||

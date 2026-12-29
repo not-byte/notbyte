@@ -8,6 +8,7 @@ import { automationRoi } from "@/lib/automationRoi";
 import { estimateHref, workload, type WorkflowKey } from "@/lib/data/roiScenarios";
 import { regionalLocale, textFor, type Locale } from "@/lib/i18n";
 import styles from "./offer.module.css";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 
 type Props = { lang: Locale; volumeLabel: string; path: WorkflowKey };
 
@@ -29,7 +30,7 @@ export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
   const cash = t("Bilans miesiąca", "Monthly cash", "Monatsbilanz");
   const year = t("Bilans roku 1", "Year one", "Erstes Jahr");
   const summary = [
-    t("Symulacja", "Example", "Beispiel"), volumeLabel + " · " + format(cases),
+    "[EXAMPLE]", volumeLabel + " · " + format(cases),
     saved + " " + duration(hours), cash + " " + price(monthlyCash), year + " " + price(cashBalance),
   ].join(" · ");
   const bar = (label: string, value: number, highlight = false) => (
@@ -39,13 +40,13 @@ export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
     </div>
   );
   return (
-    <div className={styles.calc} data-quote-summary={summary}>
+    <div className={styles.calc} data-quote-summary={summary} data-nosnippet>
       <div className={styles.choices} role="group" aria-label={t("Porównaj przykładowe miesiące", "Compare sample months", "Beispielmonate vergleichen")}>
         <button disabled={!hydrated} type="button" aria-pressed={!cautious} onClick={() => change(false)}>{t("Przykładowy miesiąc", "Sample month", "Beispielmonat")}</button>
         <button disabled={!hydrated} type="button" aria-pressed={cautious} onClick={() => change(true)}>{t("Mniej spraw, więcej wyjątków", "Fewer cases, more exceptions", "Weniger Fälle, mehr Ausnahmen")}</button>
       </div>
       <div role="status" aria-atomic="true">
-        <p className={styles.value}>{volumeLabel} <strong>{format(cases)}</strong></p>
+        <p className={styles.value}><span><ExampleLabel />{volumeLabel}</span> <strong>{format(cases)}</strong></p>
         <dl className={styles.durations}>
           {bar(t("Ręcznie", "Manual work", "Manuell"), manual)}
           {bar(t("Po wdrożeniu", "With automation", "Mit Automatisierung"), work + extra + oversight, true)}
@@ -64,14 +65,14 @@ export default function ImpactEstimate({ lang, volumeLabel, path }: Props) {
           <div><dt>{year}</dt><dd>{price(cashBalance)}</dd></div>
         </dl>
       </div>
-      <p className={styles.note}>{t(
+      <p className={styles.note}><ExampleLabel />{t(
         "Symulacja zakłada, że połowa odzyskanych godzin obniża wydatki, np. na nadgodziny. Bez takiej zmiany zostają wolne godziny i koszt obsługi.",
         "This example assumes half the time saved cuts bills such as overtime. If spending stays the same, you gain time and still pay the running costs.",
         "Hier senkt die Hälfte der gesparten Zeit die Ausgaben, etwa für Überstunden. Bei gleichen Personalkosten gewinnen Sie Zeit und zahlen die Betriebskosten."
       )}</p>
       <details className={styles.assumptions}>
         <summary>{t("Skąd te liczby?", "How we worked this out", "So rechnen wir")}</summary>
-        <p>{t("Na sprawę", "Per case", "Je Vorgang")} · {format(before)} → {format(after)} min. {t("Dodatkowo na wyjątek", "Extra per exception", "Zusätzlich je Ausnahme")} · {format(minutes)} min.</p>
+        <p><ExampleLabel />{t("Na sprawę", "Per case", "Je Vorgang")} · {format(before)} → {format(after)} min. {t("Dodatkowo na wyjątek", "Extra per exception", "Zusätzlich je Ausnahme")} · {format(minutes)} min.</p>
         <p>{t("Wartość czasu", "Value of time", "Zeitwert")} · {duration(hours)} × {price(rate)}/h = {price(hours * rate)}. {cash} · {cashShare}% × {price(hours * rate)} − {price(recurring)}.</p>
         <p>{t("Koszty miesięczne", "Running costs", "Betriebskosten")} · {price(fees)} + {format(cases)} × {price(unitCost)}. {year} · 12 × {price(monthlyCash)} − {price(setup)} {t("za wdrożenie", "for setup", "für die Einrichtung")}.</p>
         <p>{t("Kwoty netto. Przykład obliczeniowy, bez danych klientów.", "Figures exclude VAT. A worked example using fictional data.", "Nettobeträge. Rechenbeispiel mit fiktiven Daten.")}</p>

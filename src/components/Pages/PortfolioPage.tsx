@@ -5,13 +5,18 @@ import Header from "@/components/Header";
 import { ProjectCover, ProjectFigures } from "./Project/ProjectCover";
 import styles from "@/components/Pages/Project/project.module.css";
 import ContactLink from "@/components/shared/ContactLink";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
+import { experiments, labCopy, labIds } from "@/lib/data/labs";
 import { getProjects } from "@/lib/data/projects/projectsData";
 import { localize, textFor, type Locale } from "@/lib/i18n";
 
 export default function PortfolioPage({ lang }: { lang: Locale }) {
   const projects = getProjects(lang);
+  const trials = experiments(lang);
+  const labs = labCopy(lang);
   const t = textFor.bind(null, lang);
   const factoryLinks = [
+    { href: "/labs#pilot", label: labs.pilot },
     { href: "/#match-recap", label: textFor(lang, "Jak wykryć pomyłkę w relacji", "Spot an error in a game report", "Fehler im Spielbericht erkennen") },
     { href: "/how-we-build", label: textFor(lang, "Od pomysłu do wdrożenia", "From idea to launch", "Von der Idee bis zum Einsatz") },
     { href: "/mvp-prototypy", label: textFor(lang, "Tworzenie MVP i prototypów", "Building MVPs and prototypes", "MVPs und Prototypen entwickeln") },
@@ -36,6 +41,7 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
             </p>
             <div className={styles.links}>
               {projects.map(project => <a key={project.id} href={`#${project.id}`}>{project.title} ↓</a>)}
+              <Link href={localize(lang, "/labs")} prefetch={false}>notByte Labs · {t("symulacje", "simulations", "Simulationen")} ↗</Link>
             </div>
           </div>
         </div>
@@ -66,6 +72,20 @@ export default function PortfolioPage({ lang }: { lang: Locale }) {
           </Link>
         </section>
       ))}
+
+      <section className={`site-frame ${styles.examples}`} aria-labelledby="examples-title" data-nosnippet>
+        <div>
+          <p className={styles.label}>notByte Labs</p>
+          <h2 id="examples-title" className={`${styles.heading} mt-4`}>{labs.heading}</h2>
+        </div>
+        <p className={styles.description}>{labs.disclaimer}</p>
+        {labIds.map(id => (
+          <Link key={id} href={localize(lang, "/labs#" + id)} prefetch={false}>
+            <h3>{trials[id].name} <ArrowUpRight size={18} aria-hidden /></h3>
+            <p><ExampleLabel />{trials[id].project}</p>
+          </Link>
+        ))}
+      </section>
 
       <section className="site-glow" aria-labelledby="factory-title">
         <div className={`site-frame ${styles.handoff}`}>

@@ -1,4 +1,5 @@
 import { DemoNotes } from "./DemoNotes";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import Link from "next/link";
 import {
   ArrowUpRight, BellRing, ChartNoAxesColumn, ClipboardCheck,
@@ -76,6 +77,7 @@ export default function ServicePage({ service, lang }: { service: LocalizedServi
             </div>
           </div>
           <div className={styles.column}>
+            <p className="mb-2 text-[13px] text-[color:var(--muted)]"><ExampleLabel />{t("Dane fikcyjne", "Fictional data", "Fiktive Daten")}</p>
             <section id="demo" className={styles.preview} aria-label={t("Interaktywny przykład", "Interactive example", "Interaktives Beispiel")}>
               <ServiceProof path={service.path} lang={lang} />
             </section>

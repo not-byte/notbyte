@@ -15,6 +15,7 @@
 }
 .section h3 { margin-top: 20px; font-size: 17px; font-weight: 500; text-wrap: pretty; }
 .section p { margin-top: 12px; color: var(--muted); line-height: 1.62; max-width: 46ch; text-wrap: pretty; }
+.ratesHead { font-size: 13px; margin-bottom: 12px; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; }
 .link { font-size: 15px; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
 .link svg, .list svg { color: var(--icon); flex: none; }
@@ -33,12 +34,18 @@
 .list small { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .list a:hover span { color: var(--icon); }
 @media (max-width: 890px) {
-  .section { grid-template-columns: 1fr; gap: 32px; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 34px 22px; }
   .actions { margin-top: 14px; }
+  .section p { font-size: 15px; }
+  .list .rate { padding-block: 12px; }
 }
 @media (max-width: 560px) {
-  .list a, .list .rate { grid-template-columns: 1fr auto; gap: 6px 12px; }
-  .list svg { grid-area: 1 / 2 / span 2 / 3; }
+  .actions { gap: 6px 16px; }
+  .actions a { font-size: 14px; }
+  .actions a:first-child { padding-inline: 14px; gap: 8px; }
+  .list .rate { grid-template-columns: 1fr auto auto; gap: 6px; min-height: 52px; }
+  .list small { text-align: right; font-size: 13px; max-width: 8.5em; }
+  .list span { font-size: 16px; }
 }
 .list .rate { position: relative; }
 .list .rate > a { display: block; padding: 0; }

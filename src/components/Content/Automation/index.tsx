@@ -5,6 +5,7 @@ import { ArrowRight, RotateCcw, Split } from "lucide-react";
 import { useLocale } from "@/lib/providers";
 import Link from "next/link";
 import { localize, textFor } from "@/lib/i18n";
+import { ExampleLabel } from "@/components/shared/ExampleLabel";
 import type { Example } from "./examples";
 import { DemoStage } from "./DemoStage";
 import styles from "./automation.module.css";
@@ -21,6 +22,14 @@ export default function Automation({ examples }: { examples: readonly Example[] 
   const [index, setIndex] = useState(0);
   const [blocked, setBlocked] = useState(false);
   const example = examples[index];
+  const lab = {
+    "order-lookup": "inbox",
+    "invoice-validation": "invoices",
+    "sales-reporting": "reports",
+    crm: "leads",
+    "payment-reminders": "",
+    "match-recap": "",
+  }[example.slug];
   const target = {
     "order-lookup": lang === "de" ? "/agenci-ai" : "/agent-ai-do-obslugi-maili",
     "invoice-validation": lang === "de" ? "/automatyzacja-procesow" : "/automatyzacja-obiegu-faktur",
@@ -82,10 +91,16 @@ export default function Automation({ examples }: { examples: readonly Example[] 
           >
             {examples.map(({ area }, i) => <option key={area} value={i}>{area}</option>)}
           </select>
+          <Link prefetch={false} href={localize(lang, "/labs" + (lab ? "#" + lab : ""))} className={styles.labs}>
+            {lab
+              ? textFor(lang, "Zmień dane w notByte Labs", "Try different inputs in notByte Labs", "Daten in notByte Labs ändern")
+              : textFor(lang, "Inne przykłady w notByte Labs", "More demos in notByte Labs", "Weitere Beispiele in notByte Labs")}
+            <ArrowRight size={16} aria-hidden />
+          </Link>
         </div>
         <div className={styles.preview}>
           <p className="mb-1 text-[13px] text-[color:var(--muted)]">
-            {textFor(lang, "Symulacja na fikcyjnych danych", "Demo using fictional data", "Demo mit fiktiven Daten")}
+            <ExampleLabel />{textFor(lang, "Symulacja na fikcyjnych danych", "Demo using fictional data", "Demo mit fiktiven Daten")}
           </p>
           <Workflow example={example} blocked={blocked} />
           {examples.map(({ slug, area, result, exception, measure }, i) => {
@@ -93,10 +108,14 @@ export default function Automation({ examples }: { examples: readonly Example[] 
             return (
               <article key={slug} id={slug} className={styles.example} data-active={active}>
                 <h3>{area}</h3>
-                <p className={styles.result} role={active ? "status" : undefined} aria-atomic={active || undefined}>
-                  {active && blocked ? exception : result}
-                </p>
-                <p className={styles.exception}>{active && blocked ? result : exception}</p>
+                <div data-nosnippet>
+                  <p className={styles.result}><ExampleLabel />
+                    <span role={active ? "status" : undefined} aria-atomic={active || undefined}>
+                      {active && blocked ? exception : result}
+                    </span>
+                  </p>
+                  <p className={styles.exception}><ExampleLabel />{active && blocked ? result : exception}</p>
+                </div>
                 <p className={styles.measure}>{textFor(lang, "Co mierzyć", "What to measure", "Kennzahl")} <span>{measure}</span></p>
               </article>
             );

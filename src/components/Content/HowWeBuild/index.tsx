@@ -21,24 +21,24 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "Prozessanalyse und Angebot",
       ),
       client: t(
-        "Pokazujesz nam, jak dziś wykonujesz zadanie, ile razy je powtarzasz i gdzie tracisz czas.",
-        "You show us where your team loses time and how often the work repeats.",
-        "Sie zeigen uns, wie oft eine Aufgabe anfällt und wo Sie dabei Zeit verlieren.",
+        "Pokazujesz jedno zadanie i mówisz, jak często je powtarzasz.",
+        "Show us one task and how often it comes up.",
+        "Sie zeigen uns eine Aufgabe und wie oft sie anfällt.",
       ),
       studio: t(
-        "Proponujemy, co zautomatyzować i co zostawić człowiekowi. Dostajesz zakres, wycenę i termin do akceptacji.",
-        "We suggest what to automate and where to keep a human check. You get a scope, price and timeline to approve.",
-        "Wir schlagen vor, was die Software übernimmt und wo Ihr Team entscheidet. Sie erhalten ein Angebot mit Umfang, Preis und Zeitplan.",
+        "Wybieramy pierwszy test. Dostajesz zakres, cenę i termin.",
+        "We agree on a first test, scope, price and date.",
+        "Wir vereinbaren Test, Umfang, Preis und Termin.",
       ),
       question: t(
-        "Co przygotować na pierwszą rozmowę?",
-        "What do you need for the first call?",
-        "Was brauchen Sie für das erste Gespräch?",
+        "Co przygotować na rozmowę?",
+        "What should we bring?",
+        "Was brauchen wir?",
       ),
       answer: t(
-        "Wystarczy przykład z ostatniego tygodnia, bez danych klientów. Pokaż, gdzie praca się zatrzymuje i jak często to się zdarza.",
-        "Bring one example from last week with customer details removed. Show us where work gets stuck and how often that happens.",
-        "Ein Fall aus der letzten Woche ohne Kundendaten genügt. Zeigen Sie uns, wo es hakt und wie oft das vorkommt.",
+        "Wystarczy typowa sprawa i jeden wyjątek, bez danych klientów.",
+        "A routine case and an exception, without customer data.",
+        "Einen Standardfall und eine Ausnahme, ohne Kundendaten.",
       ),
     },
     {
@@ -50,24 +50,24 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "Entwicklung und Integration",
       ),
       client: t(
-        "Próbujesz prototypu na własnych przykładach. Pokazujesz nam, kiedy ma zadziałać inaczej.",
-        "You try the first version with real examples and flag anything that needs to work differently.",
-        "Sie testen den Prototyp mit eigenen Beispielen und zeigen uns, wo er anders reagieren soll.",
+        "Testujesz wersję próbną i pokazujesz nam, co poprawić.",
+        "Try the prototype and show us what to change.",
+        "Sie testen den Prototyp und geben uns Feedback.",
       ),
       studio: t(
-        "Budujemy automatyzację i łączymy ją z Twoimi narzędziami. Po każdej poprawce wspólnie sprawdzamy, czy działa tak, jak oczekujesz.",
-        "We build the automation and connect it to your tools. After each change, we test it again with your team.",
-        "Wir entwickeln die Automatisierung und binden Ihre Tools an. Nach jeder Anpassung testen wir gemeinsam mit Ihrem Team.",
+        "Łączymy narzędzia. Poprawki sprawdzamy razem na tych samych sprawach.",
+        "We connect your tools and retest the same cases together.",
+        "Wir verbinden Ihre Tools und prüfen dieselben Fälle erneut.",
       ),
       question: t(
-        "Co, jeśli po pierwszej próbie chcemy coś zmienić?",
-        "What if we want changes after trying it?",
-        "Was passiert mit Änderungswünschen nach dem Test?",
+        "Co, jeśli zmieni się zakres?",
+        "What if the scope changes?",
+        "Was ist bei Änderungen?",
       ),
       answer: t(
-        "Sprawdzamy ten sam przypadek po poprawce. Jeśli trzeba rozszerzyć zakres, podajemy koszt i nowy termin przed rozpoczęciem dodatkowych prac.",
-        "We retest the same case with you. If the change falls outside the agreed scope, we check the extra cost and date with you first.",
-        "Wir prüfen denselben Fall gemeinsam noch einmal. Geht die Änderung über das Angebot hinaus, klären wir vorab Aufpreis und Termin.",
+        "Przed dodatkową pracą uzgadniamy z Tobą koszt i nowy termin.",
+        "We agree on any extra cost and the new date before we start.",
+        "Wir klären Mehrkosten und Termin vorab mit Ihnen.",
       ),
     },
     {
@@ -79,24 +79,24 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         "Einführung und laufender Support",
       ),
       client: t(
-        "Decydujesz, kiedy uruchamiamy automatyzację dla zespołu. Zgłaszasz nam nowe sytuacje, które pojawiają się w codziennej pracy.",
-        "You decide when to go live and tell us about new situations your team encounters.",
-        "Sie entscheiden, wann Ihr Team startet, und melden uns neue Fälle aus dem Arbeitsalltag.",
+        "Decydujesz o starcie i zgłaszasz nowe wyjątki.",
+        "Choose when to go live and flag new exceptions.",
+        "Sie entscheiden über den Start und melden neue Ausnahmen.",
       ),
       studio: t(
-        "Wdrażamy rozwiązanie i wspólnie mierzymy oszczędność czasu. Po starcie usuwamy błędy i dostosowujemy reguły do zmian w firmie.",
-        "We roll out the automation and measure time saved with your team. We fix issues and update the rules as your business changes.",
-        "Wir führen die Lösung ein und messen gemeinsam die Zeitersparnis. Danach beheben wir Fehler und passen die Regeln an neue Abläufe an.",
+        "Porównujemy czas obsługi przed i po. Uzgadniamy, kto reaguje na błędy.",
+        "We compare handling times and agree on who responds to issues.",
+        "Wir vergleichen Bearbeitungszeiten und klären die Betreuung.",
       ),
       question: t(
-        "Kto pomoże nam po wdrożeniu?",
-        "Who can we turn to after launch?",
-        "Wer hilft uns nach dem Start?",
+        "Kto pomoże po wdrożeniu?",
+        "Who handles support?",
+        "Wer hilft nach dem Start?",
       ),
       answer: t(
-        "Dostajesz kontakt do osoby, która zna projekt. Przed startem uzgadniamy, kto zajmie się zgłoszeniami i ile kosztuje stała opieka.",
-        "We give you a contact who knows the project. Before launch, we agree who will handle issues and what ongoing support would cost.",
-        "Sie bekommen eine Ansprechperson, die das Projekt kennt. Vor dem Start klären wir, wer sich um Störungen kümmert und was die laufende Betreuung kostet.",
+        "Masz kontakt do inżyniera. Zakres i koszt opieki znasz przed startem.",
+        "Talk to your engineer directly. We price ongoing support before launch.",
+        "Sie haben direkten Kontakt zur Entwicklung. Die Kosten klären wir vorab.",
       ),
     },
   ] as const;
@@ -135,9 +135,9 @@ export default function HowWeBuild({ lang }: { lang: Locale }) {
         </fieldset>
         <p className={styles.intro}>
           {t(
-            "Znasz swój proces najlepiej. Dlatego już w trakcie prac dostajesz działającą wersję. Sprawdzasz ją z zespołem, a my wprowadzamy poprawki.",
-            "You know the work best. We put a working version in your hands early, then use your feedback to shape how the automation works.",
-            "Sie kennen Ihre Abläufe am besten. Deshalb testen Sie früh eine erste Version. Mit Ihrem Feedback passen wir die Automatisierung an Ihren Alltag an.",
+            "Rozmawiasz bezpośrednio z inżynierami. Decyzję o wdrożeniu podejmujesz po teście.",
+            "Talk directly to the engineers. Test the workflow together before you decide on a rollout.",
+            "Sie sprechen direkt mit der Entwicklung und testen den Ablauf vor der Freigabe.",
           )}
         </p>
         <ul className={styles.steps}>

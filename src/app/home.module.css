@@ -61,7 +61,7 @@
 .intro p {
   max-width: 62ch;
   margin-top: 1.1rem;
-  color: var(--color-light-gray-500);
+  color: var(--muted);
   text-shadow: 0 0 2px var(--page-bg), 0 0 5px var(--page-bg);
   font-size: clamp(0.875rem, 1.04vw, 1.0625rem);
   line-height: 1.55;

@@ -45,12 +45,21 @@ export const guidesPage = {
 };
 
 const pages = {
-  pl: { homepage, processPage, portfolioPage, guidesPage, servicesPage: {
+  pl: { homepage, processPage, portfolioPage, guidesPage, labsPage: {
+    path: "/labs",
+    title: "Labs – interaktywne przykłady automatyzacji",
+    description: "Przetestuj obsługę maili, faktur, raportów i zapytań w przeglądarce. Zmień fikcyjne dane, sprawdź reakcję na błędy i oszacuj koszty pilotażu.",
+  }, servicesPage: {
     path: "/uslugi",
     title: "Usługi IT dla firm – automatyzacja, AI i aplikacje",
     description: "Porównaj zakres i ceny automatyzacji procesów, agentów AI, integracji, aplikacji, MVP i stron internetowych. Sprawdź przykłady oraz koszt pierwszego wdrożenia.",
   } },
   en: {
+    labsPage: {
+      path: "/labs",
+      title: "Labs – interactive business automation demos",
+      description: "Try email, invoice, sales report and lead routing demos in your browser. Edit fictional data, test exceptions and explore the costs of a pilot.",
+    },
     servicesPage: {
       path: "/uslugi",
       title: "Automation, AI and software development services",
@@ -78,6 +87,11 @@ const pages = {
     },
   },
   de: {
+    labsPage: {
+      path: "/labs",
+      title: "Labs – Automatisierung im Browser testen",
+      description: "Testen Sie E-Mails, Rechnungen, Umsatzberichte und Anfragen im Browser. Ändern Sie fiktive Daten, prüfen Sie Ausnahmen und kalkulieren Sie den Pilotbetrieb.",
+    },
     servicesPage: {
       path: "/uslugi",
       title: "IT-Leistungen für Firmen – Automatisierung, KI und Apps",
@@ -114,15 +128,15 @@ export function getIntro(lang: Locale) {
   return {
     pl: {
       heading: "Automatyzujemy codzienną pracę zespołów w całej Polsce",
-      lead: "Łączymy pocztę, CRM i księgowość, żeby zamówienia trafiały do systemu bez przepisywania. W Zabrzu tworzymy też aplikacje i strony dla firm.",
+      lead: "Połączymy pocztę z CRM, żeby zamówienia trafiały do systemu bez przepisywania. Twój zespół zdecyduje, które sprawy wymagają kontroli.",
     },
     en: {
       heading: "A software team in Poland for everyday automation",
-      lead: "Stop copying orders between your inbox, CRM and accounting tools. We automate the handoffs and build apps and websites for businesses across the EU.",
+      lead: "We connect your inbox to your CRM so orders arrive without retyping. Your team decides what needs a human check.",
     },
     de: {
       heading: "Wir entwickeln Software und automatisieren Prozesse",
-      lead: "Wir automatisieren wiederkehrende Aufgaben in den Tools, die Ihr Team bereits nutzt, entwickeln Apps und gestalten Websites.",
+      lead: "Wir verbinden Ihr Postfach mit dem CRM, damit Bestellungen direkt im System landen. Ihr Team entscheidet, wann eine Prüfung nötig ist.",
     },
   }[lang];
 }

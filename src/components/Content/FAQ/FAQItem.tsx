@@ -4,12 +4,11 @@ import type { Faq } from "@/lib/model/FAQ";
 type Props = {
   faq: Faq;
   lang: Locale;
-  defaultOpen?: boolean;
 };
 
-export const FAQItem = ({ faq, lang, defaultOpen = false }: Props) => {
+export const FAQItem = ({ faq, lang }: Props) => {
   return (
-    <details className="group" open={defaultOpen}>
+    <details className="group">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 text-sm font-medium leading-6 text-[color:var(--ink)] hover:text-royal focus-visible:outline-2 focus-visible:outline-royal dark:hover:text-coral [&::-webkit-details-marker]:hidden">
         {faq.question}
         <span aria-hidden="true" className="text-base text-[color:var(--muted)]">

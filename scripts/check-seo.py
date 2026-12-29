@@ -89,7 +89,9 @@ def verify_pages():
     xml = ET.parse(BUILD / "sitemap.xml.body")
     urls = [elem.text for elem in xml.findall(".//{*}loc")]
     pages = {urlsplit(url).path: Page(urlsplit(url).path) for url in urls}
-    check(len(pages) == len(urls) == 84, "Duplicate or missing sitemap entries")
+    check(len(pages) == len(urls) == 87, "Duplicate or missing sitemap entries")
+    for locale in ("pl", "en", "de"):
+        check(f"/{locale}/labs" in pages, "Missing notByte Labs", locale)
     index = (BUILD / "llms.txt.body").read_text("utf8")
     for key in ("title", "description", "og:image"):
         check(len({page.meta.get(key) for page in pages.values()}) == len(pages), "Duplicate", key)
@@ -105,7 +107,9 @@ def verify_pages():
             if target.netloc or target.scheme:
                 continue
             destination = target.path or path
-            if "." in destination:
+            if destination == "/sitemap.xml":
+                check((BUILD / "sitemap.xml.body").is_file(), path, "sitemap")
+            elif "." in destination:
                 check((ROOT / "public" / destination.lstrip("/")).is_file(), path, "download", href)
             else:
                 check(destination in pages, path, "broken link", href)
@@ -193,4 +197,4 @@ if __name__ == "__main__":
     check((ROOT / "public/notByte-ROI.xlsx").read_bytes() == (PLAN / "notByte-ROI.xlsx").read_bytes(), "ROI workbook")
     if ERRORS:
         raise SystemExit("\n".join(ERRORS))
-    print("OK | 84 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")
+    print("OK | 87 HTML + Markdown | 34 PL/EN briefs and CTAs | 117 contextual links | XLSX + PDFs")
