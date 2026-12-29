@@ -225,6 +225,11 @@
   .priceLink { font-size: 13px; }
 }
 
+/* Keep the price below the CTA while the Polish Inter glyphs load. */
+@media (max-width: 479px) {
+  .priceLink { flex-basis: 100%; }
+}
+
 .timeExample {
   padding: 16px clamp(14px, 2vw, 28px);
   color: var(--ink);
